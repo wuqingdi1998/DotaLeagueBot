@@ -29,11 +29,11 @@ export async function syncSeasonLobbyGroupNotifications(
   client: PoolClient,
   lobbyId: number,
 ) {
-  const matches = await client.query<{ id: number }>(
-    "SELECT id::int FROM season_matches WHERE lobby_id = $1",
+  const lobby = await client.query<{ round_id: number }>(
+    "SELECT round_id::int FROM season_lobbies WHERE id = $1",
     [lobbyId],
   );
-  for (const match of matches.rows) {
-    await syncSeasonLobbyNotifications(client, match.id);
+  if (lobby.rows[0]) {
+    await syncSeasonRoundLobbyNotifications(client, lobby.rows[0].round_id);
   }
 }

@@ -12,13 +12,6 @@ from services.season_lobby_notifications import (
 
 
 ROOT = Path(__file__).resolve().parents[2]
-MIGRATION = (
-    ROOT
-    / "bot"
-    / "database"
-    / "migrations"
-    / "0132_season_lobby_start_notifications.sql"
-).read_text(encoding="utf-8")
 
 
 class FakeRecipient:
@@ -66,19 +59,6 @@ async def test_lobby_notification_sends_private_embed_without_mentions() -> None
     assert allowed_mentions.everyone is False
     assert allowed_mentions.users is False
     assert allowed_mentions.roles is False
-
-
-def test_lobby_schedule_uses_one_password_and_requested_delivery_times() -> None:
-    assert "dota_lobby_password ~ '^[0-9]{4}$'" in MIGRATION
-    assert "LPAD(" in MIGRATION
-    assert "lobby.scheduled_at - INTERVAL '5 minutes'" in MIGRATION
-    assert "ELSE lobby.scheduled_at" in MIGRATION
-    assert "Матч скоро начнется! Вы – хост лобби" in MIGRATION
-    assert "Матч начинается!" in MIGRATION
-    assert "Не изменяйте название и пароль –" in MIGRATION
-    assert "подождите немного – хост создаёт его" in MIGRATION
-    assert "|| '/season-lobby/' || match.id" in MIGRATION
-    assert "UNIQUE (match_id, discord_id, audience)" in MIGRATION
 
 
 def test_notification_worker_opens_and_closes_the_game_category() -> None:

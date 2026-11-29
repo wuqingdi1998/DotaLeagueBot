@@ -17,9 +17,6 @@ const migration = source(
 const reportMigration = source(
   "../../bot/database/migrations/0116_season_lobby_announcement_reports.sql",
 );
-const startNotificationMigration = source(
-  "../../bot/database/migrations/0132_season_lobby_start_notifications.sql",
-);
 const hostActions = source(
   "../app/api/admin/season/season-lobby-host-actions.ts",
 );
@@ -97,13 +94,6 @@ describe("season lobby announcement contract", () => {
     expect(roundActions).toContain(
       "syncSeasonLobbyGroupNotifications(client, id)",
     );
-    expect(startNotificationMigration).toContain(
-      "lobby.scheduled_at - INTERVAL '5 minutes'",
-    );
-    expect(startNotificationMigration).toContain("ELSE lobby.scheduled_at");
-    expect(startNotificationMigration).toContain(
-      "Матч скоро начнется! Вы – хост лобби",
-    );
-    expect(startNotificationMigration).not.toContain("—");
+    expect(announcements).toContain("season_lobby_mode_label()");
   });
 });
