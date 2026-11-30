@@ -1,17 +1,17 @@
-.site-shell:has(> .site-header > .season-match-strip) {
-  --season-match-strip-height: 53px;
-  padding-block-start: var(--season-match-strip-height);
+.site-header:has(> .season-match-strip) {
+  grid-template-rows: minmax(calc(var(--header-min-height) - 2 * var(--header-block-padding) - 1px), auto);
+  padding-block-end: 0;
 }
 
 .season-match-strip {
-  position: absolute;
-  top: 100%;
-  inset-inline: 0;
+  grid-column: 1 / -1;
+  margin-block-start: calc(var(--header-block-padding) - var(--header-gap));
+  margin-inline: calc(-1 * var(--header-inline-padding));
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: var(--season-match-strip-height);
+  min-height: 53px;
   padding: 4px clamp(17px, 5vw, 78px);
   border-bottom: 1px solid var(--line-strong);
   background: var(--surface-blue);
