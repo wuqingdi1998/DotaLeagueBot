@@ -3,76 +3,8 @@ import { query, transaction } from "@/lib/db";
 import { validateFinishedMatchScore } from "@/lib/match-validation";
 import { normalizeMatchScheduledAt } from "@/lib/match-scheduled-at";
 
-type MatchBody = {
-  id?: number;
-  tournamentId?: number;
-  groupId?: number | null;
-  scheduledAt?: string | null;
-  stage?: string;
-  stageDetail?: string | null;
-  teamAId?: number | null;
-  teamBId?: number | null;
-  teamAPlaceholder?: string | null;
-  teamBPlaceholder?: string | null;
-  teamAScore?: number | null;
-  teamBScore?: number | null;
-  bestOf?: number;
-  status?: string;
-  sortOrder?: number;
-  resultType?: "normal" | "technical" | "forfeit" | "cancelled";
-  teamAResultLabel?: string | null;
-  teamBResultLabel?: string | null;
-  decisionNote?: string | null;
-  bracketRound?: number | null;
-  bracketSide?: "group" | "upper" | "lower" | "grand_final" | null;
-  bracketSlot?: number | null;
-  winnerToMatchId?: number | null;
-  winnerToSlot?: "a" | "b" | null;
-  loserToMatchId?: number | null;
-  loserToSlot?: "a" | "b" | null;
-  eliminatedTeamId?: number | null;
-};
-
-function validMatch(body: MatchBody): string {
-  if (!body.tournamentId || body.scheduledAt === undefined || !body.stage?.trim()) {
-    return "Заполните турнир и этап матча";
-  }
-  if (!body.teamAId && !body.teamAPlaceholder?.trim()) {
-    return "Укажите первую команду или подпись-заполнитель";
-  }
-  if (!body.teamBId && !body.teamBPlaceholder?.trim()) {
-    return "Укажите вторую команду или подпись-заполнитель";
-  }
-  if (![1, 2, 3, 5].includes(Number(body.bestOf))) {
-    return "Формат серии должен быть BO1, BO2, BO3 или BO5";
-  }
-  if (body.scheduledAt !== null && Number.isNaN(Date.parse(body.scheduledAt))) {
-    return "Укажите корректные дату и время матча";
-  }
-  if (body.stage.trim().length > 100 || (body.stageDetail?.trim().length ?? 0) > 100) {
-    return "Название этапа не может быть длиннее 100 символов";
-  }
-  if (
-    (body.teamAPlaceholder?.trim().length ?? 0) > 100 ||
-    (body.teamBPlaceholder?.trim().length ?? 0) > 100
-  ) {
-    return "Название команды или заполнителя не может быть длиннее 100 символов";
-  }
-  for (const id of [
-    body.tournamentId,
-    body.groupId,
-    body.teamAId,
-    body.teamBId,
-  ]) {
-    if (id !== null && id !== undefined && !Number.isInteger(id)) {
-      return "Некорректно выбран турнир или команда";
-    }
-  }
-  if (body.teamAId && body.teamAId === body.teamBId) {
-    return "Команда не может играть сама с собой";
-  }
-  return "";
-}
+import { parseCupMapMatchIds } from "@/lib/cup-map-match-ids";
+import { validMatch, type MatchBody } from "./match-input";
 
 async function referencesBelongToTournament(body: MatchBody) {
   const rows = await query<{ valid: boolean }>(
@@ -256,10 +188,12 @@ export async function PATCH(request: Request) {
     const currentMatchRows = await query<{
       tournament_id: number;
       best_of: number;
+      tournament_type: string;
     }>(
-      `SELECT tournament_id::int, best_of::int
-       FROM tournament_matches
-       WHERE id = $1`,
+      `SELECT match.tournament_id::int, match.best_of::int, tournament.tournament_type
+       FROM tournament_matches match
+       JOIN tournaments tournament ON tournament.id = match.tournament_id
+       WHERE match.id = $1`,
       [body.id],
     );
     if (!currentMatchRows.length) {
@@ -327,13 +261,25 @@ export async function PATCH(request: Request) {
         );
       }
     }
+    const currentMatch = currentMatchRows[0];
+    const bestOf = fullMatchUpdate ? Number(body.bestOf) : currentMatch.best_of;
+    const cupMapMatchIds = parseCupMapMatchIds(body.cupMapMatchIds, bestOf);
+    if (cupMapMatchIds.error) {
+      return Response.json({ error: cupMapMatchIds.error }, { status: 400 });
+    }
+    if (cupMapMatchIds.ids && currentMatch.tournament_type !== "seasonal_cup") {
+      return Response.json(
+        { error: "Ручной ввод ссылок на карты доступен для Сезонного кубка" },
+        { status: 400 },
+      );
+    }
     const scoreError =
       body.status === "finished" &&
       (body.resultType ?? "normal") === "normal"
         ? validateFinishedMatchScore(
             body.teamAScore,
             body.teamBScore,
-            fullMatchUpdate ? body.bestOf : currentMatchRows[0].best_of,
+            bestOf,
           )
         : "";
     if (scoreError) {
@@ -415,6 +361,7 @@ export async function PATCH(request: Request) {
          best_of = CASE WHEN $15 THEN $23 ELSE best_of END,
          sort_order = CASE WHEN $15 THEN COALESCE($24, sort_order) ELSE sort_order END,
          eliminated_team_application_id = $25,
+         cup_map_match_ids = COALESCE($28::text[], cup_map_match_ids),
          updated_at = NOW()
        WHERE id = $26
        RETURNING tournament_id::int`,
@@ -446,6 +393,7 @@ export async function PATCH(request: Request) {
         body.eliminatedTeamId ?? null,
         body.id,
         body.stageDetail?.trim() ?? null,
+        cupMapMatchIds.ids ?? null,
       ],
     );
     if (!updated.length) {
@@ -473,6 +421,7 @@ export async function PATCH(request: Request) {
           teamBId: body.teamBId,
           bestOf: body.bestOf,
           eliminatedTeamId: body.eliminatedTeamId,
+          cupMapMatchIds: cupMapMatchIds.ids,
         }),
       ],
     );

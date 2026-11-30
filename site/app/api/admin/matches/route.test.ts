@@ -4,13 +4,15 @@ import { beforeAll, afterAll, expect, it, vi } from "vitest";
 const mocks=vi.hoisted(()=>({query:vi.fn(),transaction:vi.fn(),admin:vi.fn()}));
 vi.mock("@/lib/db",()=>({query:mocks.query,transaction:mocks.transaction}));
 vi.mock("@/lib/auth",()=>({requireAdmin:mocks.admin,responseFromAuthError:(e:unknown)=>{if(e instanceof Response)return e;throw e;}}));
+import { CUP_MAP_GAMES_SQL } from "../../tournament/cup-map-games-query";
 import { POST, PATCH } from "./route";
 let db:PGlite;
 const body={tournamentId:1,stage:"Групповой этап",stageDetail:"Матч 1",bestOf:3,teamAPlaceholder:"A",teamBPlaceholder:"B",status:"scheduled"};
 const request=(data:object,method="POST")=>new Request("https://test.local",{method,headers:{"content-type":"application/json"},body:JSON.stringify(data)});
 beforeAll(async()=>{
  db=new PGlite();
- await db.exec(`CREATE TABLE tournaments(id int PRIMARY KEY); INSERT INTO tournaments VALUES(1);
+ await db.exec(`CREATE TABLE tournaments(id int PRIMARY KEY, tournament_type text);
+ INSERT INTO tournaments VALUES (1, 'seasonal_cup'), (2, 'ordinary');
  CREATE TABLE tournament_groups(id int,tournament_id int);
  CREATE TABLE tournament_team_applications(id int,tournament_id int);
  CREATE TABLE tournament_matches(id serial PRIMARY KEY,tournament_id int,group_id int,scheduled_at timestamptz NOT NULL,
@@ -20,9 +22,11 @@ beforeAll(async()=>{
  winner_to_match_id int,winner_to_slot text,loser_to_match_id int,loser_to_slot text,eliminated_team_application_id int,updated_at timestamptz);
  CREATE TABLE tournament_audit_log(tournament_id int,actor_discord_id bigint,action text,entity_type text,entity_id text,details jsonb);`);
  await db.exec(readFileSync(new URL("../../../../../bot/database/migrations/0196_match_schedule_tba.sql",import.meta.url),"utf8"));
+ await db.exec(readFileSync(new URL("../../../../../bot/database/migrations/0206_cup_map_match_ids.sql",import.meta.url),"utf8"));
  const query=async(sql:string,values:unknown[]=[])=>{
   if(sql.includes("pg_advisory_xact_lock"))return {rows:[],rowCount:0};
-  const result=await db.query(sql,values);return {...result,rowCount:result.affectedRows||result.rows.length};
+  const result=await db.query(sql, values.map((value) => Array.isArray(value) ?
+    `{${value.map((item) => item ?? "NULL").join(",")}}` : value));return {...result,rowCount:result.affectedRows||result.rows.length};
  };
  mocks.query.mockImplementation(async(sql,values)=>(await query(sql,values)).rows);
  mocks.admin.mockResolvedValue({actorDiscordId:null});
@@ -53,4 +57,49 @@ it("rejects malformed dates and unauthenticated writes",async()=>{
  expect((await POST(request({...body,scheduledAt:"wrong"}))).status).toBe(400);
  mocks.admin.mockRejectedValueOnce(new Response("",{status:403}));
  expect((await PATCH(request({...body,id:1,scheduledAt:null},"PATCH"))).status).toBe(403);
+});
+
+it("saves either service link or a Dota ID per map and reads links in map order", async () => {
+  const match = await POST(request({ ...body, sortOrder: 1 }));
+  const { id } = await match.json();
+  const patch = (cupMapMatchIds?: string[]) =>
+    PATCH(request({ ...body, id, sortOrder: 1, cupMapMatchIds }, "PATCH"));
+  const games = async () => (await db.query(
+    `SELECT ${CUP_MAP_GAMES_SQL} AS games FROM tournament_matches m WHERE id = $1`,
+    [id],
+  )).rows[0];
+
+  expect(await games()).toEqual({ games: [] });
+  expect((await patch(["https://www.dotabuff.com/matches/1234567890", "", " 9876543210 "])).status).toBe(200);
+  expect(await games()).toEqual({
+    games: [
+      { game_number: 1, dota_match_id: "1234567890" },
+      { game_number: 3, dota_match_id: "9876543210" },
+    ],
+  });
+  expect((await patch(["https://stratz.com/matches/1234567890"])).status).toBe(200);
+  expect((await patch()).status).toBe(200);
+  const updated = { games: [{ game_number: 1, dota_match_id: "1234567890" }] };
+  expect(await games()).toEqual(updated);
+
+  for (const invalid of [
+    ["https://example.com/matches/1234567890"],
+    ["https://stratz.com/players/1234567890"],
+    ["1234567890", "https://stratz.com/matches/1234567890"],
+    ["", "", "", "1234567890"],
+  ]) {
+    expect((await patch(invalid)).status).toBe(400);
+    expect(await games()).toEqual(updated);
+  }
+  expect((await patch(["", "", ""])).status).toBe(200);
+  expect(await games()).toEqual({ games: [] });
+});
+
+it("limits manual map links to cup organizers", async () => {
+  const ordinary = { ...body, tournamentId: 2 };
+  const match = await POST(request(ordinary));
+  const { id } = await match.json();
+  expect((await PATCH(request({ ...ordinary, id, cupMapMatchIds: ["1234567890"] }, "PATCH"))).status).toBe(400);
+  mocks.admin.mockRejectedValueOnce(new Response("", { status: 403 }));
+  expect((await PATCH(request({ ...body, id: 1, cupMapMatchIds: ["1234567890"] }, "PATCH"))).status).toBe(403);
 });

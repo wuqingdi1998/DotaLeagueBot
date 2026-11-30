@@ -1,4 +1,5 @@
 import { moscowDateTimeInputToIso } from "../../../../lib/moscow-date-time";
+import { CUP_MAP_MATCH_ID_FIELD } from "../../../../lib/cup-map-match-ids";
 import type { TournamentMatch } from "./types";
 
 type MatchResultPayload =
@@ -36,8 +37,10 @@ export function buildMatchResultPayload(
       ? Number(teamBId) || null
       : null;
 
+  const cupMapMatchIds = form.getAll(CUP_MAP_MATCH_ID_FIELD);
   return {
     payload: {
+      ...(cupMapMatchIds.length ? { cupMapMatchIds } : {}),
       id: match.id,
       tournamentId,
       status: text("status"),

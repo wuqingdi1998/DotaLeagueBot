@@ -4,6 +4,7 @@ import { matchStageLabels } from "@/lib/match-stage-labels";
 import { tournamentGroupLabel } from "@/lib/tournament-group-name";
 
 import { useState } from "react";
+import { CUP_MAP_MATCH_ID_FIELD } from "@/lib/cup-map-match-ids";
 import { matchUsesBracketRouting } from "@/lib/bracket";
 import { useTournament } from "../hooks/TournamentContext";
 import {
@@ -105,73 +106,103 @@ export function MatchResultsList() {
 
 function MatchBaseFields({ match }: { match: TournamentMatch }) {
   const { data } = useTournament();
+  const [bestOf, setBestOf] = useState(match.best_of);
   if (!data) return null;
 
   return (
+    <>
+      <fieldset className="match-editor-section">
+        <legend>Основные данные матча</legend>
+        <div className="match-form-grid">
+          <label>
+            <span>Верхняя строка</span>
+            <input
+              name="stage"
+              required
+              defaultValue={matchStageLabels(match, data.matches).title}
+              placeholder="Этап"
+            />
+          </label>
+          <label>
+            <span>Нижняя строка</span>
+            <input name="stageDetail" maxLength={100} defaultValue={matchStageLabels(match, data.matches).detail} />
+          </label>
+          <label>
+            <span>Дата и время (пусто – TBA)</span>
+            <input
+              name="scheduledAt"
+              type="datetime-local"
+              defaultValue={toDateTimeInput(match.scheduled_at)}
+            />
+          </label>
+          <label>
+            <span>Группа</span>
+            <select name="groupId" defaultValue={match.group_id ?? ""}>
+              <option value="">Без группы</option>
+              {data.groups.map((group) => (
+                <option value={group.id} key={group.id}>
+                  {tournamentGroupLabel(group)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>Формат серии</span>
+            <select name="bestOf" value={bestOf} onChange={(event) => setBestOf(Number(event.target.value))}>
+              {[1, 2, 3, 5].map((bestOf) => (
+                <option value={bestOf} key={bestOf}>
+                  BO{bestOf}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>Статус матча</span>
+            <select name="status" defaultValue={match.status}>
+              <option value="scheduled">Запланирован</option>
+              <option value="ready">Команды готовы</option>
+              <option value="live">Идёт</option>
+              <option value="finished">Завершён</option>
+              <option value="cancelled">Отменён</option>
+            </select>
+          </label>
+          <label>
+            <span>Тип результата</span>
+            <select name="resultType" defaultValue={match.result_type}>
+              <option value="normal">Обычный результат</option>
+              <option value="technical">Технический результат</option>
+              <option value="forfeit">Отказ от игры</option>
+              <option value="cancelled">Матч отменён</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+      {data.tournament.tournament_type === "seasonal_cup" && (
+        <CupMapMatchFields match={match} bestOf={bestOf} />
+      )}
+    </>
+  );
+}
+
+function CupMapMatchFields({ match, bestOf }: { match: TournamentMatch; bestOf: number }) {
+  return (
     <fieldset className="match-editor-section">
-      <legend>Основные данные матча</legend>
+      <legend>Ссылки на карты</legend>
       <div className="match-form-grid">
-        <label>
-          <span>Верхняя строка</span>
-          <input
-            name="stage"
-            required
-            defaultValue={matchStageLabels(match, data.matches).title}
-            placeholder="Этап"
-          />
-        </label>
-        <label>
-          <span>Нижняя строка</span>
-          <input name="stageDetail" maxLength={100} defaultValue={matchStageLabels(match, data.matches).detail} />
-        </label>
-        <label>
-          <span>Дата и время (пусто – TBA)</span>
-          <input
-            name="scheduledAt"
-            type="datetime-local"
-            defaultValue={toDateTimeInput(match.scheduled_at)}
-          />
-        </label>
-        <label>
-          <span>Группа</span>
-          <select name="groupId" defaultValue={match.group_id ?? ""}>
-            <option value="">Без группы</option>
-            {data.groups.map((group) => (
-              <option value={group.id} key={group.id}>
-                {tournamentGroupLabel(group)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span>Формат серии</span>
-          <select name="bestOf" defaultValue={match.best_of}>
-            {[1, 2, 3, 5].map((bestOf) => (
-              <option value={bestOf} key={bestOf}>
-                BO{bestOf}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span>Статус матча</span>
-          <select name="status" defaultValue={match.status}>
-            <option value="scheduled">Запланирован</option>
-            <option value="ready">Команды готовы</option>
-            <option value="live">Идёт</option>
-            <option value="finished">Завершён</option>
-            <option value="cancelled">Отменён</option>
-          </select>
-        </label>
-        <label>
-          <span>Тип результата</span>
-          <select name="resultType" defaultValue={match.result_type}>
-            <option value="normal">Обычный результат</option>
-            <option value="technical">Технический результат</option>
-            <option value="forfeit">Отказ от игры</option>
-            <option value="cancelled">Матч отменён</option>
-          </select>
-        </label>
+        {Array.from({ length: bestOf }, (_, index) => {
+          const gameNumber = index + 1;
+          const game = match.games.find((item) => item.game_number === gameNumber);
+          return (
+            <label key={gameNumber}>
+              <span>Карта {gameNumber}</span>
+              <input
+                name={CUP_MAP_MATCH_ID_FIELD}
+                defaultValue={game?.dota_match_id ?? ""}
+                placeholder="ID матча или ссылка Dotabuff / STRATZ"
+              />
+            </label>
+          );
+        })}
       </div>
     </fieldset>
   );
