@@ -1,5 +1,8 @@
 .site-header {
+  --header-min-height: 76px;
   --header-block-padding: 2px;
+  --header-inline-padding: clamp(22px, 5vw, 78px);
+  --header-gap: 26px;
   position: absolute;
   z-index: 20;
   top: 0;
@@ -8,12 +11,12 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  min-height: 76px;
+  min-height: var(--header-min-height);
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 26px;
+  gap: var(--header-gap);
   border-bottom: 1px solid var(--line);
-  padding: var(--header-block-padding) clamp(22px, 5vw, 78px);
+  padding: var(--header-block-padding) var(--header-inline-padding);
   background: var(--header);
   backdrop-filter: blur(18px);
 }
