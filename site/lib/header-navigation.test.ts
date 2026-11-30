@@ -43,7 +43,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe("header navigation", () => {
   it("reduces the desktop header by 15 pixels on both sides without changing its content", () => {
     expect(headerStyles).toMatch(
-      /\.site-header\s*\{[^}]*--header-block-padding:\s*2px;[^}]*min-height:\s*76px;/,
+      /\.site-header\s*\{[^}]*--header-min-height:\s*76px;[^}]*--header-block-padding:\s*2px;[^}]*min-height:\s*var\(--header-min-height\);/,
     );
   });
 
