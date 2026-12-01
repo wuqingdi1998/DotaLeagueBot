@@ -161,7 +161,7 @@ describe("season interface contract", () => {
       /\.season-round-navigation\s*\{[^}]*overflow-x:\s*clip;[^}]*overflow-y:\s*visible;/,
     );
     expect(styles).toMatch(
-      /\.tabs \.season-round-edge-button\s*\{[^}]*transform:\s*translateY\(-8px\);/,
+      /\.tabs \.season-round-edge-button\s*\{[^}]*position:\s*absolute;[^}]*transform:\s*translateY\(-8px\);/,
     );
   });
 
