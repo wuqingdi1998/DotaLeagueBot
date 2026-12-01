@@ -69,6 +69,27 @@ export function SeasonRoundTabStrip({
 
   useEffect(() => {
     const scrollArea = scrollAreaRef.current;
+    const nextRound = scrollArea?.querySelector('[aria-current="step"]');
+    if (!scrollArea || !nextRound || activeRoundRef.current) return;
+
+    const visibleArea = scrollArea.getBoundingClientRect();
+    const roundBounds = nextRound.getBoundingClientRect();
+    if (
+      roundBounds.left >= visibleArea.left &&
+      roundBounds.right <= visibleArea.right
+    ) return;
+
+    const centeredPosition =
+      scrollArea.scrollLeft + roundBounds.left - visibleArea.left -
+      (scrollArea.clientWidth - roundBounds.width) / 2;
+    scrollArea.scrollTo({
+      left: centeredPosition,
+      behavior: "instant",
+    });
+  }, [nextRoundNumber]);
+
+  useEffect(() => {
+    const scrollArea = scrollAreaRef.current;
     const activeRound = activeRoundRef.current;
     if (!scrollArea || !activeRound) return;
     if (keepScrollPositionRef.current) {
@@ -169,17 +190,18 @@ export function SeasonRoundTabStrip({
           const isActive =
             activeTab === "round" &&
             activeRoundNumber === round.round_number;
+          const isNextRound = round.round_number === nextRoundNumber;
           return (
             <button
               className={`${isActive ? "active" : ""}${
                 !round.is_visible ? " season-round-hidden" : ""
-              }${round.round_number === nextRoundNumber ? " is-next-round" : ""}`}
+              }${isNextRound ? " is-next-round" : ""}`}
               key={round.id}
               ref={isActive ? activeRoundRef : undefined}
               onClick={() => openRoundWithoutScrolling(round.round_number)}
               role="tab"
               aria-selected={isActive}
-              aria-current={round.round_number === nextRoundNumber ? "step" : undefined}
+              aria-current={isNextRound ? "step" : undefined}
               title={
                 round.is_visible
                   ? round.name || `Тур ${round.round_number}`

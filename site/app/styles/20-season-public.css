@@ -188,7 +188,7 @@
 
 .season-summary-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 18px;
   overflow: hidden;
   border: 1px solid var(--line);

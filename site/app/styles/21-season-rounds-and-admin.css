@@ -246,14 +246,6 @@
     flex: 1;
   }
 
-  .season-summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .season-summary-grid article {
-    border-bottom: 1px solid var(--line);
-  }
-
   .season-overview-columns {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -295,6 +287,10 @@
   .season-summary-grid article {
     min-height: 76px;
     border-right: 0;
+  }
+
+  .season-summary-grid article:not(:last-child) {
+    border-bottom: 1px solid var(--line);
   }
 
   .tabs .season-round-scroll-button {
