@@ -4,6 +4,7 @@ import Image from "next/image";
 import { FiCalendar } from "react-icons/fi";
 import { formatTournamentDayMonthRange } from "@/lib/tournament-date";
 import { useTournament } from "../hooks/TournamentContext";
+import { nextSeasonRoundNumber } from "../model/next-season-round";
 import { latestFullyCompletedSeasonRound } from "../model/season-overview";
 import { SeasonRecentCompletedRound } from "./SeasonRecentCompletedRound";
 import { OctoberClanBadge } from "@/app/components/october-clan-badges/OctoberClanBadge";
@@ -20,31 +21,13 @@ export function SeasonOverviewPanel() {
   }
   if (!seasonData) return <SeasonLoadState />;
 
-  const publishedRounds = seasonData.rounds.filter(
-    (round) => round.is_visible && round.round_kind === "regular",
-  );
   const latestCompletedRound = latestFullyCompletedSeasonRound(
     seasonData.rounds.filter((round) => round.is_visible),
   );
   const leaders = seasonData.standings
     .filter((row) => row.section === "active")
     .slice(0, 10);
-  const currentRound =
-    publishedRounds.find((round) => round.status === "active") ??
-    publishedRounds.toReversed().find((round) => round.status === "completed");
-  const nextRound = publishedRounds
-    .filter(
-      (round) =>
-        round.status === "planned" &&
-        round.scheduled_at &&
-        new Date(round.scheduled_at).getTime() >=
-          new Date(seasonData.generatedAt).getTime(),
-    )
-    .toSorted(
-      (left, right) =>
-        new Date(left.scheduled_at ?? 0).getTime() -
-        new Date(right.scheduled_at ?? 0).getTime(),
-    )[0];
+  const nextRoundNumber = nextSeasonRoundNumber(seasonData.rounds);
 
   return (
     <div className="tab-panel season-overview-panel">
@@ -77,14 +60,9 @@ export function SeasonOverviewPanel() {
           label="Всего туров"
           value={data.tournament.season_round_count}
         />
-        <SummaryValue label="Опубликовано" value={publishedRounds.length} />
         <SummaryValue
-          label="Текущий тур"
-          value={currentRound ? currentRound.round_number : "—"}
-        />
-        <SummaryValue
-          label="Ближайший тур"
-          value={nextRound ? nextRound.round_number : "—"}
+          label="Актуальный тур"
+          value={nextRoundNumber ?? "–"}
         />
       </section>
       <div className="season-overview-columns">
