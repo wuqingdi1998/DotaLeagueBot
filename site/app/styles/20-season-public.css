@@ -21,12 +21,12 @@
 }
 
 .season-round-navigation {
+  position: relative;
   display: flex;
   width: auto;
   min-width: 92px;
   flex: 1 1 0;
   align-items: center;
-  gap: 6px;
   overflow-x: clip;
   overflow-y: visible;
 }
@@ -70,6 +70,8 @@
 }
 
 .tabs .season-round-edge-button {
+  position: absolute;
+  z-index: 1;
   display: grid;
   width: 34px;
   min-width: 34px;
@@ -85,6 +87,14 @@
     border-color 160ms ease,
     background 160ms ease,
     opacity 160ms ease;
+}
+
+.tabs .season-round-edge-start {
+  inset-inline-start: 0;
+}
+
+.tabs .season-round-edge-end {
+  inset-inline-end: 0;
 }
 
 .tabs .season-round-edge-button:hover {

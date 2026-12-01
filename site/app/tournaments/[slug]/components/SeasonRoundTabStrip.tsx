@@ -16,6 +16,14 @@ import { nextSeasonRoundNumber } from "../model/next-season-round";
 const scrollEdgeTolerance = 2;
 const dragThreshold = 4;
 
+function getScrollEdges(scrollArea: HTMLDivElement) {
+  const maximumScrollLeft = scrollArea.scrollWidth - scrollArea.clientWidth;
+  return {
+    canScrollBack: scrollArea.scrollLeft > scrollEdgeTolerance,
+    canScrollForward: maximumScrollLeft - scrollArea.scrollLeft > scrollEdgeTolerance,
+  };
+}
+
 type DragState = {
   pointerId: number;
   startX: number;
@@ -41,6 +49,7 @@ export function SeasonRoundTabStrip({
   const nextRoundNumber = nextSeasonRoundNumber(rounds);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const activeRoundRef = useRef<HTMLButtonElement>(null);
+  const edgeButtonRef = useRef<HTMLButtonElement>(null);
   const dragStateRef = useRef<DragState | null>(null);
   const keepScrollPositionRef = useRef(false);
   const suppressClickRef = useRef(false);
@@ -51,11 +60,9 @@ export function SeasonRoundTabStrip({
   const updateScrollEdges = useCallback(() => {
     const scrollArea = scrollAreaRef.current;
     if (!scrollArea) return;
-    const maximumScrollLeft = scrollArea.scrollWidth - scrollArea.clientWidth;
-    setCanScrollBack(scrollArea.scrollLeft > scrollEdgeTolerance);
-    setCanScrollForward(
-      maximumScrollLeft - scrollArea.scrollLeft > scrollEdgeTolerance,
-    );
+    const edges = getScrollEdges(scrollArea);
+    setCanScrollBack(edges.canScrollBack);
+    setCanScrollForward(edges.canScrollForward);
   }, []);
 
   useEffect(() => {
@@ -74,9 +81,13 @@ export function SeasonRoundTabStrip({
 
     const visibleArea = scrollArea.getBoundingClientRect();
     const roundBounds = nextRound.getBoundingClientRect();
+    const edges = getScrollEdges(scrollArea);
+    const arrowWidth = edgeButtonRef.current?.offsetWidth ?? 0;
+    const visibleLeft = visibleArea.left + (edges.canScrollBack ? arrowWidth : 0);
+    const visibleRight = visibleArea.right - (edges.canScrollForward ? arrowWidth : 0);
     if (
-      roundBounds.left >= visibleArea.left &&
-      roundBounds.right <= visibleArea.right
+      roundBounds.left >= visibleLeft &&
+      roundBounds.right <= visibleRight
     ) return;
 
     const centeredPosition =
@@ -160,7 +171,7 @@ export function SeasonRoundTabStrip({
   return (
     <div className="season-round-navigation">
       <button
-        className={`season-round-edge-button${canScrollBack ? "" : " is-hidden"}`}
+        className={`season-round-edge-button season-round-edge-start${canScrollBack ? "" : " is-hidden"}`}
         type="button"
         aria-label="В начало списка туров"
         aria-hidden={!canScrollBack}
@@ -221,7 +232,8 @@ export function SeasonRoundTabStrip({
         })}
       </div>
       <button
-        className={`season-round-edge-button${canScrollForward ? "" : " is-hidden"}`}
+        className={`season-round-edge-button season-round-edge-end${canScrollForward ? "" : " is-hidden"}`}
+        ref={edgeButtonRef}
         type="button"
         aria-label="В конец списка туров"
         aria-hidden={!canScrollForward}
