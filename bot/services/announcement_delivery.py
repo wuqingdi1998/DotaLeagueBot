@@ -96,56 +96,56 @@ def build_files(files_data):
     return [discord.File(io.BytesIO(data), filename=name) for name, data in files_data]
 
 
-async def send_announcement(channel, username, avatar_url, mentions, proc_text, embed, files_data):
+async def send_announcement(
+    channel, username, avatar_url, mentions, proc_text, embed, files_data,
+    *, reply_message_id: int | None = None,
+):
     """Deliver one announcement, attaching files only once and pinging only in its first part."""
-    webhook = await get_or_create_webhook(channel)
-
     if embed:
-        files = build_files(files_data)
-        if files:
+        messages = [mentions or ""]
+        if files_data:
             embed.set_image(url=f"attachment://{files_data[0][0]}")
-        first_msg = await webhook.send(
-            content=mentions or "",
-            embed=embed,
-            files=files,
-            username=username,
-            avatar_url=avatar_url,
-            allowed_mentions=discord.AllowedMentions.all(),
-            wait=True,
-        )
     else:
         messages = build_messages(mentions, proc_text, DISCORD_CONTENT_LIMIT)
         if not messages:
-            # No text, but there may still be an image-only post to send.
-            if files_data:
-                first_msg = await webhook.send(
-                    content=mentions or "",
-                    files=build_files(files_data),
-                    username=username,
-                    avatar_url=avatar_url,
-                    allowed_mentions=discord.AllowedMentions.all(),
-                    wait=True,
-                )
-                return first_msg
-            raise ValueError("Пустое сообщение")
+            if not files_data:
+                raise ValueError("Пустое сообщение")
+            messages = [mentions or ""]
 
-        first_msg = None
-        last_idx = len(messages) - 1
-        for i, content in enumerate(messages):
-            files = build_files(files_data) if i == last_idx else []
-            allowed = (
-                discord.AllowedMentions.all() if i == 0
-                else discord.AllowedMentions.none()
+    # Discord only supports native replies through the bot's own channel messages.
+    reference = None
+    webhook = None
+    if reply_message_id is None:
+        webhook = await get_or_create_webhook(channel)
+    else:
+        reference = channel.get_partial_message(reply_message_id).to_reference(fail_if_not_exists=True)
+
+    first_msg = None
+    for index, content in enumerate(messages):
+        files = build_files(files_data) if index == len(messages) - 1 else []
+        allowed_mentions = (
+            discord.AllowedMentions.all() if index == 0 else discord.AllowedMentions.none()
+        )
+        if webhook is None:
+            sent = await channel.send(
+                content=content,
+                embed=embed,
+                files=files,
+                allowed_mentions=allowed_mentions,
+                reference=reference if index == 0 else None,
+                mention_author=False,
             )
+        else:
             sent = await webhook.send(
                 content=content,
+                embed=embed,
                 files=files,
                 username=username,
                 avatar_url=avatar_url,
-                allowed_mentions=allowed,
+                allowed_mentions=allowed_mentions,
                 wait=True,
             )
-            if i == 0:
-                first_msg = sent
+        if index == 0:
+            first_msg = sent
 
     return first_msg

@@ -31,7 +31,7 @@ from services.postponed_posts import (
 # --- 1. CONFIRMATION VIEW CLASS ---
 class ConfirmSendView(discord.ui.View):
     def __init__(self, channel, username, avatar_url, mentions, proc_text, embed, files_data,
-                 scheduled_at=None, author_id=None):
+                 scheduled_at=None, author_id=None, *, reply_message_id: int | None = None):
         super().__init__(timeout=SAY_INPUT_TIMEOUT_SECONDS)
         self.channel = channel
         self.username = username
@@ -42,6 +42,7 @@ class ConfirmSendView(discord.ui.View):
         self.files_data = files_data  # List of tuples [(filename, bytes)]
         self.scheduled_at = scheduled_at
         self.author_id = author_id
+        self.reply_message_id = reply_message_id
         self.post_id = str(uuid4())
         self.confirm_lock = asyncio.Lock()
         self.is_completed = False
@@ -71,7 +72,7 @@ class ConfirmSendView(discord.ui.View):
 
                 payload = encode_post(
                     self.username, self.avatar_url, self.mentions, self.proc_text,
-                    self.embed, self.files_data,
+                    self.embed, self.files_data, reply_message_id=self.reply_message_id,
                 )
                 async with async_session() as session:
                     await enqueue_post(
@@ -89,7 +90,7 @@ class ConfirmSendView(discord.ui.View):
                 return
             first_msg = await send_announcement(
                 self.channel, self.username, self.avatar_url, self.mentions,
-                self.proc_text, self.embed, self.files_data,
+                self.proc_text, self.embed, self.files_data, reply_message_id=self.reply_message_id,
             )
             self.is_completed = True
             self.stop()
@@ -99,7 +100,18 @@ class ConfirmSendView(discord.ui.View):
             )
         except ValueError as error:
             await interaction.followup.send(f"❌ {error}", ephemeral=True)
-        except Exception:
+        except Exception as error:
+            if (
+                isinstance(error, discord.HTTPException)
+                and self.reply_message_id is not None
+                and self.scheduled_at is None
+            ):
+                await interaction.followup.send(
+                    "❌ Не удалось отправить ответ. Проверьте, что исходное сообщение доступно "
+                    "и у бота есть права отправлять сообщения и читать историю канала.",
+                    ephemeral=True,
+                )
+                return
             await interaction.followup.send("❌ Не удалось отправить или отложить пост. Проверьте права бота и повторите попытку.", ephemeral=True)
 
 
@@ -110,7 +122,10 @@ class Admin(commands.Cog):
 
     @app_commands.command(name="say", description="[Admin] Создать пост (Текст вводится следующим сообщением)")
     @app_commands.rename(postpone="отложить")
-    @app_commands.describe(postpone="Дата публикации: HH:MM DD.MM.YYYY по Москве, например 19:30 25.12.2026")
+    @app_commands.describe(
+        postpone="Дата публикации: HH:MM DD.MM.YYYY по Москве, например 19:30 25.12.2026",
+        reply="ID сообщения в выбранном канале. Ответ будет отправлен от имени бота",
+    )
     @app_commands.guild_only()
     @app_commands.checks.has_permissions(administrator=True)
     async def say(self, interaction: discord.Interaction,
@@ -121,7 +136,8 @@ class Admin(commands.Cog):
                   ping_everyone: bool = False,
                   username: str = "Linken's Sphere Esports",
                   avatar_url: str = None,
-                  postpone: str = None):
+                  postpone: str = None,
+                  reply: str | None = None):
         await self._say_impl(
             interaction=interaction,
             channel=channel,
@@ -132,6 +148,7 @@ class Admin(commands.Cog):
             username=username,
             avatar_url=avatar_url,
             postpone=postpone,
+            reply=reply,
         )
 
     async def _say_impl(
@@ -146,6 +163,7 @@ class Admin(commands.Cog):
         avatar_url: str = None,
         force_embed: bool = False,
         postpone: str = None,
+        reply: str | None = None,
     ):
         scheduled_at = None
         if postpone is not None:
@@ -154,14 +172,51 @@ class Admin(commands.Cog):
             except ValueError as error:
                 await interaction.response.send_message(f"❌ {error}", ephemeral=True)
                 return
+
+        reply_message = None
+        if reply is not None:
+            reply = reply.strip()
+            if not re.fullmatch(r"[0-9]{1,20}", reply) or not 0 < int(reply) < 2**64:
+                await interaction.response.send_message(
+                    "❌ Введите числовой ID сообщения в параметре `reply`.", ephemeral=True,
+                )
+                return
+
+            await interaction.response.defer(ephemeral=True)
+            try:
+                reply_message = await channel.fetch_message(int(reply))
+            except discord.NotFound:
+                await interaction.followup.send(
+                    f"❌ В канале {channel.mention} нет сообщения с таким ID.", ephemeral=True,
+                )
+                return
+            except discord.Forbidden:
+                await interaction.followup.send(
+                    f"❌ Бот не может читать историю канала {channel.mention}.", ephemeral=True,
+                )
+                return
+            except discord.HTTPException:
+                await interaction.followup.send(
+                    "❌ Discord не смог проверить исходное сообщение. Попробуйте ещё раз.", ephemeral=True,
+                )
+                return
+            if reply_message.is_system():
+                await interaction.followup.send(
+                    "❌ Discord не позволяет отвечать на системные сообщения.", ephemeral=True,
+                )
+                return
+
         # 1. Prompt the user to send the text message
-        await interaction.response.send_message(
+        prompt = (
             f"✍️ **Ожидание ввода текста...**\n"
             f"Напишите текст объявления следующим сообщением в этот чат.\n"
             f"Вы можете использовать переносы строк (Enter), пинги и смайлики.\n"
-            f"*(У вас есть {SAY_INPUT_TIMEOUT_SECONDS // 60} минут)*",
-            ephemeral=True
+            f"*(У вас есть {SAY_INPUT_TIMEOUT_SECONDS // 60} минут)*"
         )
+        if reply_message is None:
+            await interaction.response.send_message(prompt, ephemeral=True)
+        else:
+            await interaction.followup.send(prompt, ephemeral=True)
 
         # 2. Define check: wait for message from THIS user in THIS channel
         def check(m):
@@ -269,11 +324,14 @@ class Admin(commands.Cog):
                 files_data=files_to_save,
                 scheduled_at=scheduled_at,
                 author_id=interaction.user.id,
+                reply_message_id=reply_message.id if reply_message is not None else None,
             )
 
             preview_header = f"**ПРЕВЬЮ ДЛЯ КАНАЛА {channel.mention}:**"
             if scheduled_at:
                 preview_header += f"\n🕒 Публикация: **{scheduled_at.strftime(POST_DATE_FORMAT)} МСК**"
+            if reply_message is not None:
+                preview_header += f"\nОтвет на [сообщение]({reply_message.jump_url}) от имени бота."
 
             if final_embed:
                 await interaction.followup.send(

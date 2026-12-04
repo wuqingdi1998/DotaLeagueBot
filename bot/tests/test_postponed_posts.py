@@ -64,7 +64,10 @@ def session_mock():
 async def test_confirm_queues_once_without_publishing_immediately():
     channel = SimpleNamespace(id=22, guild=SimpleNamespace(id=11), mention="#news")
     due = datetime.now(timezone.utc) + timedelta(days=1)
-    view = ConfirmSendView(channel, "Name", "avatar", "", "Body", None, [], due, 7)
+    reply_message_id = 1234567890123456789
+    view = ConfirmSendView(
+        channel, "Name", "avatar", "", "Body", None, [], due, 7, reply_message_id=reply_message_id,
+    )
     session, context = session_mock()
     interaction = interaction_mock()
     with patch("database.core.async_session", return_value=context), \
@@ -75,6 +78,7 @@ async def test_confirm_queues_once_without_publishing_immediately():
     send.assert_not_awaited()
     assert enqueue.call_args.kwargs["scheduled_at"] == due
     assert enqueue.call_args.kwargs["guild_id"] == 11
+    assert json.loads(enqueue.call_args.kwargs["payload"])["reply_message_id"] == reply_message_id
     assert "МСК" in interaction.followup.send.call_args_list[0].args[0]
 
 
@@ -150,7 +154,8 @@ def test_optional_parameter_has_requested_discord_name():
 
 
 @pytest.mark.parametrize("is_cancelled", [False, True])
-async def test_worker_delivers_persisted_post_after_restart_but_skips_cancelled(is_cancelled):
+@pytest.mark.parametrize("reply_message_id", [None, 1234567890123456789])
+async def test_worker_delivers_persisted_post_after_restart_but_skips_cancelled(is_cancelled, reply_message_id):
     from cogs.postponed_posts import PostponedPosts
 
     channel = MagicMock(spec=discord.TextChannel)
@@ -158,9 +163,14 @@ async def test_worker_delivers_persisted_post_after_restart_but_skips_cancelled(
     bot = SimpleNamespace(get_channel=lambda _: channel)
     session, context = session_mock()
     result = MagicMock()
-    payload = encode_post("Name", "avatar", "@everyone", "Body", None, [("a.png", b"a")])
+    payload = json.loads(encode_post(
+        "Name", "avatar", "@everyone", "Body", None, [("a.png", b"a")],
+        reply_message_id=reply_message_id,
+    ))
+    if reply_message_id is None:
+        del payload["reply_message_id"]  # Posts queued before reply was added have no such field.
     result.mappings.return_value.first.return_value = None if is_cancelled else {
-        "id": "one", "channel_id": 22, "payload": payload,
+        "id": "one", "channel_id": 22, "payload": json.dumps(payload),
     }
     session.execute.return_value = result
     with patch("cogs.postponed_posts.async_session", return_value=context), \
@@ -171,6 +181,7 @@ async def test_worker_delivers_persisted_post_after_restart_but_skips_cancelled(
     else:
         send.assert_awaited_once()
         assert send.call_args.args[-1] == [("a.png", b"a")]
+        assert send.call_args.kwargs["reply_message_id"] == reply_message_id
         assert session.execute.call_args.args[1]["status"] == "sent"
         session.commit.assert_awaited_once()
 
@@ -191,4 +202,9 @@ def test_production_command_verification_rejects_missing_option():
     with pytest.raises(RuntimeError):
         verify_postponed_commands(commands)
     commands[0].options = [SimpleNamespace(name="отложить", required=False)]
+    with pytest.raises(RuntimeError, match="reply"):
+        verify_postponed_commands(commands)
+    commands[0].options.append(SimpleNamespace(
+        name="reply", required=False, type=discord.AppCommandOptionType.string,
+    ))
     verify_postponed_commands(commands)

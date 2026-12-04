@@ -30,13 +30,17 @@ def require_future_date(scheduled_at: datetime, now: datetime | None = None) -> 
         raise ValueError("Время публикации уже прошло. Укажите будущую дату и время по Москве.")
 
 
-def encode_post(username, avatar_url, mentions, proc_text, embed, files_data) -> str:
+def encode_post(
+    username, avatar_url, mentions, proc_text, embed, files_data,
+    *, reply_message_id: int | None = None,
+) -> str:
     return json.dumps({
         "username": username,
         "avatar_url": avatar_url,
         "mentions": mentions,
         "proc_text": proc_text,
         "embed": embed.to_dict() if embed else None,
+        "reply_message_id": reply_message_id,
         "files": [{"name": name, "data": base64.b64encode(data).decode("ascii")}
                   for name, data in files_data],
     })
