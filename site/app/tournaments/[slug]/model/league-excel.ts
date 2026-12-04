@@ -28,7 +28,7 @@ export function leagueExcelSheets(title: string, season: {
         [cell("Опубликованная таблица. Скрытые туры не включены.", true)],
         headers.map((value, index) => ({ ...cell(value, index === 1), fontWeight: "bold", backgroundColor: "#233747", textColor: "#FFFFFF", wrap: true })),
         ...rows.map((row, index) => [
-          cell(isRanked ? index + 1 : null), cell(row.nickname, true), cell(row.dotaId),
+          cell(isRanked ? row.place ?? index + 1 : null), cell(row.nickname, true), cell(row.dotaId),
           cell(row.playedRounds), cell(row.wins), cell(row.draws), cell(row.losses),
           cell(row.adjustmentPoints), cell(row.activityPoints), cell(row.points),
           row.winRate === null ? cell(null) : { ...cell(row.winRate), type: Number, format: "0.00%" },

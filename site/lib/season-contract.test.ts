@@ -255,7 +255,7 @@ describe("season interface contract", () => {
 
   it("keeps legend explanations inline and removes the unused pending item", () => {
     expect(standingsInfo).not.toContain("Результат ещё не внесён");
-    expect(standingsInfo.match(/season-legend-explanation/g)).toHaveLength(3);
+    expect(standingsInfo.match(/season-legend-explanation/g)).toHaveLength(4);
     expect(styles).toMatch(
       /\.season-standings-legend p\.season-legend-explanation\s*\{[^}]*display:\s*block;/,
     );

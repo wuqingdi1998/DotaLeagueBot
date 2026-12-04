@@ -196,6 +196,67 @@ describe("season standings", () => {
     expect(standings[0].rounds["1"].outcome).toBe("pending");
   });
 
+  it("ranks season nine by penalty, then latest scored series, and shares unresolved places", () => {
+    const fixtures = [
+      ["A penalized winner", "team_b", "team_a"],
+      ["B last loss", "team_a", "team_b"],
+      ["C first draw", "draw", "draw"],
+      ["D second draw", "draw", "draw"],
+      ["E last win", "team_b", "team_a"],
+      ["F fewer points", "team_b", "draw"],
+      ["G last win", "team_b", "team_a"],
+    ] as const;
+    const completedMatches = fixtures.flatMap(([nickname, first, last], index) => {
+      const participant = {
+        playerId: String(index + 1), dotaId: String(index + 1), nickname,
+        avatarUrl: null, teamSide: "a" as const,
+      };
+      return [last, first].map((result, matchIndex): SeasonStandingMatch => ({
+        id: index * 2 + matchIndex + 1,
+        roundId: matchIndex === 0 ? 3 : 1,
+        status: "completed",
+        result,
+        teamAScore: result === "team_a" ? 2 : result === "draw" ? 1 : 0,
+        teamBScore: result === "team_b" ? 2 : result === "draw" ? 1 : 0,
+        participants: [participant],
+      }));
+    });
+    const draftMatch: SeasonStandingMatch = {
+      ...completedMatches[8], id: 21, roundId: 4, status: "draft", result: "team_b",
+    };
+    const hiddenMatch: SeasonStandingMatch = {
+      ...completedMatches[8], id: 22, roundId: 5, result: "team_b",
+    };
+    const standings = calculateSeasonStandings(
+      visibleSeasonRounds([
+        ...rounds,
+        { id: 4, roundNumber: 4, isVisible: true },
+        { id: 5, roundNumber: 5, isVisible: false },
+      ], false),
+      [draftMatch, hiddenMatch, ...completedMatches],
+      [],
+      {
+        usesFinalTieBreakers: true,
+        adjustments: [{ playerId: "1", amount: 1 }],
+        penalties: [{ playerId: "1", totalFires: 5, strikes: 1, stages: [5, 0, null, null],
+          suspendedRoundNumbers: [], pointAdjustment: -1, isExcluded: false }],
+        participantStates: [{ playerId: "7", section: "inactive", inactiveReason: "inactive" }],
+      },
+    );
+
+    const ranked = standings.filter((row) => row.section === "active")
+      .map(({ nickname, place, points }) => [nickname, place, points]);
+    expect(ranked).toEqual([
+      ["E last win", 1, 2],
+      ["C first draw", "2–3", 2],
+      ["D second draw", "2–3", 2],
+      ["B last loss", 4, 2],
+      ["A penalized winner", 5, 2],
+      ["F fewer points", 6, 1],
+    ]);
+    expect(standings.find((row) => row.playerId === "7")?.place).toBeUndefined();
+  });
+
   it("keeps historical activity points separate from manual p", () => {
     const standings = calculateSeasonStandings(
       rounds.slice(0, 1),

@@ -9,6 +9,7 @@ import { sortSeasonPenaltyEvents } from "@/lib/season-penalty-event-order";
 import {
   compareSeasonPenaltyStages,
   compareSeasonStandingPerformance,
+  seasonNineSlug,
 } from "@/lib/season-standings-order";
 import { useTournament } from "../hooks/TournamentContext";
 import type {
@@ -63,7 +64,8 @@ export function SeasonStandingsPanel() {
         </div>
         <div className="season-standings-actions">
           <SeasonStandingsInfo hasActivityPoints={standings.some((row) => row.hasActivityPoints)}
-            activityPointsNote={data.tournament.season_activity_points_note} />
+            activityPointsNote={data.tournament.season_activity_points_note}
+            usesFinalTieBreakers={data.tournament.slug === seasonNineSlug} />
           {season.data.isOrganizer && (
             <label className="season-preview-toggle">
               <input
@@ -148,7 +150,7 @@ function StandingsTable({
         <tbody>
           {rows.map((row, index) => (
             <tr key={row.playerId}>
-              <td className="season-place-column">{isRanked ? index + 1 : "—"}</td>
+              <td className="season-place-column">{isRanked ? row.place ?? index + 1 : "—"}</td>
               <PlayerIdentityCells
                 dotaId={row.dotaId}
                 nickname={row.nickname}

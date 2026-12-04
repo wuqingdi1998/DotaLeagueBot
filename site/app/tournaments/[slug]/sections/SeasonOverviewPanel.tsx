@@ -89,7 +89,7 @@ export function SeasonOverviewPanel() {
             <ol className="season-leaders">
               {leaders.map((row, index) => (
                 <li key={row.playerId}>
-                  <b>{index + 1}</b>
+                  <b>{row.place ?? index + 1}</b>
                   <span>
                     {row.nickname}
                     <OctoberClanBadge dotaId={row.dotaId} />

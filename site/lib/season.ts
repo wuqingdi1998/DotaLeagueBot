@@ -1,4 +1,4 @@
-import { compareSeasonStandingPerformance } from "./season-standings-order";
+import { rankSeasonStandings, trackSeasonStandingResults } from "./season-standings-order";
 
 export type SeasonRoundVisibility = {
   id: number;
@@ -22,6 +22,7 @@ export type SeasonStandingIdentity = Omit<
 export type SeasonStandingMatch = {
   id: number;
   roundId: number;
+  scheduledAt?: string | null;
   status: "draft" | "published" | "completed" | "cancelled";
   result: "team_a" | "draw" | "team_b" | null;
   teamAScore: number | null;
@@ -94,6 +95,7 @@ export type SeasonStandingModifiers = {
   substitutions?: SeasonStandingSubstitution[];
   penalties?: SeasonStandingPenalty[];
   participantStates?: SeasonStandingParticipantState[];
+  usesFinalTieBreakers?: boolean;
 };
 
 export type SeasonRoundCell = {
@@ -134,6 +136,7 @@ export type SeasonStanding = {
   penaltyStages: Array<number | null>;
   suspendedRoundNumbers: number[];
   rankSnapshot: number | null;
+  place?: number | string;
 };
 
 export const minimumSeasonRounds = 1;
@@ -249,6 +252,7 @@ export function calculateSeasonStandings(
   const allowedRoundNumbers = new Set(allowedRounds.values());
   const rows = new Map<string, SeasonStanding>();
   const playedRoundsByPlayer = new Map<string, Set<number>>();
+  const lastResults = trackSeasonStandingResults();
   const participantStates = new Map(
     (modifiers.participantStates ?? []).map((state) => [state.playerId, state]),
   );
@@ -327,6 +331,7 @@ export function calculateSeasonStandings(
       row.points += points;
 
       if (outcome !== "pending") {
+        lastResults.record(row.playerId, roundNumber, match, points);
         const playedRounds = playedRoundsByPlayer.get(participant.playerId) ??
           new Set<number>();
         playedRounds.add(roundNumber);
@@ -377,6 +382,7 @@ export function calculateSeasonStandings(
       if (substitution.gameNumber === null) {
         const outcome = participantOutcome(match, substitution.teamSide);
         const points = outcomePoints(outcome);
+        lastResults.record(row.playerId, roundNumber, match, points);
         cell.points += points;
         cell.outcome = outcome;
         row.points += points;
@@ -483,10 +489,5 @@ export function calculateSeasonStandings(
     }
   }
 
-  return [...rows.values()].sort(
-    (left, right) =>
-      (left.rankSnapshot ?? Number.MAX_SAFE_INTEGER) -
-        (right.rankSnapshot ?? Number.MAX_SAFE_INTEGER) ||
-      compareSeasonStandingPerformance(left, right),
-  );
+  return rankSeasonStandings([...rows.values()], modifiers.usesFinalTieBreakers ?? false, lastResults.pointsFor);
 }

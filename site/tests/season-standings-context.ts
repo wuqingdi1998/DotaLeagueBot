@@ -1,4 +1,5 @@
 import type { SeasonStanding } from "@/lib/season";
+import { seasonNineSlug } from "@/lib/season-standings-order";
 
 const isHistorical = new URLSearchParams(window.location.search).has("historical");
 const rows: SeasonStanding[] = Array.from({ length: 13 }, (_, index) => ({
@@ -13,12 +14,13 @@ const rows: SeasonStanding[] = Array.from({ length: 13 }, (_, index) => ({
   }])), section: index === 12 ? "inactive" : "active", inactiveReason: null,
   penaltyFires: 0, penaltyStrikes: 0, penaltyStages: [null, null, null, null],
   suspendedRoundNumbers: [], rankSnapshot: null,
+  place: !isHistorical && (index === 2 || index === 3) ? "3–4" : undefined,
 }));
 
 export function useTournament() {
   return {
     activeTab: "standings",
-    data: { tournament: { tournament_type: "seasonal", season_activity_points_note: "Базовые очки за активность этого сезона." } },
+    data: { tournament: { slug: isHistorical ? "league-season-8" : seasonNineSlug, tournament_type: "seasonal", season_activity_points_note: "Базовые очки за активность этого сезона." } },
     season: {
       data: {
         isOrganizer: true, standings: rows, previewStandings: rows,
