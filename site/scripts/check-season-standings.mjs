@@ -75,6 +75,9 @@ try {
         return bounds && bounds.top >= 15 && bounds.bottom <= innerHeight - 15;
       });
       assert.equal(await tooltip.getByText("Базовые очки за активность этого сезона.", { exact: false }).count(), historical ? 1 : 0);
+      assert.equal(await tooltip.getByText("тай-брейк определяет организатор", { exact: false }).count(), historical ? 0 : 1);
+      assert.deepEqual((await table.locator("tbody .season-place-column").allTextContents()).slice(0, 5),
+        historical ? ["1", "2", "3", "4", "5"] : ["1", "2", "3–4", "3–4", "5"]);
       const bounds = await tooltip.boundingBox();
       assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width + 1, "Scoring information must fit the screen");
       assert.ok(bounds.y >= 15 && bounds.y + bounds.height <= height - 15, "Scoring information must fit vertically");

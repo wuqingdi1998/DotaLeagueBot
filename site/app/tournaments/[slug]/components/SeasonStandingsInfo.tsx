@@ -3,9 +3,10 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { FiInfo } from "react-icons/fi";
 
-export function SeasonStandingsInfo({ hasActivityPoints, activityPointsNote }: {
+export function SeasonStandingsInfo({ hasActivityPoints, activityPointsNote, usesFinalTieBreakers }: {
   hasActivityPoints: boolean;
   activityPointsNote: string | null | undefined;
+  usesFinalTieBreakers: boolean;
 }) {
   const [isHovered, setIsHovered] = useState(false);
   const [isPinned, setIsPinned] = useState(false);
@@ -76,6 +77,12 @@ export function SeasonStandingsInfo({ hasActivityPoints, activityPointsNote }: {
         </p>}
         <p className="season-legend-explanation"><b>%WR</b> — процент выигранных карт. При равенстве очков выше
           ставится игрок с большим %WR, затем с большим числом сыгранных туров.</p>
+        {usesFinalTieBreakers && <p className="season-legend-explanation">
+          При итоговом подсчёте, если все эти показатели равны, выше ставится игрок с меньшим штрафом очков.
+          Затем сравнивается результат последнего сыгранного матча: победа выше ничьей, ничья выше поражения.
+          Если и результат одинаковый, тай-брейк определяет организатор. До его решения у игроков общее место,
+          например 3–4.
+        </p>}
       </aside>}
     </div>
   );

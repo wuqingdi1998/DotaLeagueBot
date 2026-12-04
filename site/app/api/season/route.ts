@@ -6,6 +6,7 @@ import {
   type SeasonStandingIdentity,
   type SeasonStandingMatch,
 } from "@/lib/season";
+import { seasonNineSlug } from "@/lib/season-standings-order";
 import { deriveSeasonFinalMedals } from "@/lib/season-finals";
 import {
   seasonRoundCancellationDeadline,
@@ -370,6 +371,7 @@ export async function GET(request: Request) {
   const standingMatches: SeasonStandingMatch[] = nestedMatches.map((match) => ({
     id: match.id,
     roundId: match.round_id,
+    scheduledAt: match.scheduled_at,
     status: match.status,
     result: match.result,
     teamAScore: match.team_a_score,
@@ -402,8 +404,10 @@ export async function GET(request: Request) {
     penaltyCooling,
   );
   const standingModifiers = {
+    usesFinalTieBreakers: slug === seasonNineSlug,
     adjustments: pointAdjustments.map((adjustment) => ({
       playerId: adjustment.player_id,
+      roundId: adjustment.round_id,
       amount: adjustment.amount,
       kind: adjustment.adjustment_kind,
     })),
@@ -427,6 +431,18 @@ export async function GET(request: Request) {
       standingsSnapshot: player.standings_snapshot,
     })),
   };
+  const publicRoundIds = new Set(publicRounds.map((round) => round.id));
+  const publicModifiers = standingModifiers.usesFinalTieBreakers ? {
+    ...standingModifiers,
+    adjustments: standingModifiers.adjustments.filter(({ roundId }) =>
+      roundId === null || publicRoundIds.has(roundId),
+    ),
+    penalties: isOrganizer ? seasonCoolingModifiers(
+      publicRounds,
+      penaltyEvents.filter((event) => publicRoundIds.has(event.round_id)),
+      penaltyCooling.filter((approval) => publicRoundIds.has(approval.round_id)),
+    ).penaltyStates : penaltyStates,
+  } : standingModifiers;
   const standings = calculateSeasonStandings(
     publicRounds.map((round) => ({
       id: round.id,
@@ -435,7 +451,7 @@ export async function GET(request: Request) {
     })),
     standingMatches,
     standingPlayers,
-    standingModifiers,
+    publicModifiers,
   );
   const previewStandings = isOrganizer
     ? calculateSeasonStandings(
