@@ -73,6 +73,7 @@ class PostponedPosts(commands.Cog):
                 await send_announcement(
                     channel, payload["username"], payload["avatar_url"], payload["mentions"],
                     payload["proc_text"], embed, decode_files(payload),
+                    reply_message_id=payload.get("reply_message_id"),
                 )
             except Exception as error:
                 # A multi-part post may be partially delivered; automatic retries could duplicate it.

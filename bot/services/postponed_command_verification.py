@@ -14,6 +14,9 @@ def verify_postponed_commands(commands):
     option = next((item for item in registered["say"].options if item.name == "отложить"), None)
     if option is None or option.required:
         raise RuntimeError("The optional /say отложить parameter is missing")
+    reply = next((item for item in registered["say"].options if item.name == "reply"), None)
+    if reply is None or reply.required or reply.type != discord.AppCommandOptionType.string:
+        raise RuntimeError("The optional /say reply text parameter is missing")
 
 
 async def main():
@@ -31,7 +34,7 @@ async def main():
                     raise
                 await asyncio.sleep(5)
             else:
-                print("Verified /say отложить and /postponed_del commands")
+                print("Verified /say отложить, /say reply and /postponed_del commands")
                 return
 
 
