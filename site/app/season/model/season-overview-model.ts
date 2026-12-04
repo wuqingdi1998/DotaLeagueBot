@@ -8,7 +8,6 @@ export const seasonTournamentLinkIds = [
   "cd-fastcup-7",
   "sd-fastcup-2",
   "fastcup-14",
-  "cd-fastcup-8",
 ] as const;
 
 export type SeasonTournamentLinkId =
@@ -170,16 +169,6 @@ export const fastCupOverviews: readonly FastCupOverview[] = [
     endsOn: "2026-10-11",
     format: "Capitan's Mode",
     accent: "cm",
-    tournamentHref: null,
-  }),
-  defineFastCup({
-    linkId: "cd-fastcup-8",
-    title: "Linken’s Sphere CD Fastcup #8",
-    prize: "2 000 ₽",
-    startsOn: "2026-12-05",
-    endsOn: "2026-12-06",
-    format: "Capitan's Draft",
-    accent: "cd",
     tournamentHref: null,
   }),
 ] as const;
