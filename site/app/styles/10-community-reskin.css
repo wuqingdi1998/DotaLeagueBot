@@ -329,6 +329,33 @@ body:has(.development-info-button) .community-shell .platform-footer {
     padding-inline-end: 100px;
   }
 
+  .community-shell .platform-footer:has(.organizer-archive-link) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 8px;
+  }
+
+  .community-shell .platform-footer:has(.organizer-archive-link) .platform-footer-links {
+    display: grid;
+  }
+
+  .community-shell .platform-footer .organizer-controls {
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .community-shell .platform-footer .site-break-toggle {
+    min-height: 34px;
+    border-radius: 0;
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+
+  .community-shell .platform-footer :is(.organizer-entry, .site-break-toggle) svg {
+    flex-shrink: 0;
+  }
+
   .community-shell .platform-footer-links {
     column-gap: 6px;
   }
