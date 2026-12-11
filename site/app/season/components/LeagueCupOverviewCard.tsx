@@ -13,7 +13,7 @@ export function LeagueCupOverviewCard({
   linkEditor,
 }: LeagueCupOverviewCardProps) {
   return (
-    <article className="season-feature-card season-cup-card">
+    <article id="league-cup" className="season-feature-card season-cup-card">
       <div className="season-card-heading">
         <div>
           <span className="season-card-kicker">Специальный турнир</span>

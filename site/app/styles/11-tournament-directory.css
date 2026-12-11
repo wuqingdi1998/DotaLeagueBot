@@ -243,14 +243,6 @@
 
 
 
-  .platform-hero {
-    grid-template-columns: 1fr;
-  }
-
-  .featured-event-column {
-    width: min(680px, 100%);
-  }
-
   .tournament-directory-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -272,108 +264,6 @@
   .mobile-navigation .compendium-navigation-link.is-locked {
     justify-content: flex-start;
     padding: 0 16px;
-  }
-
-  .platform-hero {
-    min-height: auto;
-    align-items: start;
-    gap: 24px;
-    padding: 18px 18px 28px;
-  }
-
-  .platform-hero > .hero-orb {
-    display: none;
-  }
-
-  .platform-hero h1 {
-    font-size: clamp(25px, 7.5vw, 35px);
-    line-height: 1.12;
-  }
-
-  .platform-numbers {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 22px;
-  }
-
-  .platform-numbers div {
-    min-height: 92px;
-    align-content: start;
-    border: 1px solid var(--line-strong);
-    border-radius: 14px;
-    padding: 12px 14px;
-    background: var(--surface);
-  }
-
-  .platform-numbers .platform-number-participants {
-    min-height: 78px;
-    grid-column: 1 / -1;
-    grid-template-columns: auto 1fr;
-    align-content: center;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .platform-numbers strong {
-    font-size: 28px;
-  }
-
-  .platform-numbers span {
-    font-size: 12px;
-  }
-
-  .featured-event-card {
-    min-height: 270px;
-    border-radius: 22px;
-  }
-
-  .platform-purpose {
-    padding: 36px 18px;
-  }
-
-  .platform-purpose > div:first-child,
-  .purpose-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .platform-purpose > div:first-child {
-    gap: 14px;
-  }
-
-  .platform-purpose .platform-purpose-title {
-    font-size: 25px;
-  }
-
-  .purpose-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-    margin-top: 19px;
-  }
-
-  .purpose-events-card {
-    display: none;
-  }
-
-  .purpose-grid article {
-    min-height: 170px;
-    border-radius: 11px;
-    padding: 16px;
-  }
-
-  .purpose-grid article > svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .purpose-grid h3 {
-    margin: 18px 0 8px;
-    font-size: 17px;
-  }
-
-  .purpose-grid p {
-    font-size: 13px;
-    line-height: 1.45;
   }
 
   .directory-hero {
