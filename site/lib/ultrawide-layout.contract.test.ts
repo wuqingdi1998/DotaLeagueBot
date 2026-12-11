@@ -11,16 +11,11 @@ describe("ultrawide layout limits", () => {
     );
   });
 
-  it("limits the home hero, purpose cards, and tournament directory", () => {
-    const home = style("10-community-home.css");
-
-    expect(home).toMatch(
-      /\.platform-hero\s*\{[^}]*grid-template-columns:\s*minmax\(0, 900px\) minmax\(360px, 600px\);[^}]*justify-content:\s*center;/,
+  it("limits the home content and tournament directory", () => {
+    expect(style("10-community-reskin.css")).toMatch(
+      /\.community-home\s*\{[^}]*max-width:\s*var\(--site-padded-content-max\);/,
     );
-    expect(home).toMatch(
-      /\.purpose-grid\s*\{[^}]*max-width:\s*var\(--site-content-max\);/,
-    );
-    expect(home).toMatch(
+    expect(style("10-community-home.css")).toMatch(
       /\.tournament-directory-grid\s*\{[^}]*max-width:\s*var\(--site-content-max\);/,
     );
   });

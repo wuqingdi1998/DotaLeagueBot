@@ -109,7 +109,8 @@ describe("header navigation", () => {
   });
 
   it("renders the signed-in navigation immediately on home and tournaments pages", () => {
-    expect(homePage).toContain("<CommunityHome initialUser={await getSession()} />");
+    expect(homePage).toContain("getSession()");
+    expect(homePage).toContain("<PlatformShell user={user} isCommunityHome>");
     expect(tournamentsPage).toContain(
       "<TournamentsDirectory initialUser={await getSession()} />",
     );

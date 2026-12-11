@@ -103,7 +103,7 @@ describe("tournament directory contract", () => {
 
   it("pulses only the registration status in every tournament card", () => {
     expect(tournamentCard).toContain("<TournamentStatusBadge");
-    expect(tournamentDirectory).toContain("<TournamentStatusBadge");
+    expect(tournamentDirectory).toContain("<TournamentCard");
     expect(tournamentStatusBadge).toContain('status === "registration"');
     expect(tournamentStatusBadge).not.toContain('status === "active"');
     expect(tournamentStatusStyles).toContain(

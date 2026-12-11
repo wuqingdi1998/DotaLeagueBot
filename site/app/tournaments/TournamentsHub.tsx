@@ -10,24 +10,16 @@ import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
-  FiArchive,
-  FiArrowRight,
   FiArrowUpRight,
   FiCalendar,
-  FiClock,
   FiCrosshair,
   FiPlus,
-  FiUsers,
 } from "react-icons/fi";
 import {
   SiteHeader,
   type SessionUser,
 } from "@/app/components/SiteHeader";
-import {
-  isPastTournament,
-  type TournamentStatus,
-} from "@/lib/tournaments";
-import { formatTournamentDateRange } from "@/lib/tournament-date";
+import type { TournamentStatus } from "@/lib/tournaments";
 import { OrganizerAccess } from "./OrganizerAccess";
 import { OrganizerArchiveLink } from "./OrganizerArchiveLink";
 import { TournamentCard } from "./hub/TournamentCard";
@@ -37,7 +29,6 @@ import {
   type TournamentDirectoryFilter,
   type TournamentListResponse,
 } from "./hub/tournament-hub-model";
-import { TournamentStatusBadge } from "./hub/TournamentStatusBadge";
 import { useTournamentArchivePreference } from "./hooks/useTournamentArchivePreference";
 
 const TournamentForm = dynamic(
@@ -90,12 +81,14 @@ export function PlatformShell({
   hasFooter = true,
   profileMenuExtras,
   hasLeagueBackdrop = false,
+  isCommunityHome = false,
 }: {
   children: React.ReactNode;
   user: SessionUser | null;
   hasFooter?: boolean;
   profileMenuExtras?: React.ReactNode;
   hasLeagueBackdrop?: boolean;
+  isCommunityHome?: boolean;
 }) {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   useEffect(() => {
@@ -105,7 +98,7 @@ export function PlatformShell({
 
   return (
     <main
-      className={`site-shell platform-shell${hasFooter ? " has-platform-footer" : ""}${hasLeagueBackdrop ? " league-backdrop-preview-shell" : ""}`}
+      className={`site-shell platform-shell${hasFooter ? " has-platform-footer" : ""}${isCommunityHome ? " community-shell" : ""}${hasLeagueBackdrop ? " league-backdrop-preview-shell" : ""}`}
       data-theme={theme}
     >
       {hasLeagueBackdrop && <LeagueBackdrop variantId={tournamentDirectoryBackdropId} />}
@@ -118,20 +111,24 @@ export function PlatformShell({
       {children}
       {hasFooter && (
         <footer className="site-footer platform-footer">
-          <Link className="brand" href="/">
-            <Image
-              src="/linkens-sphere-logo.png"
-              alt=""
-              width={48}
-              height={48}
-              unoptimized
-            />
-            <span>
-              <strong>Linken&apos;s Sphere</strong>
-              <small>Esports community</small>
-            </span>
-          </Link>
-          <p>Турниры, лиги и события нашего Dota-сообщества</p>
+          {!isCommunityHome && (
+            <>
+              <Link className="brand" href="/">
+                <Image
+                  src="/linkens-sphere-logo.png"
+                  alt=""
+                  width={48}
+                  height={48}
+                  unoptimized
+                />
+                <span>
+                  <strong>Linken&apos;s Sphere</strong>
+                  <small>Esports community</small>
+                </span>
+              </Link>
+              <p>Турниры, лиги и события нашего Dota-сообщества</p>
+            </>
+          )}
           <div className="platform-footer-links">
             <Link className="fearless-footer-link" href="/fearless-draft">
               <FiCrosshair /> Fearless Draft
@@ -150,133 +147,6 @@ export function PlatformShell({
         </footer>
       )}
     </main>
-  );
-}
-
-export function CommunityHome({
-  initialUser = null,
-}: { initialUser?: SessionUser | null } = {}) {
-  const { data, loading, error } = useTournamentList(initialUser);
-  const featured =
-    data.tournaments.find((item) => item.status === "active") ??
-    data.tournaments.find((item) => item.status === "registration") ??
-    data.tournaments.find((item) => item.status === "planned") ??
-    data.tournaments.find((item) => item.status === "finished");
-  const upcomingCount = data.tournaments.filter((item) =>
-    ["planned", "registration", "active"].includes(item.status),
-  ).length;
-  const archiveCount = data.tournaments.filter((item) =>
-    isPastTournament(item.status),
-  ).length;
-
-  return (
-    <PlatformShell user={data.user}>
-      <section className="platform-hero">
-        <div className="hero-orb hero-orb-one" />
-        <div className="hero-orb hero-orb-two" />
-        <div className="platform-hero-copy">
-          <h1>
-            Наши турниры живут здесь.
-            <span>Твоя история только начинается!</span>
-          </h1>
-          <p>
-            Постоянная площадка нашего Dota-сообщества: будущие события,
-            регистрация команд, расписание, результаты и архив прошедших
-            турниров.
-          </p>
-          <div className="platform-numbers">
-            <div>
-              <strong>{upcomingCount}</strong>
-              <span>текущих и будущих турниров</span>
-            </div>
-            <div>
-              <strong>{archiveCount}</strong>
-              <span>турниров проведено</span>
-            </div>
-            <div className="platform-number-participants">
-              <strong>500+</strong>
-              <span>участников приняли участие в наших турнирах</span>
-            </div>
-          </div>
-        </div>
-        <div className="featured-event-column">
-          <aside className="featured-event-card">
-            {loading ? (
-              <p>Загружаем ближайшее событие…</p>
-            ) : error ? (
-              <p>{error}</p>
-            ) : featured ? (
-              <>
-                <div className="featured-event-heading">
-                  <TournamentStatusBadge
-                    status={featured.status}
-                    variant="short"
-                  />
-                </div>
-                <h2>{featured.name}</h2>
-                <p>{featured.description}</p>
-                <div className="featured-date">
-                  <FiCalendar />
-                  {formatTournamentDateRange(
-                    featured.start_at,
-                    featured.end_at,
-                  )}
-                </div>
-                <a
-                  className="primary-button"
-                  href={`/tournaments/${featured.slug}`}
-                >
-                  Открыть событие <FiArrowRight />
-                </a>
-              </>
-            ) : (
-              <>
-                <p className="card-kicker">Турниры сообщества</p>
-                <h2>Новый турнир скоро появится</h2>
-                <p>
-                  Здесь будут опубликованы регистрация, расписание и результаты.
-                </p>
-                <Link className="primary-button" href="/tournaments">
-                  Открыть раздел <FiArrowRight />
-                </Link>
-              </>
-            )}
-          </aside>
-          <Link
-            className="primary-button featured-tournaments-link"
-            href="/tournaments"
-          >
-            Смотреть турниры <FiArrowRight />
-          </Link>
-        </div>
-      </section>
-
-      <section className="platform-purpose">
-        <div>
-          <h2 className="platform-purpose-title">
-            <span>Сайт сообщества</span>
-            <span>Linken&apos;s Sphere Esports</span>
-          </h2>
-        </div>
-        <div className="purpose-grid">
-          <article>
-            <FiClock />
-            <h3>Турниры</h3>
-            <p>Анонсы, регистрация, расписание и результаты соревнований.</p>
-          </article>
-          <article className="purpose-events-card">
-            <FiUsers />
-            <h3>Ивенты</h3>
-            <p>Шоу-матчи, трансляции и другие события нашего сообщества.</p>
-          </article>
-          <article>
-            <FiArchive />
-            <h3>Архив и Зал славы</h3>
-            <p>История прошедших событий, чемпионы и лучшие игроки.</p>
-          </article>
-        </div>
-      </section>
-    </PlatformShell>
   );
 }
 
