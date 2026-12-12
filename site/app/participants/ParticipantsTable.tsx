@@ -7,6 +7,9 @@ import { FiArchive, FiEdit3, FiSearch, FiX } from "react-icons/fi";
 import { PlayerServiceIcon } from "@/app/components/PlayerServiceIcon";
 import {
   filterParticipantDirectory,
+  getParticipantTierGroup,
+  participantTierOptions,
+  type ParticipantTierFilter,
   type ParticipantTierOrder,
 } from "@/lib/participant-filter";
 import { compactDiscordAvatarUrl } from "@/lib/avatar-url";
@@ -39,7 +42,7 @@ export function ParticipantsTable({
 }) {
   const [search, setSearch] = useState("");
   const [role, setRole] = useState<number | null>(null);
-  const [tier, setTier] = useState<number | null>(null);
+  const [tier, setTier] = useState<ParticipantTierFilter | null>(null);
   const [tierOrder, setTierOrder] = useState<ParticipantTierOrder>("desc");
   const [showArchived, setShowArchived] = useState(false);
   const [showManualTiers, setShowManualTiers] = useState(false);
@@ -79,6 +82,35 @@ export function ParticipantsTable({
           )}
         </label>
         <label>
+          <span>Порядок тиров</span>
+          <select
+            value={tierOrder}
+            onChange={(event) =>
+              setTierOrder(event.target.value as ParticipantTierOrder)
+            }
+          >
+            <option value="desc">12 → 1</option>
+            <option value="asc">1 → 12</option>
+          </select>
+        </label>
+        <label className="participant-tier-select">
+          <span>Тир</span>
+          <select
+            value={tier ?? ""}
+            onChange={(event) => {
+              const value = event.target.value;
+              setTier(participantTierOptions.find((option) => String(option) === value) ?? null);
+            }}
+          >
+            <option value="">Все тиры</option>
+            {participantTierOptions.map((value) => (
+              <option value={value} key={value}>
+                {value === "NA" ? value : "Тир " + value}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
           <span>Роль</span>
           <select
             value={role ?? ""}
@@ -94,36 +126,22 @@ export function ParticipantsTable({
             ))}
           </select>
         </label>
-        <label>
-          <span>Тир</span>
-          <select
-            value={tier ?? ""}
-            onChange={(event) =>
-              setTier(event.target.value ? Number(event.target.value) : null)
-            }
-          >
-            <option value="">Все тиры</option>
-            {Array.from({ length: 12 }, (_, index) => index + 1).map(
-              (value) => (
-                <option value={value} key={value}>
-                  Тир {value}
-                </option>
-              ),
-            )}
-          </select>
-        </label>
-        <label>
-          <span>Порядок тиров</span>
-          <select
-            value={tierOrder}
-            onChange={(event) =>
-              setTierOrder(event.target.value as ParticipantTierOrder)
-            }
-          >
-            <option value="desc">От большего</option>
-            <option value="asc">От меньшего</option>
-          </select>
-        </label>
+        <div className="participant-tier-filter" role="group" aria-labelledby="participant-tier-label">
+          <span id="participant-tier-label">Тир</span>
+          <div className="participant-tier-options">
+            {participantTierOptions.map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-label={value === "NA" ? "NA, тиры 1, 2 и 3" : "Тир " + value}
+                aria-pressed={tier === value}
+                onClick={() => setTier((selected) => selected === value ? null : value)}
+              >
+                {value}
+              </button>
+            ))}
+          </div>
+        </div>
         {isOrganizer && (
           <label className="participant-archive-toggle">
             <input
@@ -239,7 +257,9 @@ function ParticipantTierCell({
   isTableCell?: boolean;
 }) {
   const isOutdated = player.tierStatus !== "current";
-  const value = isOutdated ? "!" : (player.tier ?? "—");
+  const tierGroup = getParticipantTierGroup(player.tier);
+  const value = isOutdated ? "!" : (tierGroup ?? "—");
+  const tierStyle = isOutdated ? " outdated" : tierGroup === "NA" ? " participant-tier-na" : "";
   const title = isOutdated
     ? "Ранг неактуален"
     : `Тир игрока ${player.nickname}`;
@@ -250,7 +270,7 @@ function ParticipantTierCell({
       )}
       {isOrganizer && player.kind === "registered" ? (
         <button
-          className={`participant-tier editable${isOutdated ? " outdated" : ""}`}
+          className={`participant-tier editable${tierStyle}`}
           type="button"
           onClick={onEdit}
           title={isOutdated ? "Ранг неактуален" : `Изменить ${title.toLowerCase()}`}
@@ -260,7 +280,7 @@ function ParticipantTierCell({
         </button>
       ) : (
         <span
-          className={`participant-tier${isOutdated ? " outdated" : ""}`}
+          className={`participant-tier${tierStyle}`}
           title={isOutdated ? "Ранг неактуален" : undefined}
         >
           {value}

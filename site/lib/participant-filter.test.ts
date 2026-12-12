@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   filterParticipantDirectory,
+  getParticipantTierGroup,
+  participantTierOptions,
   type ParticipantDirectoryFilters,
 } from "./participant-filter";
 import type { ParticipantDirectoryPlayer } from "./participants";
@@ -78,6 +80,24 @@ describe("participant directory filters", () => {
         tierOrder: "asc",
       }).map(({ tier }) => tier),
     ).toEqual([1, 6, 12]);
+  });
+
+  it("groups current tiers 1 through 3 as NA without changing stored tiers", () => {
+    const players = [
+      player("tier-1", 1, 1, 2),
+      player("tier-2", 2, 1, 2),
+      player("tier-3", 3, 1, 2),
+      player("tier-4", 4, 1, 2),
+      player("outdated-2", 2, 1, 2, "outdated"),
+      { ...player("no-tier", 0, 1, 2), tier: null },
+    ];
+
+    expect(participantTierOptions).toEqual([4, 5, 6, 7, 8, 9, 10, 11, 12, "NA"]);
+    expect(players.map(({ tier }) => getParticipantTierGroup(tier))).toEqual(["NA", "NA", "NA", 4, "NA", null]);
+    expect(
+      filterParticipantDirectory(players, { ...defaultFilters, tier: "NA" })
+        .map(({ tier }) => tier),
+    ).toEqual([3, 2, 1]);
   });
 
   it("always places outdated tiers last and excludes them from tier filters", () => {

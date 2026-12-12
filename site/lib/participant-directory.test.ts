@@ -129,7 +129,7 @@ describe("hall of fame and participant directory", () => {
     expect(participantsLoader).not.toContain("latest_tier.tier");
     expect(participantsLoader).not.toContain("known_tier");
     expect(participantsLoader).toContain("buildPlayerLinks(dotaId)");
-    expect(participantsTable).toContain('player.tier ?? "—"');
+    expect(participantsTable).toContain("getParticipantTierGroup(player.tier)");
     expect(participantsTable).not.toContain("`Тир ${player.tier}`");
     expect(participantsTable).toContain('["dotabuff", "stratz", "steam"]');
     expect(participantsTable).toContain("participant-links");
