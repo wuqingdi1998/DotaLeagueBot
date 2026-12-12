@@ -95,16 +95,30 @@
 
 .participant-card .participants-player {
   width: 100%;
+  min-height: 0;
+  align-self: stretch;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
   text-align: center;
 }
 
+.participant-card:has(.participant-inactive-badge) .participants-player {
+  padding-block-start: 24px;
+}
+
+.participant-card .participants-player > span {
+  flex-shrink: 0;
+}
+
 .participant-card .participants-player > img,
 .participant-card .participants-player > i {
-  width: clamp(46px, 4vw, 62px);
-  height: clamp(46px, 4vw, 62px);
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  flex: 0 1 clamp(80px, 7.5vw, 110px);
+  aspect-ratio: 1;
   border-radius: var(--site-corner);
 }
 
