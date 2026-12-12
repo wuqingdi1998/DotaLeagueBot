@@ -93,6 +93,65 @@
   border-color: var(--blue-strong);
 }
 
+.participant-card[data-subscription-rune] {
+  --rune-glow: 33%;
+  --rune-shimmer: 47%;
+  --rune-controls: 22%;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 54% 46% at 58% 32%,
+      color-mix(in srgb, var(--rune-nickname-start) var(--rune-glow), transparent), transparent),
+    radial-gradient(ellipse 56% 23% at 16% 97%,
+      color-mix(in srgb, var(--rune-nickname-end) var(--rune-controls), transparent), transparent),
+    radial-gradient(ellipse 38% 21% at 95% 96%,
+      color-mix(in srgb, var(--rune-nickname-start) var(--rune-controls), transparent), transparent),
+    var(--surface);
+}
+
+.site-shell[data-theme="light"] .participant-card[data-subscription-rune] {
+  --rune-glow: 25%;
+  --rune-shimmer: 37%;
+  --rune-controls: 17%;
+}
+
+.participant-card[data-subscription-rune]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 51% 44% at 36% 27%,
+      color-mix(in srgb, var(--rune-nickname-end) var(--rune-shimmer), transparent), transparent),
+    radial-gradient(ellipse 55% 20% at 20% 96%,
+      color-mix(in srgb, var(--rune-nickname-start) var(--rune-controls), transparent), transparent),
+    radial-gradient(ellipse 42% 19% at 91% 94%,
+      color-mix(in srgb, var(--rune-nickname-end) var(--rune-controls), transparent), transparent);
+  opacity: 0.75;
+}
+
+.participant-card[data-subscription-rune] :is(.participant-links a, .participant-tier):not(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--rune-nickname-end) 33%, var(--line));
+  background:
+    color-mix(in srgb, var(--rune-nickname-end) 13%, var(--surface-soft));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .participant-card[data-subscription-rune]::before {
+    animation: participant-card-rune-shimmer 5.5s ease-in-out infinite alternate;
+  }
+
+  .participant-card[data-subscription-rune]:nth-child(even)::before {
+    animation-delay: -2.75s;
+  }
+}
+
+@keyframes participant-card-rune-shimmer {
+  from { opacity: 0.34; }
+  to { opacity: 1; }
+}
+
 .participant-card .participants-player {
   width: 100%;
   min-height: 0;

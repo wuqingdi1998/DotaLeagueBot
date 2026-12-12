@@ -1,4 +1,4 @@
-/* Shared subscription rune colors and icons beside player nicknames */
+/* Shared subscription rune palette, nicknames and icons */
 
 .subscription-rune-identity {
   display: inline-flex;
@@ -32,37 +32,42 @@
 
 .subscription-rune-nickname-water {
   background: none;
-  color: #26bfd6;
+  color: var(--rune-nickname-start);
   -webkit-text-fill-color: currentColor;
   animation: none;
 }
 
-.subscription-rune-nickname-damage {
+[data-subscription-rune="water"] {
+  --rune-nickname-start: #26bfd6;
+  --rune-nickname-end: #26bfd6;
+}
+
+[data-subscription-rune="damage"] {
   --rune-nickname-start: #2f32cf;
   --rune-nickname-end: #38c2fd;
 }
 
-.subscription-rune-nickname-illusion {
+[data-subscription-rune="illusion"] {
   --rune-nickname-start: #fafadc;
   --rune-nickname-end: #ffde08;
 }
 
-.subscription-rune-nickname-arcane {
+[data-subscription-rune="arcane"] {
   --rune-nickname-start: #cc37d1;
   --rune-nickname-end: #ffb1d8;
 }
 
-.subscription-rune-nickname-invisibility {
+[data-subscription-rune="invisibility"] {
   --rune-nickname-start: #5913d1;
   --rune-nickname-end: #ad2ae9;
 }
 
-.subscription-rune-nickname-haste {
+[data-subscription-rune="haste"] {
   --rune-nickname-start: #fc5454;
   --rune-nickname-end: #c50303;
 }
 
-.subscription-rune-nickname-regeneration {
+[data-subscription-rune="regeneration"] {
   --rune-nickname-start: #9fffa5;
   --rune-nickname-end: #207910;
 }
