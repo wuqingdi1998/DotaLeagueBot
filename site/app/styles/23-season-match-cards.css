@@ -37,7 +37,7 @@
   flex: 0 0 42px;
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   color: var(--text);
   font-size: 17px;
@@ -68,7 +68,7 @@
   min-width: max-content;
   align-items: center;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   padding: 8px 12px;
   color: var(--text);
   font-size: 13px;
@@ -108,7 +108,7 @@
   scroll-margin-top: 110px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
 }
 
@@ -151,7 +151,7 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: 15px;
+  border-radius: var(--site-corner);
   background: var(--surface);
 }
 
@@ -181,7 +181,7 @@
   align-items: center;
   gap: 7px;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   padding: 5px 10px;
   background: var(--surface-blue);
   color: var(--text);
@@ -231,7 +231,7 @@
   width: 36px;
   height: 36px;
   place-items: center;
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   background: var(--blue-gradient);
   color: #fff;
   font-size: 13px;
@@ -304,7 +304,7 @@
   justify-items: center;
   gap: 7px;
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: var(--site-corner);
   padding: 16px 10px;
   background: var(--surface);
 }
@@ -338,7 +338,7 @@
 .season-match-outcome {
   width: fit-content;
   margin: 0 18px 16px;
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   padding: 7px 11px;
   background: rgba(43, 154, 104, 0.13);
   color: #237a54;
@@ -378,7 +378,7 @@
   align-items: center;
   gap: 5px;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   padding: 7px 9px;
   color: var(--blue-strong);
   font-size: 13px;

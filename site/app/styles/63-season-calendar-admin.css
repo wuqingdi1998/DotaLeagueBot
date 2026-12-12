@@ -1,7 +1,7 @@
 .calendar-editor {
   margin-top: 34px;
   border: 1px solid var(--line-strong);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   padding: 26px;
   background: var(--surface-blue);
 }
@@ -35,7 +35,7 @@
   justify-content: center;
   gap: 7px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
@@ -101,7 +101,7 @@
   width: 100%;
   min-height: 48px;
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 0 13px;
   background: var(--surface);
   color: var(--text);
@@ -163,7 +163,7 @@
   justify-content: center;
   gap: 8px;
   border: 0;
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 0 17px;
   background: var(--blue-gradient);
   color: #fff;
@@ -216,7 +216,7 @@
   align-items: center;
   gap: 10px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   padding: 9px 10px;
   background: var(--surface);
 }
@@ -274,7 +274,7 @@
 
 @media (max-width: 560px) {
   .calendar-editor {
-    border-radius: 16px;
+    border-radius: var(--site-corner);
     padding: 18px;
   }
 

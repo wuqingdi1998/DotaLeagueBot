@@ -14,7 +14,7 @@
   min-width: 0;
   margin: 0;
   padding: 10px;
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   box-shadow: none;
 }
 
@@ -46,7 +46,7 @@
   width: 260px;
   min-height: 0;
   padding: 14px;
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   box-shadow: none;
 }
 
@@ -120,7 +120,7 @@
   min-height: 65px;
   gap: 6px;
   padding: 8px;
-  border-radius: 10px;
+  border-radius: var(--site-corner);
 }
 
 .compendium-results-page--compact .compendium-personal-results article > svg {
@@ -163,7 +163,7 @@
 
 .compendium-results-page--compact .compendium-race-result {
   padding: 8px;
-  border-radius: 10px;
+  border-radius: var(--site-corner);
 }
 
 .compendium-results-page--compact .compendium-race-result > span {
@@ -177,7 +177,7 @@
 }
 
 .compendium-results-page--compact .compendium-results-table {
-  border-radius: 9px;
+  border-radius: var(--site-corner);
 }
 
 .compendium-results-page--compact .compendium-results-table-heading,

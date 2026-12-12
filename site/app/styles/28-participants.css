@@ -40,7 +40,7 @@
 .participant-admin-dialog input {
   min-height: 46px;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   padding: 0 12px;
   outline: 0;
   background: var(--surface);
@@ -54,7 +54,7 @@
   align-items: center;
   gap: 8px;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   padding: 0 13px;
   background: var(--surface);
   color: var(--text);
@@ -108,7 +108,7 @@
   place-items: center;
   justify-self: start;
   border: 1px solid var(--line-strong);
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   padding: 0;
   background: var(--surface-soft);
   color: var(--text);
@@ -144,7 +144,7 @@
   height: 42px;
   place-items: center;
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   color: var(--text);
   transition:
@@ -180,7 +180,7 @@
 .participant-admin-dialog {
   width: min(100%, 480px);
   border: 1px solid var(--line-strong);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   padding: 24px;
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -212,7 +212,7 @@
   height: 38px;
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   color: var(--text);
   cursor: pointer;
@@ -248,7 +248,7 @@
 .archive-player-admin button {
   min-height: 44px;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   padding: 0 18px;
   background: var(--surface-soft);
   color: var(--text);
@@ -312,7 +312,7 @@
 .archive-player-card {
   align-self: start;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--site-corner);
   padding: 22px;
   background: var(--surface);
 }
@@ -351,7 +351,7 @@
 
 .archive-alias-list span {
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   padding: 7px 11px;
   background: var(--surface-soft);
 }
@@ -375,7 +375,7 @@
   justify-content: space-between;
   gap: 14px;
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: var(--site-corner);
   padding: 10px 13px;
   background: var(--surface-soft);
   color: var(--text);
@@ -456,7 +456,7 @@
   .participant-links a {
     width: 30px;
     height: 30px;
-    border-radius: 9px;
+    border-radius: var(--site-corner);
   }
 
   .participant-links svg {

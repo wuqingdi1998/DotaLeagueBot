@@ -21,7 +21,7 @@
   display: grid;
   gap: 10px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   padding: 18px;
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -86,7 +86,7 @@
   width: 16px;
   height: 16px;
   flex: 0 0 16px;
-  border-radius: 5px;
+  border-radius: var(--site-corner);
 }
 
 .season-standings-legend i.win { background: #2b9a68; }
@@ -209,7 +209,7 @@
 .season-finalists {
   margin: 20px 0;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   padding: 20px;
   background: var(--surface);
 }
@@ -227,7 +227,7 @@
   gap: 18px;
   border: 1px solid var(--line);
   border-left: 4px solid #aebdca;
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   padding: 14px 16px;
   background: var(--surface-soft);
 }
@@ -302,7 +302,7 @@
   display: grid;
   gap: 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   padding: 18px;
   background: var(--surface-soft);
 }
@@ -368,7 +368,7 @@
   justify-content: space-between;
   gap: 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   padding: 11px 12px;
   background: var(--surface);
 }

@@ -6,7 +6,7 @@
   align-items: center;
   background: rgba(244, 201, 107, 0.12);
   border: 1px solid rgba(244, 201, 107, 0.28);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   color: var(--season-player-tier-color);
   display: inline-flex;
   font-size: 0.74rem;

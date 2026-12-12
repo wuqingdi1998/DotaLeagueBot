@@ -56,7 +56,7 @@
   justify-content: center;
   gap: 8px;
   border: 1px solid rgba(79, 222, 200, 0.45);
-  border-radius: 13px;
+  border-radius: var(--site-corner);
   padding: 0 18px;
   background: rgba(41, 196, 171, 0.12);
   color: #6ce6d2;
@@ -69,7 +69,7 @@
   margin-top: 20px;
   padding: 25px;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -99,7 +99,7 @@
   margin: 0;
   padding: 7px 10px 10px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
 }
 
 .prediction-admin-opening legend {
@@ -117,7 +117,7 @@
   gap: 9px;
   padding: 0 13px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   color: var(--text);
   white-space: nowrap;
@@ -144,7 +144,7 @@
   min-height: 44px;
   padding: 0 11px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   color: var(--text);
 }
@@ -164,7 +164,7 @@
   gap: 13px;
   padding: 18px;
   border: 1px solid rgba(73, 215, 193, 0.24);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
 }
 
@@ -190,7 +190,7 @@
   margin-top: 18px;
   padding: 0 18px;
   border: 0;
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   background: linear-gradient(135deg, #1ba887, #187dba);
   color: white;
   font-weight: 900;
@@ -205,7 +205,7 @@
   overflow: hidden;
   margin-top: 14px;
   border: 1px solid var(--line);
-  border-radius: 17px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
 }
 
@@ -230,7 +230,7 @@
 }
 
 .prediction-admin-results { display: grid; gap: 1px; }
-.prediction-admin-results article { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 13px; background: var(--surface-soft); }
+.prediction-admin-results article { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: var(--site-corner); background: var(--surface-soft); }
 .prediction-admin-results article > div { display: grid; flex: 1; gap: 3px; }
 .prediction-admin-results article span { color: var(--muted); font-size: 12px; }
 .prediction-admin-results select { width: 84px; }
@@ -269,7 +269,7 @@
   gap: 7px;
   padding: 9px 12px;
   border: 1px solid rgba(255, 104, 104, 0.42);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: rgba(108, 28, 35, 0.3);
   color: #ffb0b0;
   font: inherit;
@@ -295,7 +295,7 @@
   white-space: nowrap;
 }
 .prediction-admin-empty { color: var(--muted); }
-.prediction-admin-message { position: sticky; bottom: 18px; margin: 18px auto 0; padding: 14px 18px; border: 1px solid rgba(81, 224, 199, 0.45); border-radius: 13px; background: #123f45; color: white; text-align: center; }
+.prediction-admin-message { position: sticky; bottom: 18px; margin: 18px auto 0; padding: 14px 18px; border: 1px solid rgba(81, 224, 199, 0.45); border-radius: var(--site-corner); background: #123f45; color: white; text-align: center; }
 
 .final-prediction-team-grid {
   display: grid;

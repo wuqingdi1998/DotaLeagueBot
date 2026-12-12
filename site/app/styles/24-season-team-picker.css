@@ -5,7 +5,7 @@
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: var(--site-corner);
   padding: 0;
   background: var(--surface-soft);
 }
@@ -26,7 +26,7 @@
 
 .season-team-picker > legend b {
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   padding: 4px 8px;
   color: var(--muted);
   font-size: 11px;
@@ -73,7 +73,7 @@
   align-items: center;
   gap: 10px;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 9px 10px;
   background: var(--surface);
   cursor: pointer;
@@ -111,7 +111,7 @@
   width: 34px;
   height: 34px;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: var(--blue-gradient);
   color: #fff;
   font-size: 12px;
@@ -156,7 +156,7 @@
   gap: 9px;
   margin: 0;
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: var(--site-corner);
   padding: 12px;
   background: var(--surface-soft);
 }
@@ -175,7 +175,7 @@
   align-items: center;
   gap: 8px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   padding: 8px 9px;
   background: var(--surface);
 }

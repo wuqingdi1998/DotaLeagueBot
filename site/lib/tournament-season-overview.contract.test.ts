@@ -44,7 +44,7 @@ describe("season league overview", () => {
     expect(recentRound).toContain("match.team_b_score");
   });
 
-  it("renders five linked circular player avatars without service buttons", () => {
+  it("renders five linked player avatars with shared corners without service buttons", () => {
     expect(recentRound).toContain(".slice(0, 5)");
     expect(recentRound).toContain('seasonTeamLineupSlots(match, "a")');
     expect(recentRound).toContain('seasonTeamLineupSlots(match, "b")');
@@ -52,7 +52,7 @@ describe("season league overview", () => {
     expect(recentRound).not.toContain("buildPlayerLinks");
     expect(styles).not.toContain("season-recent-service-link");
     expect(styles).toMatch(
-      /\.season-recent-player-avatar\s*\{[\s\S]*?border-radius: 50%;/,
+      /\.season-recent-player-avatar\s*\{[\s\S]*?border-radius: var\(--site-corner\);/,
     );
     expect(styles).toContain("grid-template-columns: repeat(5");
   });

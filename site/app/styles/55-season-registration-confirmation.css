@@ -1,7 +1,7 @@
 .season-registration-confirmation-dialog {
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   box-shadow: var(--shadow);
   color: var(--text);
   margin: auto;

@@ -37,7 +37,7 @@
   .fearless-draft-stage:fullscreen .fearless-slot-step {
     min-width: 22px;
     height: 22px;
-    border-radius: 6px;
+    border-radius: var(--site-corner);
     font-size: 11px;
   }
   .fearless-draft-stage:fullscreen .fearless-ban-list .fearless-slot-step {

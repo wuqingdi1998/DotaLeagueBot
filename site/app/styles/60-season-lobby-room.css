@@ -12,7 +12,7 @@
 .season-room-captain-transfer,
 .season-room-organizer-captains {
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   background: var(--surface);
 }
 
@@ -84,7 +84,7 @@
   width: 42px;
   height: 42px;
   place-items: center;
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   background: var(--blue-gradient);
   color: #fff;
   font-style: normal;
@@ -121,7 +121,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   padding: 6px 8px;
   background: color-mix(in srgb, var(--blue) 13%, var(--surface));
   color: var(--blue-strong);
@@ -133,7 +133,7 @@
   min-width: 0;
   min-height: 42px;
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   padding: 9px 11px;
   background: var(--surface);
   color: var(--text);
@@ -175,7 +175,7 @@
 
 .season-room-force-start {
   border: 1px solid rgba(214, 91, 110, 0.42);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 10px 14px;
   background: rgba(189, 78, 94, 0.09);
   color: #d65b6e;
@@ -223,7 +223,7 @@
   align-items: center;
   gap: 8px;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 10px;
   cursor: pointer;
 }
@@ -365,7 +365,7 @@
   min-width: 0;
   min-height: 44px;
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   padding: 9px 11px;
   background: var(--surface);
   color: var(--text);
@@ -387,14 +387,14 @@
 .season-room-draft {
   min-width: 0;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: var(--site-corner);
 }
 
 .season-room-draft-perspective {
   margin: 0;
   border: 1px solid var(--line);
   border-bottom: 0;
-  border-radius: 16px 16px 0 0;
+  border-radius: var(--site-corner) var(--site-corner) 0 0;
   padding: 11px 15px;
   background: var(--surface);
   color: var(--muted);
@@ -412,7 +412,7 @@
 
 .season-room-draft-loading {
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   padding: 28px;
   background: var(--surface);
   color: var(--muted);

@@ -16,7 +16,7 @@
   align-items: center;
   gap: 8px;
   border: 1px solid var(--line) !important;
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 0 14px;
   background: transparent;
   color: var(--muted);
@@ -40,7 +40,7 @@
   width: max-content;
   max-width: 260px;
   border: 1px solid rgba(237, 101, 117, 0.45);
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   padding: 6px 8px;
   background: var(--surface);
   color: #ed6575;
@@ -65,7 +65,7 @@
   align-items: center;
   flex-direction: column;
   border: 1px solid var(--line-strong);
-  border-radius: 26px;
+  border-radius: var(--site-corner);
   padding: clamp(34px, 7vw, 64px);
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -73,7 +73,7 @@
 }
 
 .site-break-card > img {
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   box-shadow: 0 14px 38px rgba(0, 195, 255, 0.22);
 }
 
@@ -109,5 +109,5 @@
   .organizer-controls > button,
   .site-break-control,
   .site-break-toggle { width: 100%; justify-content: center; }
-  .site-break-card { border-radius: 20px; padding: 36px 22px; }
+  .site-break-card { border-radius: var(--site-corner); padding: 36px 22px; }
 }

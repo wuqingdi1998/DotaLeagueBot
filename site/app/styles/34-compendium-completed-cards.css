@@ -7,7 +7,7 @@
   width: 100%;
   padding: 10px 12px;
   border: 1px solid rgba(46, 174, 131, 0.28);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   background: rgba(45, 183, 137, 0.08);
 }
 

@@ -33,7 +33,7 @@
   width: 34px;
   height: 19px;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   transition: background 160ms ease, border-color 160ms ease;
 }

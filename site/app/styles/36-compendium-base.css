@@ -6,7 +6,7 @@
   margin-top: 24px;
   padding: 0 18px;
   border: 1px solid rgba(245, 201, 91, 0.46);
-  border-radius: 13px;
+  border-radius: var(--site-corner);
   background: rgba(245, 201, 91, 0.1);
   color: #f9d775;
   font-weight: 600;
@@ -99,7 +99,7 @@
   column-gap: 10px;
   padding: 18px 20px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -123,7 +123,7 @@
 .compendium-base-list {
   padding: 36px;
   border: 1px solid var(--line);
-  border-radius: 26px;
+  border-radius: var(--site-corner);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -156,7 +156,7 @@
 .compendium-base-participant {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
 }
 
@@ -185,7 +185,7 @@
   width: 44px;
   height: 44px;
   place-items: center;
-  border-radius: 13px;
+  border-radius: var(--site-corner);
   background: linear-gradient(135deg, #0d9fc6, #2456a6);
   color: #fff;
   font-weight: 600;
@@ -257,7 +257,7 @@
 .compendium-base-reward {
   padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: var(--site-corner);
   background: var(--surface);
 }
 
@@ -320,7 +320,7 @@
   min-height: 32px;
   padding: 0 11px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   color: var(--muted);
   font-size: 12px;
 }
@@ -330,7 +330,7 @@
   margin-top: 0;
   padding: 0 11px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
 }
 
 .compendium-base-heroes > .winner {
@@ -358,7 +358,7 @@
 .compendium-base-empty {
   margin: 0;
   padding: 22px;
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   background: var(--surface);
   color: var(--quiet);
   text-align: center;
@@ -392,7 +392,7 @@
 
   .compendium-base-list {
     padding: 20px 14px;
-    border-radius: 20px;
+    border-radius: var(--site-corner);
   }
 
   .compendium-base-list-heading {

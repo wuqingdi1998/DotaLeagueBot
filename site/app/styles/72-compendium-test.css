@@ -8,7 +8,7 @@
 .compendium-test-controls-title { display: flex; align-items: center; justify-content: space-between; }
 .compendium-test-controls p { margin: 0; color: var(--muted); font-size: 13px; }
 .compendium-test-controls nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.compendium-test-controls button, .compendium-test-controls select { padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--text); background: var(--surface); cursor: pointer; font: inherit; font-size: 13px; }
+.compendium-test-controls button, .compendium-test-controls select { padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: var(--site-corner); color: var(--text); background: var(--surface); cursor: pointer; font: inherit; font-size: 13px; }
 .compendium-test-controls label { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .compendium-test-controls select { min-width: 0; flex: 1; }
 .compendium-test-controls button[aria-current] { border-color: #f4c869; color: #f4c869; }

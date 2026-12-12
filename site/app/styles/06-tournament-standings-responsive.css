@@ -41,7 +41,7 @@
   .standing-team-emblem {
     width: 30px;
     height: 30px;
-    border-radius: 8px;
+    border-radius: var(--site-corner);
   }
 }
 
@@ -71,7 +71,7 @@
   .standing-team-emblem {
     width: 26px;
     height: 26px;
-    border-radius: 7px;
+    border-radius: var(--site-corner);
     font-size: 11px;
   }
 

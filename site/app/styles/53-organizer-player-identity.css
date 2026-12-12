@@ -29,7 +29,7 @@
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(216, 61, 79, 0.55);
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   background: rgba(216, 61, 79, 0.14);
   color: #d83d4f;
   font-size: 13px;

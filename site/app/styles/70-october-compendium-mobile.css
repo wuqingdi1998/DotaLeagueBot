@@ -2,7 +2,7 @@
 @media (max-width: 960px) {
   .october-compendium-preview {
     --compendium-mobile-gap: 14px;
-    --compendium-mobile-radius: 16px;
+    --compendium-mobile-radius: var(--site-corner);
     padding-bottom: 24px;
   }
 
@@ -86,7 +86,7 @@
     gap: 12px;
     padding: 10px;
     margin-bottom: 14px;
-    border-radius: 12px;
+    border-radius: var(--site-corner);
   }
 
   .october-clan-prize-copy p { font-size: 13px; line-height: 1.4; }
@@ -188,7 +188,7 @@
   .october-compendium-preview .compendium-star-race-heading h2 { font-size: 25px; line-height: 1.2; }
   .october-compendium-preview .compendium-star-race-summary { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
   .october-compendium-preview .compendium-star-race-counter,
-  .october-compendium-preview .compendium-star-race-prize { min-height: 0; padding: 10px; border-radius: 12px; }
+  .october-compendium-preview .compendium-star-race-prize { min-height: 0; padding: 10px; border-radius: var(--site-corner); }
   .october-compendium-preview .compendium-star-race-summary span { text-transform: none; letter-spacing: normal; }
   .october-compendium-preview .compendium-star-race-counter {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 20px;
@@ -206,7 +206,7 @@
   .october-compendium-preview .compendium-star-race-total-value { grid-column: 1; grid-row: 2; }
   .october-compendium-preview .compendium-star-race-rank-value { grid-column: 2; grid-row: 2; }
   .october-compendium-preview .compendium-star-race-prize { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 3px 10px; padding: 8px 10px; }
-  .october-compendium-preview .compendium-star-race-prize > svg:first-of-type { width: 32px; height: 32px; padding: 7px; border-radius: 10px; }
+  .october-compendium-preview .compendium-star-race-prize > svg:first-of-type { width: 32px; height: 32px; padding: 7px; border-radius: var(--site-corner); }
   .october-compendium-preview .compendium-star-race-prize-name > strong { font-size: 13px; line-height: 1.35; }
   .october-compendium-preview .october-race-rules-mobile summary { min-height: 44px; padding: 8px 10px; gap: 8px; }
   .october-compendium-preview .october-race-rules-mobile summary strong { align-self: center; line-height: 1.2; }
@@ -225,10 +225,10 @@
     width: 100%;
     margin-bottom: 10px;
     padding: 8px 12px;
-    border-radius: 12px;
+    border-radius: var(--site-corner);
   }
   .october-compendium-preview .compendium-section-heading h2 { margin: 0; font-size: 26px; }
-  .october-compendium-preview .compendium-mobile-swipe-hint { justify-content: flex-start; padding: 6px 10px; border-radius: 10px; }
+  .october-compendium-preview .compendium-mobile-swipe-hint { justify-content: flex-start; padding: 6px 10px; border-radius: var(--site-corner); }
   .october-compendium-preview .compendium-quest-grid { align-items: start; }
   .october-compendium-preview .compendium-quest { min-height: 0; padding: 14px; border-radius: var(--compendium-mobile-radius); }
   .october-compendium-preview .compendium-quest-heading { gap: 8px; margin-bottom: 12px; }
@@ -237,7 +237,7 @@
   .october-compendium-preview .compendium-quest-heading-actions { gap: 6px; flex-shrink: 0; }
   .october-compendium-preview .compendium-reward { gap: 4px; padding: 7px 9px; }
   .october-compendium-preview .compendium-heroes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .october-compendium-preview .compendium-hero-portrait { border-radius: 8px; }
+  .october-compendium-preview .compendium-hero-portrait { border-radius: var(--site-corner); }
   .october-compendium-preview .compendium-hero strong { margin: 4px 0 0; font-size: 12px; white-space: normal; line-height: 1.2; }
   .october-compendium-preview .compendium-condition { flex: none; margin: 12px 0; font-size: 14px; line-height: 1.45; }
   .october-compendium-preview .compendium-check-button { min-height: 44px; font-size: 15px; }
@@ -269,7 +269,7 @@
     display: block;
     min-height: 42px;
     border: 1px solid rgba(239, 214, 137, 0.42);
-    border-radius: 10px;
+    border-radius: var(--site-corner);
     padding: 8px 12px;
     background: rgba(25, 35, 39, 0.9);
     color: #f2d67d;

@@ -4,7 +4,7 @@
     linear-gradient(135deg, color-mix(in srgb, var(--cyan) 8%, transparent), transparent),
     var(--surface-soft);
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   display: flex;
   gap: 24px;
   justify-content: space-between;

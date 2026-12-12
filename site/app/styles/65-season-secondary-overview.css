@@ -55,7 +55,7 @@
 .fast-cup-card {
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
 }
@@ -207,7 +207,7 @@
 
 @media (max-width: 560px) {
   .fast-cups-overview {
-    border-radius: 19px;
+    border-radius: var(--site-corner);
     padding: 18px;
   }
 

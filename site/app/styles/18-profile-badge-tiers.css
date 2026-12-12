@@ -46,7 +46,7 @@
 
 .profile-event-badge-platinum::after {
   inset: 3px;
-  border-radius: 7px;
+  border-radius: var(--site-corner);
   background:
     linear-gradient(90deg, var(--badge-glint) 0 11px, transparent 11px) top left / 18px 2px no-repeat,
     linear-gradient(180deg, var(--badge-glint) 0 11px, transparent 11px) top left / 2px 18px no-repeat,

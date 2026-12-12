@@ -37,7 +37,7 @@
   gap: 8px;
   padding: 0 16px;
   border: 1px solid rgba(79, 222, 200, 0.45);
-  border-radius: 13px;
+  border-radius: var(--site-corner);
   background: rgba(41, 196, 171, 0.12);
   color: #6ce6d2;
   font-weight: 800;
@@ -65,7 +65,7 @@
   overflow: hidden;
   padding: 20px;
   border: 1px solid rgba(79, 218, 197, 0.34);
-  border-radius: 21px;
+  border-radius: var(--site-corner);
   background:
     radial-gradient(circle at 50% -20%, rgba(70, 225, 202, 0.2), transparent 48%),
     linear-gradient(145deg, rgba(18, 126, 133, 0.12), rgba(57, 80, 170, 0.08)),
@@ -129,7 +129,7 @@
   height: 70px;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   background: rgba(242, 250, 251, 0.94);
 }
 
@@ -156,7 +156,7 @@
 .compendium-score-picks button {
   min-height: 39px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   color: var(--text);
   font-size: 15px;
@@ -197,7 +197,7 @@
   align-content: center;
   gap: 8px;
   border: 1px dashed rgba(80, 216, 196, 0.37);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   background: linear-gradient(135deg, rgba(57, 207, 184, 0.07), rgba(77, 99, 206, 0.05));
   color: var(--muted);
 }

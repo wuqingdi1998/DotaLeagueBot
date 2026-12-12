@@ -83,7 +83,7 @@ describe("Fearless Draft board interface", () => {
 
   it("keeps portrait corners parallel to the hero card border", () => {
     expect(board).toMatch(
-      /\.fearless-attribute-group button\s*\{[^}]*--fearless-hero-card-radius:\s*7px;[^}]*border:\s*2px solid transparent;[^}]*border-radius:\s*var\(--fearless-hero-card-radius\);/,
+      /\.fearless-attribute-group button\s*\{[^}]*--fearless-hero-card-radius:\s*var\(--site-corner\);[^}]*border:\s*2px solid transparent;[^}]*border-radius:\s*var\(--fearless-hero-card-radius\);/,
     );
     expect(board).toMatch(
       /\.fearless-hero-image\s*\{[^}]*border-radius:\s*calc\(var\(--fearless-hero-card-radius\) - 2px\);/,

@@ -86,7 +86,7 @@ describe("header navigation", () => {
       /\.compendium-navigation-link\.is-live\s*\{[^}]*\n\s*color:\s*transparent;/,
     );
     expect(navigationStyles).toMatch(
-      /\.compendium-navigation-link\.is-live\[aria-current="page"\]::before\s*\{[^}]*inset:\s*0 0 var\(--navigation-bottom, 0px\);[^}]*border-radius:\s*13px 13px 0 0;[^}]*compendium-selection-expand/,
+      /\.compendium-navigation-link\.is-live\[aria-current="page"\]::before\s*\{[^}]*inset:\s*0 0 var\(--navigation-bottom, 0px\);[^}]*border-radius:\s*var\(--site-corner\) var\(--site-corner\) 0 0;[^}]*compendium-selection-expand/,
     );
     expect(navigationStyles).toContain("@keyframes compendium-selection-expand");
     expect(navigationStyles).toMatch(

@@ -38,7 +38,7 @@
   .public-profile-avatar {
     width: 96px;
     height: 96px;
-    border-radius: 22px;
+    border-radius: var(--site-corner);
   }
 
   .public-profile-name-row {

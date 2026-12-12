@@ -57,7 +57,7 @@
   gap: 18px;
   margin-top: 34px;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   padding: 22px 26px;
   background: var(--surface);
   box-shadow: 0 16px 46px rgba(3, 25, 39, 0.13);
@@ -68,7 +68,7 @@
   width: 46px;
   height: 46px;
   place-items: center;
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   background: var(--surface-blue);
   color: var(--blue);
   font-size: 23px;
@@ -107,7 +107,7 @@
 .october-launch-decision {
   margin-top: 24px;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   padding: clamp(22px, 3vw, 34px);
   background: var(--surface);
 }
@@ -145,7 +145,7 @@
   display: grid;
   gap: 8px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   padding: 20px;
   background: var(--surface);
 }
@@ -174,7 +174,7 @@
   display: grid;
   gap: 8px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   padding: 22px;
   background: var(--surface-soft);
 }
@@ -267,7 +267,7 @@
 .october-launch-decision button {
   min-height: 48px;
   border: 0;
-  border-radius: 13px;
+  border-radius: var(--site-corner);
   padding: 0 20px;
   background: #2abe7c;
   color: #071d15;
@@ -292,7 +292,7 @@
   gap: 12px;
   margin-top: 18px;
   border: 1px solid rgba(232, 172, 38, 0.45);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   padding: 15px 18px;
   background: rgba(232, 172, 38, 0.1);
 }

@@ -13,7 +13,7 @@
 .ab-field-unit .ab-portrait{flex:1;min-height:0;width:100%;filter:drop-shadow(0 3px 3px #0009)}
 .ab-enemy-unit .ab-portrait{scale:-1 1}
 .ab-field-unit small{font-family:var(--ab-font-heading),Georgia,serif;font-size:24px;line-height:1;white-space:nowrap;color:#fff;text-shadow:0 1px 4px #000}
-.ab-unit-level{font-size:20px;line-height:1.15;color:#fff;text-shadow:0 1px 3px #000;background:#102544ae;border-radius:14px;padding:1px 8px;white-space:nowrap}
+.ab-unit-level{font-size:20px;line-height:1.15;color:#fff;text-shadow:0 1px 3px #000;background:#102544ae;border-radius:var(--site-corner);padding:1px 8px;white-space:nowrap}
 .ab-game .ab-field-slot.is-selected:after{background:#40baff66;box-shadow:0 0 0 2px #8eeaff}
 .ab-game .ab-field-slot:active{transform:translate(-50%,-50%)}
 .ab-empty-unit{height:100%;display:grid;place-items:center;font-size:46px;color:#b5e6fa}
@@ -29,13 +29,13 @@
 .ab-roster-sorting button{display:flex;align-items:center;gap:12px;font-size:22px;min-height:46px;padding:6px 14px}
 .ab-roster-sorting button[aria-pressed=true]{border-color:var(--ab-gold);color:var(--ab-gold);background:#263950}
 .ab-roster .ab-grid{display:grid;grid-template-columns:repeat(var(--roster-columns),minmax(0,152px));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:10px;align-items:stretch;min-height:0;min-width:0}
-.ab-roster .ab-card{height:100%;aspect-ratio:auto;border-radius:6px}
+.ab-roster .ab-card{height:100%;aspect-ratio:auto;border-radius:var(--site-corner)}
 .ab-roster .ab-card .ab-portrait{background-size:cover;background-position:center 30%}
 .ab-roster .ab-card-caption{padding:10px 4px 5px;background:linear-gradient(transparent,#071728ef 25%)}
 .ab-roster .ab-card-caption strong{font-size:24px;line-height:1.05;margin:0}
 .ab-roster .ab-card-caption>span{display:none}
-.ab-roster .ab-card .ab-card-role{top:6px;left:6px;width:30px;height:30px;font-size:26px;line-height:26px;padding:0;border-radius:50%;background:#102744d9}
-.ab-roster-level{position:absolute;top:6px;right:6px;font-size:18px;line-height:1.25;background:#102744df;border-radius:4px;padding:1px 4px;text-shadow:0 1px #000}
+.ab-roster .ab-card .ab-card-role{top:6px;left:6px;width:30px;height:30px;font-size:26px;line-height:26px;padding:0;border-radius:var(--site-corner);background:#102744d9}
+.ab-roster-level{position:absolute;top:6px;right:6px;font-size:18px;line-height:1.25;background:#102744df;border-radius:var(--site-corner);padding:1px 4px;text-shadow:0 1px #000}
 .ab-roster .ab-card-check{left:36%;top:24%;font-size:38px}
 .ab-roster .ab-pager{margin-left:auto;font-size:22px;padding:0;gap:10px}
 .ab-roster .ab-pager button{font-size:28px;min-height:44px;padding:2px 12px}

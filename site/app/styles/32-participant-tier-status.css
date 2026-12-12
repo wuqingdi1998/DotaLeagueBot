@@ -20,7 +20,7 @@
 
 .participant-inactive-badge {
   border: 1px solid rgba(216, 61, 79, 0.42);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   padding: 5px 8px;
   background: rgba(216, 61, 79, 0.12);
   color: #d83d4f;

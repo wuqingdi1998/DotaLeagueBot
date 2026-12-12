@@ -44,7 +44,7 @@
 .season-recent-match {
   background: var(--surface-soft);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   display: grid;
   overflow: hidden;
 }
@@ -83,7 +83,7 @@
 
 .season-recent-team {
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   min-width: 0;
   padding: 8px;
 }
@@ -130,7 +130,7 @@
 .season-recent-player-split {
   background: var(--surface);
   border: 2px solid color-mix(in srgb, var(--blue) 48%, var(--line));
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   height: 42px;
@@ -149,7 +149,7 @@
   align-items: center;
   background: var(--surface);
   border: 2px solid color-mix(in srgb, var(--blue) 48%, var(--line));
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   color: var(--text);
   display: grid;
   height: 42px;
@@ -218,7 +218,7 @@
 }
 
 .season-recent-player-avatar-image {
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   display: grid;
   height: 100%;
   object-fit: cover;

@@ -43,7 +43,7 @@
   flex: none;
   min-height: 44px;
   padding-inline: 14px;
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   background: var(--blue-solid);
   color: white;
 }

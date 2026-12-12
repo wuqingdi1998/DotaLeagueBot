@@ -24,7 +24,7 @@
   flex-wrap: wrap;
   gap: 10px;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   padding: 9px 14px;
   background: var(--surface-blue);
   color: var(--blue-deep);
@@ -100,7 +100,7 @@
   min-height: 344px;
   justify-self: center;
   border: 1px solid var(--line-strong);
-  border-radius: 28px;
+  border-radius: var(--site-corner);
   padding: 22px;
   background:
     linear-gradient(150deg, rgba(0, 195, 255, 0.2), transparent 43%),
@@ -148,7 +148,7 @@
   z-index: 2;
   width: 112px;
   height: auto;
-  border-radius: 34px;
+  border-radius: var(--site-corner);
   box-shadow: 0 20px 60px rgba(0, 195, 255, 0.3);
 }
 
@@ -190,7 +190,7 @@
 }
 
 .poster-dates span {
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   padding: 5px 7px;
   background: var(--blue-gradient);
   color: #fff;
@@ -253,7 +253,7 @@
   height: 10px;
   margin-top: 6px;
   border: 2px solid var(--quiet);
-  border-radius: 50%;
+  border-radius: var(--site-corner);
 }
 
 .poster-participation p {
@@ -310,7 +310,7 @@
   flex: 0 0 auto;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.42);
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
   font-family: "5ka Sans Design", sans-serif;

@@ -10,7 +10,7 @@
   padding: 6px 10px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
 }
 .compendium-clan-result.is-winner { border-color: var(--clan-result-gold); background: linear-gradient(135deg, #b7943420, var(--surface)); }
 .compendium-clan-result > img { grid-area: emblem; width: 32px; height: 32px; object-fit: contain; }
@@ -29,7 +29,7 @@
   --clan-prize-grid: color-mix(in srgb, var(--line) 70%, var(--muted));
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   background: var(--surface);
 }
 

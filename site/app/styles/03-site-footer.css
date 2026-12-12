@@ -28,7 +28,7 @@
 }
 
 .site-footer .brand img {
-  border-radius: 0;
+  border-radius: var(--site-corner);
   box-shadow: none;
 }
 

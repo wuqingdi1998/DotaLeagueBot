@@ -269,7 +269,7 @@
     border-right: 0;
     border-bottom: 0;
     border-left: 0;
-    border-radius: 24px 24px 0 0;
+    border-radius: var(--site-corner) var(--site-corner) 0 0;
     padding: 35px 20px 28px;
   }
 
@@ -405,7 +405,7 @@
   .tournament-editor,
   .applications-panel {
     padding: 14px;
-    border-radius: 16px;
+    border-radius: var(--site-corner);
   }
 
   .tournament-content-editor .editor-heading h3 {

@@ -194,7 +194,7 @@
   width: 27px;
   height: 27px;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   background: #36c98b;
   color: #fff;
   box-shadow: 0 7px 15px rgba(54, 201, 139, 0.24);
@@ -213,7 +213,7 @@
 .boosty-supporters {
   min-width: 0;
   border: 1px solid var(--line-strong);
-  border-radius: 24px;
+  border-radius: var(--site-corner);
   padding: 26px;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   box-shadow: var(--shadow);
@@ -246,7 +246,7 @@
   align-items: center;
   gap: 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   padding: 12px;
   background: var(--surface);
   box-shadow: 0 12px 32px rgba(5, 45, 70, 0.08);
@@ -260,7 +260,7 @@
   flex: 0 0 auto;
   place-items: center;
   border: 2px solid rgba(240, 189, 41, 0.52);
-  border-radius: 17px;
+  border-radius: var(--site-corner);
   background: linear-gradient(135deg, #ffcf49, #ef8d21);
   color: #192839;
   font-size: 22px;
@@ -293,7 +293,7 @@
 .boosty-supporters-empty,
 .boosty-supporters-note {
   border: 1px solid var(--line);
-  border-radius: 17px;
+  border-radius: var(--site-corner);
   margin: 0;
   padding: 22px;
   background: var(--surface);
@@ -332,7 +332,7 @@
   .boosty-plan-card {
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 20px;
+    border-radius: var(--site-corner);
     background: var(--surface);
     box-shadow: 0 14px 38px rgba(5, 45, 70, 0.09);
   }
@@ -379,7 +379,7 @@
     width: 18px;
     height: 18px;
     flex: 0 0 auto;
-    border-radius: 6px;
+    border-radius: var(--site-corner);
     padding: 2px;
     background: #36c98b;
     color: #fff;

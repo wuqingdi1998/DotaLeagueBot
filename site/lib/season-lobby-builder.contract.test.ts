@@ -195,7 +195,7 @@ describe("season lobby builder contract", () => {
     );
   });
 
-  it("shows circular tier badges in reserve and assigned lobby slots", () => {
+  it("shows tier badges with shared corners in reserve and assigned lobby slots", () => {
     expect(reserve).toContain(
       'className="season-builder-player-tier season-builder-tier-badge"',
     );
@@ -203,7 +203,7 @@ describe("season lobby builder contract", () => {
       'className="season-builder-slot-tier season-builder-tier-badge"',
     );
     expect(builderStyles).toMatch(
-      /\.season-builder-tier-badge \{[\s\S]*?border-radius: 50%;/,
+      /\.season-builder-tier-badge \{[\s\S]*?border-radius: var\(--site-corner\);/,
     );
   });
 

@@ -27,7 +27,7 @@
   align-items: center;
   gap: 13px;
   border: 1px solid rgba(240, 168, 63, 0.45);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   padding: 13px 15px;
   background: color-mix(in srgb, #f0a83f 9%, var(--surface));
 }
@@ -44,7 +44,7 @@
 .fearless-end-request button {
   min-height: 38px;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   padding: 0 14px;
   background: var(--surface-soft);
   color: var(--text);
@@ -61,7 +61,7 @@
   align-items: center;
   gap: 14px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   padding: 5px 16px;
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -90,7 +90,7 @@
 .fearless-turn {
   display: flex; box-sizing: border-box; width: 300px; height: 50px;
   min-width: 300px; align-items: center; justify-content: center; gap: 12px;
-  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--site-corner); overflow: hidden;
   padding: 12px 22px; background: var(--surface-soft);
 }
 
@@ -113,7 +113,7 @@
 .fearless-team-panel {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   background: var(--surface);
 }
 
@@ -175,7 +175,7 @@
   overflow: hidden;
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   color: var(--quiet);
 }
@@ -197,7 +197,7 @@
   height: 42px;
   overflow: hidden;
   border: 1px solid rgba(239, 100, 114, 0.4);
-  border-radius: 5px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
 }
 .fearless-ban-list > div.phase-start { margin-left: 12px; }
@@ -238,7 +238,7 @@
 .fearless-history {
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   background: var(--surface);
 }
 
@@ -266,7 +266,7 @@
   align-items: center;
   gap: 8px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   padding: 0 11px;
   background: var(--surface-soft);
   color: var(--muted);
@@ -322,7 +322,7 @@
   gap: 4px;
 }
 .fearless-attribute-group button {
-  --fearless-hero-card-radius: 7px;
+  --fearless-hero-card-radius: var(--site-corner);
   min-width: 0;
   border: 2px solid transparent;
   border-radius: var(--fearless-hero-card-radius);
@@ -376,12 +376,12 @@
   grid-template-columns: 58px minmax(0, 1fr);
   gap: 8px;
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 10px;
   background: var(--surface-soft);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
 }
-.fearless-hero-confirm > img { width: 58px; height: 100%; min-height: 74px; grid-row: 1 / 3; border-radius: 7px; object-fit: cover; }
+.fearless-hero-confirm > img { width: 58px; height: 100%; min-height: 74px; grid-row: 1 / 3; border-radius: var(--site-corner); object-fit: cover; }
 .fearless-hero-confirm > div { display: flex; min-width: 0; flex: 1; flex-direction: column; }
 .fearless-hero-confirm span { color: var(--muted); font-size: 10px; }
 .fearless-hero-confirm strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -389,7 +389,7 @@
   grid-column: 2;
   min-height: 46px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   padding: 0 20px;
   color: #fff;
   cursor: pointer;
