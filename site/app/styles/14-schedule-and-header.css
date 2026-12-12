@@ -57,7 +57,7 @@
   min-height: 68px;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
 }
 
@@ -66,7 +66,7 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   color: #fff;
   background: var(--blue-gradient);
   font-size: 1.15rem;
@@ -104,7 +104,7 @@
 .player-tier {
   padding: 5px 9px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   color: var(--muted);
   font-size: 0.92rem;
   font-weight: 700;
@@ -127,7 +127,7 @@
   margin: 8px 0 0;
   padding: 10px 14px;
   border-left: 3px solid #ffb547;
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   color: var(--text);
   background: color-mix(in srgb, #ffb547 10%, transparent);
   font-size: 0.94rem;
@@ -152,7 +152,7 @@
   min-height: 62px;
   padding: 18px 20px 18px 72px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   background: var(--surface);
   color: var(--text);
   font-size: 1rem;
@@ -169,7 +169,7 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   color: #061b29;
   background: var(--blue);
   font-weight: 800;
@@ -205,7 +205,7 @@
   align-items: end;
   gap: 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   padding: 16px;
   background: var(--surface-soft);
 }
@@ -223,7 +223,7 @@
   width: 100%;
   min-height: 46px;
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 11px 13px;
   background: var(--surface);
   color: var(--text);
@@ -245,7 +245,7 @@
 
 .archive-rosters-admin details {
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   background: var(--surface);
 }
 

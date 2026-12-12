@@ -1,7 +1,7 @@
 .season-lobby-builder {
   background: linear-gradient(145deg, rgba(14, 35, 48, 0.98), rgba(7, 23, 33, 0.98));
   border: 1px solid rgba(244, 201, 107, 0.28);
-  border-radius: 20px;
+  border-radius: var(--site-corner);
   display: grid;
   gap: 18px;
   margin: 24px 0;
@@ -30,7 +30,7 @@
 
 .season-builder-status {
   border: 1px solid currentColor;
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   font-size: 0.78rem;
   font-weight: 800;
   padding: 7px 11px;
@@ -68,7 +68,7 @@
   align-items: center;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   color: var(--muted);
   cursor: pointer;
   display: inline-flex;
@@ -88,7 +88,7 @@
   align-items: center;
   background: rgba(103, 216, 239, 0.055);
   border: 1px solid rgba(103, 216, 239, 0.16);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   display: flex;
   gap: 16px;
   justify-content: space-between;
@@ -111,7 +111,7 @@
 .season-builder-reserve {
   background: rgba(0, 0, 0, 0.16);
   border: 1px solid rgba(244, 201, 107, 0.18);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   display: grid;
   gap: 10px;
   padding: 13px;
@@ -129,7 +129,7 @@
   align-items: center;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   color: var(--text);
   cursor: grab;
   display: grid;
@@ -197,7 +197,7 @@
   align-items: center;
   background: rgba(244, 201, 107, 0.12);
   border: 1px solid rgba(244, 201, 107, 0.28);
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   color: var(--season-player-tier-color);
   display: inline-flex;
   flex: 0 0 28px;
@@ -222,7 +222,7 @@
 .season-builder-lobby {
   background: rgba(0, 0, 0, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   display: grid;
   gap: 12px;
   padding: 15px;
@@ -263,7 +263,7 @@
 .season-builder-lobby-schedule input {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   color: var(--text);
   min-height: 38px;
   padding: 7px 9px;
@@ -295,7 +295,7 @@
   align-items: center;
   background: rgba(255, 255, 255, 0.025);
   border: 1px dashed rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   display: grid;
   gap: 8px;
   grid-template-columns: 24px minmax(0, 1fr) auto auto 26px;

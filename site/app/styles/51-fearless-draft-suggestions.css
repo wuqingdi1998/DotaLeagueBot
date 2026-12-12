@@ -71,7 +71,7 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 2px;
   border: 1px solid color-mix(in srgb, var(--fearless-suggestion-player-color) 68%, transparent);
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   padding: 4px;
   background: color-mix(in srgb, var(--fearless-suggestion-player-color) 18%, var(--surface-soft));
 }
@@ -84,7 +84,7 @@
   height: 100%;
   overflow: hidden;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--site-corner);
   padding: 0;
   background: #06131e;
   color: #fff;

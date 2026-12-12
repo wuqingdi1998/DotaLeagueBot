@@ -26,7 +26,7 @@
   height: clamp(124px, 13vw, 174px);
   flex: 0 0 auto;
   border: 3px solid rgba(0, 195, 255, 0.62);
-  border-radius: 34px;
+  border-radius: var(--site-corner);
   object-fit: cover;
   box-shadow: 0 22px 58px rgba(0, 150, 213, 0.2);
 }
@@ -103,7 +103,7 @@
   min-height: 42px;
   align-items: center;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   padding: 0 14px;
   background: var(--surface-blue);
   color: var(--blue-deep);
@@ -136,7 +136,7 @@
   width: max-content;
   max-width: 220px;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   padding: 8px 10px;
   background: var(--text);
   color: var(--bg);
@@ -175,7 +175,7 @@
   align-items: center;
   gap: 8px;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   padding: 0 14px;
   background: var(--surface);
   color: var(--text);
@@ -205,7 +205,7 @@
   width: 100%;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   border: 1px solid var(--line-strong);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   overflow: hidden;
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -289,7 +289,7 @@
   align-items: center;
   min-height: 130px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   padding: 22px 24px;
   background: var(--surface);
   color: var(--text);
@@ -351,7 +351,7 @@
 
 .profile-side-card {
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   padding: 28px;
   background: var(--surface);
   box-shadow: 0 14px 44px rgba(24, 98, 141, 0.08);
@@ -372,7 +372,7 @@
   align-items: center;
   gap: 12px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   padding: 10px 14px;
   background: var(--surface-soft);
 }
@@ -423,7 +423,7 @@
   display: grid;
   gap: 4px;
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: var(--site-corner);
   padding: 12px 14px;
   background: var(--surface-soft);
 }
@@ -475,7 +475,7 @@
   place-items: center;
   align-content: center;
   border: 1px dashed var(--line-strong);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   padding: 36px;
   background: var(--surface);
   text-align: center;

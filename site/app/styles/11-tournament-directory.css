@@ -58,7 +58,7 @@
 .tournament-seasonal-badge {
   background: color-mix(in srgb, var(--cyan) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--cyan) 55%, transparent);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   color: var(--cyan);
   font-size: 0.72rem;
   font-weight: 800;
@@ -156,7 +156,7 @@
   justify-content: center;
   flex-direction: column;
   border: 1px dashed var(--line-strong);
-  border-radius: 24px;
+  border-radius: var(--site-corner);
   padding: 45px;
   background: var(--surface);
   color: var(--muted);
@@ -254,7 +254,7 @@
   .mobile-menu-button {
     width: 46px;
     height: 46px;
-    border-radius: 0;
+    border-radius: var(--site-corner);
     font-size: 19px;
   }
 

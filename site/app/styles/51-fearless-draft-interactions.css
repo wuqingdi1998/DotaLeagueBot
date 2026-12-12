@@ -34,7 +34,7 @@
   height: 19px;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 5px;
+  border-radius: var(--site-corner);
   padding: 0 3px;
   background: rgba(2, 10, 17, 0.82);
   color: #fff;
@@ -49,7 +49,7 @@
   height: 26px;
   right: 0;
   bottom: 0;
-  border-radius: 7px;
+  border-radius: var(--site-corner);
   padding: 0;
   font-size: 12px;
 }
@@ -59,7 +59,7 @@
   height: 22px;
   right: 0;
   bottom: 0;
-  border-radius: 6px;
+  border-radius: var(--site-corner);
   padding: 0;
   font-size: 11px;
 }
@@ -224,7 +224,7 @@
   width: 64px;
   height: 64px;
   flex-basis: 64px;
-  border-radius: 12px;
+  border-radius: var(--site-corner);
 }
 
 .fearless-team-panel.reserve-warning,
@@ -267,11 +267,11 @@
   height: 30px;
   right: 0;
   bottom: 0;
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   padding: 0;
   font-size: 14px;
 }
-.fearless-draft-stage:fullscreen .fearless-ban-list .fearless-slot-step { min-width: 24px; height: 24px; border-radius: 6px; font-size: 12px; }
+.fearless-draft-stage:fullscreen .fearless-ban-list .fearless-slot-step { min-width: 24px; height: 24px; border-radius: var(--site-corner); font-size: 12px; }
 .fearless-draft-stage:fullscreen .fearless-draft-workspace {
   width: 100%;
   min-height: 0;
@@ -340,7 +340,7 @@
   min-height: 0;
   align-items: stretch;
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 0;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
 }
@@ -368,7 +368,7 @@
   right: 12px;
   bottom: 10px;
   display: block;
-  border-radius: 6px;
+  border-radius: var(--site-corner);
   padding: 7px 12px;
   color: #fff;
   font-size: 16px;
@@ -406,7 +406,7 @@
 .fearless-draft-stage:fullscreen .fearless-decision-card {
   width: min(720px, calc(100% - 48px));
   max-width: none;
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   padding: 32px;
 }
 .fearless-draft-stage:fullscreen .fearless-choice-participant { gap: 20px; padding: 20px; }
@@ -414,7 +414,7 @@
   width: 76px;
   height: 76px;
   flex-basis: 76px;
-  border-radius: 18px;
+  border-radius: var(--site-corner);
 }
 .fearless-draft-stage:fullscreen .fearless-choice-participant span { font-size: 15px; }
 .fearless-draft-stage:fullscreen .fearless-choice-participant strong { font-size: 24px; }

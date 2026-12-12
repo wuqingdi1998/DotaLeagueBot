@@ -56,7 +56,7 @@ describe("temporary October clan badges", () => {
       "utf8",
     );
     expect(styles).toMatch(
-      /\.october-clan-name-badge\s*\{[^}]*width: 1\.35em;[^}]*height: 1\.35em;[^}]*flex: 0 0 1\.35em;[^}]*border-radius: 0\.35em;/,
+      /\.october-clan-name-badge\s*\{[^}]*width: 1\.35em;[^}]*height: 1\.35em;[^}]*flex: 0 0 1\.35em;[^}]*border-radius: var\(--site-corner\);/,
     );
     expect(styles).toMatch(
       /\.october-clan-name-badge \.october-clan-name-badge-image \{[^}]*width: 1\.08em;[^}]*height: 1\.08em;/,

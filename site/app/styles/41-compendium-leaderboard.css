@@ -36,7 +36,7 @@
 .compendium-leaderboard-player:focus-visible {
   outline: 2px solid var(--blue-strong);
   outline-offset: 4px;
-  border-radius: 8px;
+  border-radius: var(--site-corner);
 }
 
 .compendium-leaderboard-hero > span {
@@ -63,7 +63,7 @@
 .compendium-leaderboard-rules {
   margin-top: 16px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
 }
 
@@ -83,13 +83,13 @@
 .compendium-leaderboard-rules summary strong { line-height: 1.2; }
 .compendium-leaderboard-rules-chevron { margin-left: auto; transition: transform 160ms ease; }
 .compendium-leaderboard-rules[open] .compendium-leaderboard-rules-chevron { transform: rotate(180deg); }
-.compendium-leaderboard-rules summary:focus-visible { outline: 2px solid var(--blue-strong); outline-offset: 3px; border-radius: 14px; }
+.compendium-leaderboard-rules summary:focus-visible { outline: 2px solid var(--blue-strong); outline-offset: 3px; border-radius: var(--site-corner); }
 .compendium-leaderboard-rules p { padding: 0 14px 14px; line-height: 1.5; }
 
 .compendium-leaderboard-card {
   overflow: hidden;
   border: 1px solid rgba(70, 160, 244, 0.34);
-  border-radius: 24px;
+  border-radius: var(--site-corner);
   background: color-mix(in srgb, var(--surface) 94%, transparent);
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
@@ -171,7 +171,7 @@
   place-items: center;
   overflow: hidden;
   border: 1px solid rgba(65, 215, 191, 0.38);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   background: rgba(18, 132, 151, 0.16);
   color: var(--blue-strong);
   font-size: 19px;
@@ -194,7 +194,7 @@
   justify-content: center;
   padding: 8px 12px;
   border: 1px solid rgba(245, 190, 52, 0.36);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   background: rgba(245, 190, 52, 0.11);
   color: #f1b92d;
   font-size: 18px;
@@ -238,7 +238,7 @@
   }
 
   .compendium-leaderboard-card {
-    border-radius: 18px;
+    border-radius: var(--site-corner);
   }
 
   .compendium-leaderboard-heading,
@@ -278,7 +278,7 @@
     flex-basis: 40px;
     width: 40px;
     height: 40px;
-    border-radius: 12px;
+    border-radius: var(--site-corner);
   }
 
   .compendium-leaderboard-stars {

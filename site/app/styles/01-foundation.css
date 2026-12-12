@@ -69,7 +69,7 @@
 }
 
 *::-webkit-scrollbar-track {
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   background: var(--scrollbar-track);
 }
 
@@ -77,7 +77,7 @@
   min-width: 38px;
   min-height: 38px;
   border: 2px solid var(--scrollbar-track);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   background: var(--scrollbar-thumb);
   background-clip: padding-box;
 }
@@ -232,7 +232,7 @@ html:has(.setup-screen[data-theme="light"]) {
 .loading-screen img,
 .error-screen img {
   width: 74px;
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   box-shadow: 0 15px 40px rgba(0, 195, 255, 0.22);
 }
 
@@ -251,7 +251,7 @@ html:has(.setup-screen[data-theme="light"]) {
 
 .error-screen button {
   border: 1px solid rgba(121, 221, 255, 0.68);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   padding: 13px 20px;
   background: var(--blue-gradient);
   color: #fff;

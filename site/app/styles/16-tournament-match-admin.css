@@ -15,7 +15,7 @@
   align-items: center;
   gap: 6px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   padding: 5px 9px;
   background: var(--surface-soft);
   color: var(--muted);
@@ -55,7 +55,7 @@
     var(--subscription-role-color) 55%,
     var(--line)
   );
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   background: color-mix(
     in srgb,
     var(--subscription-role-color) 15%,
@@ -78,7 +78,7 @@
   width: max-content;
   max-width: min(230px, 75vw);
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   padding: 6px 8px;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
@@ -106,7 +106,7 @@
 }
 
 .application-roster-links small {
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   padding: 2px 6px;
   background: var(--surface-blue);
   color: var(--blue-strong);
@@ -137,7 +137,7 @@
 .match-result-card {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 17px;
+  border-radius: var(--site-corner);
   background: var(--surface);
 }
 
@@ -175,7 +175,7 @@
   width: 30px;
   height: 30px;
   place-items: center;
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   background: var(--blue-gradient);
   color: #fff;
   font-size: 22px;
@@ -197,7 +197,7 @@
   min-width: 0;
   margin: 0;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   padding: 16px;
   background: var(--surface-soft);
 }
@@ -243,7 +243,7 @@
   min-width: 0;
   min-height: 46px;
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 0 12px;
   background: var(--surface);
   color: var(--text);
@@ -271,7 +271,7 @@
   position: relative;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: var(--site-corner);
   padding: 16px;
   background: var(--surface);
 }
@@ -342,7 +342,7 @@
 .match-result-card summary > b {
   flex: 0 0 auto;
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   padding: 9px 12px;
   color: var(--blue-strong);
   font-size: 14px;
@@ -372,7 +372,7 @@
   display: grid;
   gap: 6px;
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: var(--site-corner);
   padding: 14px 16px;
   background: var(--surface-blue);
 }
@@ -394,7 +394,7 @@
   align-items: center;
   gap: 10px !important;
   border: 1px solid color-mix(in srgb, #df5164 40%, var(--line));
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   margin-top: 3px;
   padding: 9px 11px;
   background: color-mix(in srgb, #df5164 8%, var(--surface));
@@ -432,7 +432,7 @@
 .match-result-actions button {
   min-height: 44px;
   border: 0;
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 0 18px;
   background: var(--blue-gradient);
   color: #fff;

@@ -7,7 +7,7 @@
   margin-top: 5px;
   padding: 9px 13px;
   border: 1px solid rgba(242, 214, 125, 0.55);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: linear-gradient(135deg, rgba(242, 214, 125, 0.15), rgba(242, 214, 125, 0.05));
   color: #f7e9b4;
   font-size: 13px;
@@ -54,7 +54,7 @@
   gap: 16px;
   padding: 14px 16px;
   border: 1px solid rgba(141, 177, 181, 0.2);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   background: linear-gradient(120deg, rgba(19, 44, 53, 0.85), rgba(10, 27, 36, 0.72));
 }
 
@@ -76,7 +76,7 @@
 .october-star-guide-badge {
   padding: 3px 7px;
   border: 1px solid rgba(242, 214, 125, 0.35);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   color: #f2d67d;
   font-size: 9px;
   font-weight: 850;
@@ -183,7 +183,7 @@
   gap: 12px;
   padding: 13px 15px;
   border: 1px solid rgba(242, 214, 125, 0.32);
-  border-radius: 13px;
+  border-radius: var(--site-corner);
   background: rgba(242, 214, 125, 0.09);
 }
 

@@ -37,7 +37,7 @@
   width: 56px;
   height: 56px;
   flex: 0 0 auto;
-  border-radius: 15px;
+  border-radius: var(--site-corner);
   box-shadow: 0 8px 25px rgba(0, 195, 255, 0.22);
 }
 
@@ -48,7 +48,7 @@
   object-fit: contain;
   aspect-ratio: 1;
   box-shadow: none;
-  border-radius: 0;
+  border-radius: var(--site-corner);
 }
 
 .brand > span {
@@ -136,7 +136,7 @@
   height: 52px;
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--site-corner);
   background: transparent;
   color: var(--text);
   cursor: pointer;
@@ -152,7 +152,7 @@
   min-height: 52px;
   align-items: center;
   justify-content: center;
-  border-radius: 0;
+  border-radius: var(--site-corner);
   padding: 0;
   font-size: 22px;
   transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
@@ -188,7 +188,7 @@
   height: 52px;
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--site-corner);
   background: transparent;
   color: var(--text);
   cursor: pointer;
@@ -223,7 +223,7 @@
   justify-content: center;
   gap: 9px;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--site-corner);
   padding: 0 20px;
   background: var(--discord);
   color: #fff;
@@ -259,7 +259,7 @@
   height: 24px;
   place-items: center;
   border: 3px solid var(--surface);
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   padding: 0;
   background: #ff3d6e;
   color: #fff;
@@ -308,7 +308,7 @@
   height: 46px;
   flex: 0 0 46px;
   border: 2px solid rgba(0, 195, 255, 0.55);
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   object-fit: cover;
 }
 
@@ -362,7 +362,7 @@
   width: min(310px, calc(100vw - 32px));
   gap: 8px;
   border: 1px solid var(--line-strong);
-  border-radius: 15px;
+  border-radius: var(--site-corner);
   padding: 17px;
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -382,7 +382,7 @@
   min-height: 40px;
   margin-top: 7px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   color: var(--text);
   font: inherit;
@@ -397,7 +397,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   margin-top: 6px;
   padding: 0 13px;
   background: var(--blue-gradient);
@@ -412,7 +412,7 @@
     min-width: 46px;
     min-height: 46px;
     height: 46px;
-    border-radius: 12px;
+    border-radius: var(--site-corner);
     padding: 0;
   }
 
@@ -422,7 +422,7 @@
     min-width: 46px;
     min-height: 46px;
     height: 46px;
-    border-radius: 12px;
+    border-radius: var(--site-corner);
   }
 
   .header-actions[data-compact-profile="true"] .discord-login {
@@ -468,7 +468,7 @@
     min-width: 46px;
     min-height: 46px;
     height: 46px;
-    border-radius: 12px;
+    border-radius: var(--site-corner);
     padding: 0;
   }
 

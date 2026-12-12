@@ -173,7 +173,7 @@
   flex: 0 1 auto;
   max-width: 230px;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   padding: 9px 13px;
   background: var(--surface-blue);
   color: var(--blue-deep);
@@ -395,7 +395,7 @@
 
   .season-feature-card {
     gap: 14px;
-    border-radius: 19px;
+    border-radius: var(--site-corner);
     padding: 20px;
   }
 

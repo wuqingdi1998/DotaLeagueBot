@@ -6,7 +6,7 @@
   overflow-x: auto;
   overflow-y: hidden;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   background: var(--surface);
 }
 
@@ -130,7 +130,7 @@
   aspect-ratio: 1;
   flex: 0 0 32px;
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   background: var(--blue-gradient);
   color: #fff;
   font-style: normal;
@@ -165,7 +165,7 @@
   margin: auto;
   place-items: center;
   border: 1px solid transparent;
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   color: #fff;
   font-weight: 800;
 }

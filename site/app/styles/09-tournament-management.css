@@ -11,7 +11,7 @@
   justify-content: space-between;
   gap: 20px;
   border: 1px solid var(--line-strong);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   padding: 16px 18px;
   background: var(--surface);
 }
@@ -25,7 +25,7 @@
 .match-result-row button {
   min-height: 40px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   padding: 0 16px;
   background: var(--blue);
   color: #fff;
@@ -62,7 +62,7 @@
   min-height: 42px;
   width: 90px;
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   padding: 0 12px;
   background: var(--surface);
   color: var(--text);
@@ -73,7 +73,7 @@
 .admin-panel textarea,
 .admin-panel select {
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   outline: 0;
   background-color: var(--surface);
   color: var(--text);
@@ -89,7 +89,7 @@
 .match-checkin {
   min-height: 38px;
   border: 1px solid rgba(255, 255, 255, 0.48);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   padding: 0 12px;
   background: var(--blue);
   color: #fff;
@@ -125,7 +125,7 @@
 .match-result-row select {
   min-height: 46px;
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 0 12px;
   background: var(--surface);
   color: var(--text);
@@ -154,7 +154,7 @@
   min-height: 34px;
   align-items: center;
   border: 1px solid rgba(0, 195, 255, 0.4);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   margin: 0 0 14px;
   padding: 0 12px;
   background: var(--surface-blue);
@@ -217,7 +217,7 @@
   min-width: 0;
   min-height: 46px;
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 0 12px;
   background: var(--surface);
   color: var(--text);
@@ -228,7 +228,7 @@
 .team-result-editor-row button {
   min-height: 46px;
   border: 0;
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 0 18px;
   background: var(--blue-gradient);
   color: #fff;
@@ -267,7 +267,7 @@
 .captain-transfer select {
   min-height: 46px;
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 0 12px;
   background: var(--surface);
   color: var(--text);

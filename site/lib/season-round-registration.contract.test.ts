@@ -158,7 +158,7 @@ describe("season round registration contract", () => {
     );
   });
 
-  it("aligns circular tier badges after the longest nickname", () => {
+  it("aligns tier badges after the longest nickname", () => {
     expect(registrationSection).toContain(
       'className="season-registration-tier"',
     );
@@ -167,7 +167,7 @@ describe("season round registration contract", () => {
     );
     expect(registrationStyles).toContain("grid-template-columns: subgrid");
     expect(registrationStyles).toMatch(
-      /\.season-registration-tier \{[\s\S]*?border-radius: 50%;[\s\S]*?height: 30px;[\s\S]*?width: 30px;/,
+      /\.season-registration-tier \{[\s\S]*?border-radius: var\(--site-corner\);[\s\S]*?height: 30px;[\s\S]*?width: 30px;/,
     );
   });
 });

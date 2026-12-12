@@ -13,7 +13,7 @@
   height: 32px;
   place-items: center;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   color: var(--muted);
   cursor: pointer;
@@ -45,7 +45,7 @@
   justify-content: center;
   gap: 10px;
   border: 0;
-  border-radius: 15px;
+  border-radius: var(--site-corner);
   font-size: 18px;
   font-weight: 900;
   cursor: pointer;
@@ -77,7 +77,7 @@
   grid-column: 1 / -1;
   margin: 0;
   border: 1px solid rgba(217, 45, 32, 0.3);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   padding: 10px 12px;
   background: rgba(217, 45, 32, 0.08);
   color: #d92d20;
@@ -148,7 +148,7 @@
 .season-room-connection {
   flex: 0 0 auto;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   padding: 9px 12px;
   background: var(--surface);
   color: var(--muted);
@@ -162,7 +162,7 @@
 
 .season-room-error {
   border: 1px solid rgba(217, 45, 32, 0.35);
-  border-radius: 13px;
+  border-radius: var(--site-corner);
   padding: 12px 15px;
   background: rgba(217, 45, 32, 0.08);
   color: #d92d20;

@@ -257,7 +257,7 @@ describe("hall of fame and participant directory", () => {
 
   it("matches tier badges to profile buttons and keeps medals compact", () => {
     expect(directoryStyles).toMatch(
-      /\.participant-tier\s*\{[^}]*width:\s*42px;[^}]*height:\s*42px;[^}]*border:\s*1px solid var\(--line-strong\);[^}]*border-radius:\s*50%;[^}]*background:\s*var\(--surface-soft\);[^}]*color:\s*var\(--text\);/,
+      /\.participant-tier\s*\{[^}]*width:\s*42px;[^}]*height:\s*42px;[^}]*border:\s*1px solid var\(--line-strong\);[^}]*border-radius:\s*var\(--site-corner\);[^}]*background:\s*var\(--surface-soft\);[^}]*color:\s*var\(--text\);/,
     );
     expect(hallStyles).toMatch(
       /@media \(max-width:\s*760px\)[\s\S]*?\.hall-medal-table\s*\{[^}]*--hall-gold-column:\s*28px;[^}]*--hall-silver-column:\s*28px;[^}]*--hall-bronze-column:\s*28px;/,

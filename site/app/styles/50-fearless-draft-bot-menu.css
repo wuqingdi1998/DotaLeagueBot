@@ -25,7 +25,7 @@
   gap: 6px;
   min-width: 190px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   padding: 9px 8px 8px;
   background: var(--surface);
   box-shadow: 0 16px 32px rgb(0 0 0 / 24%);

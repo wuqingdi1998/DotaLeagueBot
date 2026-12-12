@@ -29,7 +29,7 @@
 .empty-standings {
   grid-column: 1 / -1;
   border: 1px dashed var(--line-strong);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   padding: 44px 24px;
   color: var(--muted);
   text-align: center;
@@ -80,7 +80,7 @@
 .standing-team i {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   font-size: 13px;
 }
 
@@ -104,7 +104,7 @@
   align-items: center;
   justify-content: center;
   border: 1px solid color-mix(in srgb, var(--blue) 35%, var(--line));
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   padding: 4px 8px;
   background: var(--surface-blue);
   color: var(--blue-strong);
@@ -146,7 +146,7 @@
 .group-explanation {
   margin: 12px 0 0;
   border-left: 4px solid var(--blue);
-  border-radius: 0 12px 12px 0;
+  border-radius: 0 var(--site-corner) var(--site-corner) 0;
   padding: 14px 16px;
   background: var(--surface-blue);
   color: var(--text);
@@ -159,7 +159,7 @@
   gap: 14px;
   margin-top: 12px;
   border: 1px dashed var(--line-strong);
-  border-radius: 15px;
+  border-radius: var(--site-corner);
   padding: 16px;
   background: var(--surface-soft);
 }
@@ -205,7 +205,7 @@
   min-width: 0;
   min-height: 42px;
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   padding: 0 11px;
   background: var(--surface);
   color: var(--text);
@@ -238,7 +238,7 @@
 .group-settings-actions button {
   min-height: 40px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   padding: 0 13px;
   background: var(--blue-gradient);
   color: #fff;
@@ -351,7 +351,7 @@
   width: 100%;
   min-height: 48px;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   outline: 0;
   padding: 0 14px;
   background: var(--surface-soft);
@@ -377,7 +377,7 @@
 .application-list {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
 }
 
 .application-row {
@@ -422,7 +422,7 @@
 .application-actions button {
   min-height: 40px;
   border: 1px solid var(--blue);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   padding: 0 13px;
   background: linear-gradient(135deg, var(--surface-blue), var(--surface-violet));
   color: var(--blue-deep);

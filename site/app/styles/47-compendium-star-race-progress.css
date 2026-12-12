@@ -4,7 +4,7 @@
   margin-top: 14px;
   padding: 10px;
   border: 1px solid color-mix(in srgb, var(--star-race-gold) 30%, transparent);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   background: color-mix(in srgb, var(--star-race-gold) 8%, transparent);
 }
 
@@ -29,7 +29,7 @@
 .compendium-star-race-progress-track {
   height: 6px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   background: color-mix(in srgb, var(--line) 78%, transparent);
 }
 

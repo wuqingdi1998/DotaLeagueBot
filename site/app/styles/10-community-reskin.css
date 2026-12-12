@@ -182,7 +182,7 @@
 .community-shell .platform-footer-links a,
 .community-shell .platform-footer .organizer-entry {
   min-height: 38px;
-  border-radius: 0;
+  border-radius: var(--site-corner);
   padding: 0;
   background: transparent;
   font-size: 13px;
@@ -278,7 +278,7 @@ body:has(.development-info-button) .community-shell .platform-footer {
 
   .community-shell .platform-footer .site-break-toggle {
     min-height: 34px;
-    border-radius: 0;
+    border-radius: var(--site-corner);
     padding-inline: 5px;
     font-size: 13px;
   }

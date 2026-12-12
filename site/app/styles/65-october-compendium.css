@@ -87,7 +87,7 @@
   padding: clamp(22px, 3vw, 42px);
   overflow: visible;
   border: 1px solid rgba(145, 196, 202, 0.29);
-  border-radius: 24px;
+  border-radius: var(--site-corner);
   background:
     radial-gradient(circle at 12% 0, rgba(176, 51, 43, 0.17), transparent 38%),
     radial-gradient(circle at 88% 100%, rgba(36, 191, 178, 0.16), transparent 40%),
@@ -121,18 +121,18 @@
   align-items: center;
   width: fit-content;
   padding: 12px 18px;
-  border-radius: 18px;
+  border-radius: var(--site-corner);
 }
 
 .october-compendium-screen-daily .october-compendium-example-note {
   padding: 13px 17px;
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   color: var(--text);
 }
 
 .october-compendium-screen-daily .compendium-mobile-swipe-hint {
   padding: 10px 14px;
-  border-radius: 14px;
+  border-radius: var(--site-corner);
 }
 
 .october-clan-lineup {
@@ -155,7 +155,7 @@
   min-height: 230px;
   padding: 18px clamp(16px, 2vw, 26px);
   border: 1px solid color-mix(in srgb, var(--clan-accent) 50%, transparent);
-  border-radius: 19px;
+  border-radius: var(--site-corner);
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--clan-accent) 17%, transparent), transparent 70%),
     rgba(4, 17, 25, 0.72);
@@ -246,7 +246,7 @@
   height: 54px;
   transform: translate(-50%, -50%);
   border: 1px solid rgba(233, 216, 170, 0.55);
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   background: #14232a;
   color: #f6d985;
   font-size: 17px;
@@ -260,7 +260,7 @@
   min-height: 120px;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--blue-strong) 38%, var(--line));
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   background: radial-gradient(circle, rgba(67, 194, 182, 0.2), transparent 58%), var(--surface-soft);
 }
 

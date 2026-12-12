@@ -20,7 +20,7 @@
   width: min(680px, calc(100vw - 32px));
   max-height: min(720px, calc(100vh - 32px));
   border: 1px solid var(--line-strong);
-  border-radius: 24px;
+  border-radius: var(--site-corner);
   padding: 0;
   color: var(--text);
   background: var(--surface);
@@ -58,7 +58,7 @@
   flex: 0 0 auto;
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   color: var(--text);
   background: var(--surface-soft);
   cursor: pointer;
@@ -107,7 +107,7 @@
 .profile-map-statistics-dialog li {
   min-height: 64px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   padding: 12px 16px;
   background: var(--surface-soft);
 }

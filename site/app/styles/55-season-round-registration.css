@@ -2,7 +2,7 @@
   align-items: center;
   background: rgba(9, 28, 39, 0.72);
   border: 1px solid rgba(69, 198, 226, 0.28);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   display: flex;
   gap: 20px;
   justify-content: space-between;
@@ -71,7 +71,7 @@
 .season-registration-section {
   background: rgba(7, 22, 32, 0.58);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  border-radius: var(--site-corner);
   margin: 20px 0;
   padding: 0 18px 18px;
 }
@@ -99,7 +99,7 @@
   align-items: center;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
+  border-radius: var(--site-corner);
   color: var(--muted);
   cursor: pointer;
   display: inline-flex;
@@ -160,7 +160,7 @@
 .season-registration-refresh-tooltip {
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   box-shadow: var(--shadow);
   color: var(--text);
   font-size: 0.78rem;
@@ -203,7 +203,7 @@
   align-items: center;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
@@ -214,7 +214,7 @@
 .season-registration-number {
   align-items: center;
   background: rgba(69, 198, 226, 0.12);
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   color: #76e2f5;
   display: flex;
   font-size: 0.78rem;
@@ -259,7 +259,7 @@
   align-items: center;
   aspect-ratio: 1;
   background: var(--blue-gradient);
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   color: #fff;
   display: flex;
   flex: 0 0 30px;
@@ -277,7 +277,7 @@
   align-items: center;
   background: rgba(244, 201, 107, 0.12);
   border: 1px solid rgba(244, 201, 107, 0.28);
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   color: var(--season-player-tier-color);
   display: flex;
   font-size: 0.84rem;
@@ -328,7 +328,7 @@
 }
 
 .season-registration-fixed-wins:focus-visible {
-  border-radius: 4px;
+  border-radius: var(--site-corner);
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
@@ -355,7 +355,7 @@
 }
 
 .season-registration-wins a:focus-visible {
-  border-radius: 4px;
+  border-radius: var(--site-corner);
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }

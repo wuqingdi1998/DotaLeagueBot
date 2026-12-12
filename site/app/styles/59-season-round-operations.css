@@ -5,7 +5,7 @@
   gap: 16px;
   padding: 14px 16px;
   border: 1px solid color-mix(in srgb, var(--blue) 42%, var(--line));
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   background: color-mix(in srgb, var(--blue) 8%, var(--surface));
 }
 
@@ -38,7 +38,7 @@
 .season-published-lobby-tools {
   margin-top: 12px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   background: var(--surface);
 }
 
@@ -120,7 +120,7 @@
   min-height: 40px;
   padding: 9px 11px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: var(--surface);
   color: var(--text);
 }
@@ -175,7 +175,7 @@
   padding: 5px;
   overflow-y: auto;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: var(--surface);
   box-shadow: var(--shadow);
   list-style: none;
@@ -188,7 +188,7 @@
   width: 100%;
   padding: 9px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   background: transparent;
   color: var(--text);
   cursor: pointer;
@@ -268,7 +268,7 @@
   margin: 0;
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
 }
 
 .season-published-game-fields legend {

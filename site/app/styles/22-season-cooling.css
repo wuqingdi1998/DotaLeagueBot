@@ -27,7 +27,7 @@
   height: 28px;
   place-items: center;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   padding: 0;
   background: transparent;
   color: #f0bd29;
@@ -53,7 +53,7 @@
 
 .season-cooling-options button {
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--site-corner);
   padding: 7px 8px;
   background: var(--surface-soft);
   color: var(--text);

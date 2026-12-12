@@ -37,7 +37,7 @@
   .brand img {
     width: 42px;
     height: 42px;
-    border-radius: 11px;
+    border-radius: var(--site-corner);
   }
 
   .site-header .brand > span {
@@ -108,7 +108,7 @@
   .theme-button {
     width: 46px;
     height: 46px;
-    border-radius: 0;
+    border-radius: var(--site-corner);
     font-size: 19px;
   }
 
@@ -122,7 +122,7 @@
     flex-basis: 46px;
     min-height: 46px;
     padding: 0;
-    border-radius: 12px;
+    border-radius: var(--site-corner);
   }
 
   .login-icon-discord {

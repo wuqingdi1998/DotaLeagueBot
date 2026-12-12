@@ -1,7 +1,7 @@
 .season-room-result-state,
 .season-room-result-form {
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   background: var(--surface);
 }
 
@@ -77,7 +77,7 @@
 .season-room-match-id-field input {
   min-height: 48px;
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 10px 12px;
   background: var(--surface);
   color: var(--text);
@@ -113,7 +113,7 @@
   min-height: 48px;
   place-items: center;
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   color: var(--text);
   font-size: 14px;

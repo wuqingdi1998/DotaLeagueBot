@@ -16,8 +16,8 @@
   cursor: pointer;
   transition: filter 150ms ease, outline-color 150ms ease, box-shadow 150ms ease;
 }
-.october-clan-activity-tab--left { left: 0; border-radius: 10px 0 0 10px; }
-.october-clan-activity-tab--right { right: 0; border-radius: 0 10px 10px 0; }
+.october-clan-activity-tab--left { left: 0; border-radius: var(--site-corner) 0 0 var(--site-corner); }
+.october-clan-activity-tab--right { right: 0; border-radius: 0 var(--site-corner) var(--site-corner) 0; }
 .october-clan-activity-tab--panacea { --clan-tab-accent: #55d5cb; }
 .october-clan-activity-tab img { width: 20px; height: 28px; object-fit: contain; }
 .october-clan-activity-tab:hover,
@@ -67,7 +67,7 @@
   bottom: 12px;
   padding: 12px;
   border: 1px solid #f2d67d;
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   background: #10232c;
   color: #eff8f7;
   font-size: 14px;

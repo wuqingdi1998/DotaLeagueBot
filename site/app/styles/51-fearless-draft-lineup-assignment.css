@@ -2,7 +2,7 @@
   width: min(1180px, calc(100% - 36px));
   margin: 22px auto 0;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
   padding: 20px;
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -42,7 +42,7 @@
 .fearless-lineup-team-picks {
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   overflow: hidden;
   background: var(--surface-soft);
 }
@@ -71,7 +71,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 25 / 44;
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   object-fit: cover;
 }
 .fearless-lineup-pick-card strong {
@@ -97,7 +97,7 @@
   flex-direction: column;
   gap: 9px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   padding: 10px;
   background: var(--surface-soft);
 }
@@ -105,7 +105,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 25 / 44;
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   object-fit: cover;
 }
 .fearless-lineup-hero-row > span {
@@ -119,7 +119,7 @@
   width: 100%;
   min-height: 44px;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   padding: 0 9px;
   background: var(--surface);
   color: var(--text);
@@ -141,7 +141,7 @@
 .fearless-lineup-team-result {
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--site-corner);
   overflow: hidden;
   background: var(--surface-soft);
 }
@@ -165,7 +165,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 25 / 44;
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   object-fit: cover;
 }
 .fearless-lineup-result-card span,

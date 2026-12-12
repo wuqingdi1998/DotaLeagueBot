@@ -5,11 +5,11 @@
 }
 
 .season-builder-optimization .season-builder-optimization-trigger {
-  border-radius: 999px 0 0 999px;
+  border-radius: var(--site-corner) 0 0 var(--site-corner);
 }
 
 .season-builder-optimization .season-builder-optimization-toggle {
-  border-radius: 0 999px 999px 0;
+  border-radius: 0 var(--site-corner) var(--site-corner) 0;
   justify-content: center;
   margin-left: -1px;
   padding-inline: 9px;
@@ -18,7 +18,7 @@
 .season-builder-optimization-options {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.34);
   display: grid;
   min-width: 230px;

@@ -14,7 +14,7 @@
   margin-left: auto;
 }
 
-.october-daily-countdown { min-width: 0; max-width: 100%; padding: 12px 18px; border-radius: 18px; }
+.october-daily-countdown { min-width: 0; max-width: 100%; padding: 12px 18px; border-radius: var(--site-corner); }
 .october-daily-countdown p {
   margin: 4px 0 0;
   color: var(--muted);
@@ -54,7 +54,7 @@
 .october-guide-restore {
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  border-radius: var(--site-corner);
   font-size: 19px;
 }
 
@@ -73,7 +73,7 @@
   right: 10px;
   width: 30px;
   height: 30px;
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   font-size: 17px;
 }
 
@@ -87,7 +87,7 @@
 }
 
 @media (min-width: 961px) and (min-height: 700px) {
-  .october-daily-countdown { max-width: 380px; padding: 8px 12px; border-radius: 18px; }
+  .october-daily-countdown { max-width: 380px; padding: 8px 12px; border-radius: var(--site-corner); }
   .october-daily-toolbar .compendium-section-status { gap: 12px; }
   .october-daily-toolbar .compendium-weekend-bonus { gap: 6px; padding: 6px 10px; font-size: 12px; }
   .october-daily-countdown .compendium-section-countdown { grid-template-columns: 22px minmax(0, 1fr) auto; }

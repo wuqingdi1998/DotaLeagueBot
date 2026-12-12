@@ -46,7 +46,7 @@
 .prediction-history-day {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -145,7 +145,7 @@
   min-height: 38px;
   place-items: center;
   border: 2px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--site-corner);
   background: var(--surface-soft);
   color: var(--text);
   font-weight: 900;
@@ -222,7 +222,7 @@
 
 .prediction-history-no-days {
   border: 1px dashed var(--line);
-  border-radius: 18px;
+  border-radius: var(--site-corner);
 }
 
 .site-shell[data-theme="light"] .prediction-history-score.correct,

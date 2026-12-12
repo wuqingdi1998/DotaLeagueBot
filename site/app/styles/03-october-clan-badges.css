@@ -12,7 +12,7 @@
   overflow: hidden;
   isolation: isolate;
   border: 1px solid var(--clan-badge-edge);
-  border-radius: 0.35em;
+  border-radius: var(--site-corner);
   vertical-align: -0.22em;
   background: radial-gradient(circle at 42% 34%, var(--clan-badge-bright), var(--clan-badge-dark) 72%);
   box-shadow: 0 0.12em 0.32em rgba(0, 0, 0, 0.46);

@@ -158,10 +158,10 @@ describe("Fearless Draft season lobby team strip", () => {
 
   it("runs each ear edge under the avatar and highlights it without moving", () => {
     expect(styles).toMatch(
-      /\.fearless-lobby-profile-ear\.left\s*\{[^}]*border-radius:\s*10px 0 0 10px;/,
+      /\.fearless-lobby-profile-ear\.left\s*\{[^}]*border-radius:\s*var\(--site-corner\) 0 0 var\(--site-corner\);/,
     );
     expect(styles).toMatch(
-      /\.fearless-lobby-profile-ear\.right\s*\{[^}]*border-radius:\s*0 10px 10px 0;/,
+      /\.fearless-lobby-profile-ear\.right\s*\{[^}]*border-radius:\s*0 var\(--site-corner\) var\(--site-corner\) 0;/,
     );
     expect(styles).toMatch(
       /\.fearless-lobby-profile-ear:hover,[\s\S]*?outline:\s*2px solid var\(--profile-ear-highlight\);/,

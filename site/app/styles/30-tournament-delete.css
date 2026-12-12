@@ -4,7 +4,7 @@
     linear-gradient(135deg, rgba(216, 75, 96, 0.08), transparent),
     var(--surface-soft);
   border: 1px solid rgba(216, 75, 96, 0.38);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   display: flex;
   gap: 24px;
   justify-content: space-between;
@@ -28,7 +28,7 @@
   align-items: center;
   background: #c53f56;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   color: #fff;
   cursor: pointer;
   display: inline-flex;
@@ -84,7 +84,7 @@
 .tournament-delete-dialog input {
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   color: var(--text);
   font: inherit;
   min-height: 50px;

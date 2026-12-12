@@ -130,7 +130,7 @@
   overflow: visible;
   border-top: 2px solid var(--line);
   border-left: 2px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
 }
 
 .calendar-period-outline {
@@ -157,7 +157,7 @@
   width: max-content;
   max-width: min(330px, calc(100vw - 32px));
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   padding: 7px 9px;
   background: var(--text);
   color: var(--surface);
@@ -279,11 +279,11 @@
 }
 
 .calendar-day:nth-last-child(7) {
-  border-bottom-left-radius: 10px;
+  border-bottom-left-radius: var(--site-corner);
 }
 
 .calendar-day:last-child {
-  border-bottom-right-radius: 10px;
+  border-bottom-right-radius: var(--site-corner);
 }
 
 .calendar-day.is-empty {
@@ -335,11 +335,11 @@
 }
 
 .calendar-day:nth-last-child(7) .calendar-event-fill:first-child {
-  border-bottom-left-radius: 9px;
+  border-bottom-left-radius: var(--site-corner);
 }
 
 .calendar-day:last-child .calendar-event-fill:last-child {
-  border-bottom-right-radius: 9px;
+  border-bottom-right-radius: var(--site-corner);
 }
 
 .calendar-event-fill::after {
@@ -350,7 +350,7 @@
   width: max-content;
   max-width: 190px;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--site-corner);
   padding: 7px 8px;
   background: var(--text);
   color: var(--surface);
@@ -418,7 +418,7 @@
     width: 68px;
     height: 68px;
     flex-basis: 68px;
-    border-radius: 20px;
+    border-radius: var(--site-corner);
     font-size: 32px;
   }
 
@@ -442,7 +442,7 @@
     width: 50px;
     height: 50px;
     flex-basis: 50px;
-    border-radius: 15px;
+    border-radius: var(--site-corner);
     font-size: 24px;
   }
 
@@ -460,7 +460,7 @@
   }
 
   .season-calendar-month {
-    border-radius: 16px;
+    border-radius: var(--site-corner);
     padding: 13px;
   }
 

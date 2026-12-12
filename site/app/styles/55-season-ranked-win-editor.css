@@ -2,7 +2,7 @@
   align-items: center;
   background: transparent;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: var(--site-corner);
   color: var(--muted);
   cursor: pointer;
   display: inline-flex;
@@ -24,7 +24,7 @@
 .season-ranked-win-dialog {
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   box-shadow: var(--shadow);
   color: var(--text);
   font-size: 14px;
@@ -86,7 +86,7 @@
 .season-ranked-win-form input {
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   color: var(--text);
   font: inherit;
   min-width: 0;
