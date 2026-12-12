@@ -12,7 +12,7 @@ export function getParticipantTierGroup(tier: number | null) {
 export type ParticipantDirectoryFilters = {
   search: string;
   role: number | null;
-  tier: ParticipantTierFilter | null;
+  tiers: readonly ParticipantTierFilter[];
   tierOrder: ParticipantTierOrder;
   showArchived: boolean;
   showManualTiers: boolean;
@@ -65,12 +65,11 @@ export function filterParticipantDirectory(
         player.primaryRole === filters.role ||
         player.secondaryRole === filters.role,
     )
-    .filter(
-      (player) =>
-        filters.tier === null ||
-        (player.tierStatus === "current" &&
-          getParticipantTierGroup(player.tier) === filters.tier),
-    )
+    .filter((player) => {
+      if (filters.tiers.length === 0) return true;
+      const group = getParticipantTierGroup(player.tier);
+      return player.tierStatus === "current" && filters.tiers.some((tier) => tier === group);
+    })
     .sort((left, right) => {
       const tierStatusDifference =
         tierStatusPriority(left) - tierStatusPriority(right);
