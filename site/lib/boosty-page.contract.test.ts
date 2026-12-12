@@ -73,7 +73,7 @@ describe("Boosty page", () => {
     expect(subscriptionRoles).toContain("1506420703254286478");
   });
 
-  it("reuses the header Boosty button colors", () => {
+  it("shares the orange Boosty hover and keyboard-focus treatment", () => {
     expect(header).toContain(
       'className="community-action-button boosty-button boosty-action-button"',
     );
@@ -81,11 +81,10 @@ describe("Boosty page", () => {
       'className="boosty-external-button boosty-action-button"',
     );
     expect(headerStyles).toMatch(
-      /\.boosty-action-button\s*\{[^}]*background:\s*rgba\(241, 95, 44, 0\.12\);[^}]*color:\s*#e65322;/,
+      /\.boosty-action-button:is\(:hover, :focus-visible\)[^{]*\{[^}]*background:\s*var\(--boosty\);[^}]*color:\s*var\(--site-accent-ink\);/,
     );
-    expect(headerStyles).toMatch(
-      /\.boosty-action-button:hover\s*\{[^}]*background:\s*#f15f2c;[^}]*color:\s*#fff;/,
-    );
+    const foundation = readFileSync(new URL("../app/styles/01-foundation.css", import.meta.url), "utf8");
+    expect(foundation).toContain("--boosty: #f15f2c");
   });
 
   it("switches the wide comparison to cards on smaller screens", () => {

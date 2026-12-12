@@ -160,7 +160,7 @@ describe("Fearless Draft teammate hero suggestions", () => {
 
   it("keeps Fearless Draft dark inside either site theme", () => {
     expect(draftStyles).toMatch(
-      /\.fearless-draft-page\s*\{[^}]*color-scheme:\s*dark;[^}]*--bg:\s*#071827;[^}]*--surface:\s*#0d2434;[^}]*--text:\s*#f6fbff;/,
+      /\.fearless-draft-page\s*\{[^}]*color-scheme:\s*dark;[^}]*--bg:\s*#10191f;[^}]*--surface:\s*#172329;[^}]*--text:\s*#f4f6f3;/,
     );
   });
 
