@@ -206,7 +206,11 @@ describe("hall of fame and participant directory", () => {
   });
 
   it("keeps only the custom right-hand search clear button", () => {
-    expect(directoryStyles).toMatch(
+    const filters = readFileSync(
+      new URL("../app/styles/28-participant-filters.css", import.meta.url),
+      "utf8",
+    );
+    expect(filters).toMatch(
       /\.participant-search input::-webkit-search-cancel-button\s*\{[^}]*display:\s*none;/,
     );
     expect(participantsTable).toContain('aria-label="Очистить поиск"');

@@ -291,36 +291,6 @@
     height: 34px;
   }
 
-  .platform-shell .participant-toolbar {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: end;
-    gap: 8px;
-    margin: 0 0 12px;
-  }
-
-  .platform-shell .participant-toolbar .participant-search {
-    grid-column: 1 / -1;
-  }
-
-  .platform-shell .participant-toolbar > label:not(.hall-search, .participant-archive-toggle) {
-    min-width: 0;
-    flex: none;
-  }
-
-  .platform-shell .participant-toolbar select {
-    width: 100%;
-    min-height: 42px;
-    padding: 0 8px;
-    font-size: 13px;
-  }
-
-  .platform-shell .participant-archive-toggle {
-    grid-column: 1 / -1;
-    min-height: 42px;
-    font-size: 13px;
-  }
-
   .platform-shell .participants-row {
     min-height: 54px;
   }
@@ -366,12 +336,5 @@
   .platform-shell .boosty-plan-card ul {
     gap: 9px;
     padding: 0 16px 18px;
-  }
-}
-
-@media (max-width: 350px) {
-  .platform-shell .participant-toolbar select {
-    padding-inline: 4px;
-    font-size: 12px;
   }
 }
