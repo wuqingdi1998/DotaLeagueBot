@@ -6,14 +6,17 @@ export function TournamentStatusBadge({
   variant = "label",
 }: {
   status: TournamentStatus;
-  variant?: "label" | "short";
+  variant?: "label" | "short" | "compact";
 }) {
+  const { label, short } = statusDetails[status];
+  const compactLabel = status === "active" ? "Идёт" : status === "planned" ? "Запланирован" : label;
+
   return (
     <span className={`tournament-status ${status}`}>
       {status === "registration" && (
         <i className="tournament-status-pulse" aria-hidden="true" />
       )}
-      {statusDetails[status][variant]}
+      {variant === "compact" ? compactLabel : variant === "short" ? short : label}
     </span>
   );
 }

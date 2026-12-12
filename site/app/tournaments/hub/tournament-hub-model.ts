@@ -31,6 +31,15 @@ export type TournamentSummary = {
   finished_match_count: number;
 };
 
+export function shortTournamentName(name: string) {
+  const season = /^Linken['’]s Sphere Esports (5[x×]5 League|League Cup) Season (\d+)$/i.exec(name);
+  if (!season) return name;
+
+  const [, category, number] = season;
+  const title = category.toLowerCase() === "league cup" ? "Кубок лиги" : "Лига 5×5";
+  return title + " · Сезон " + number;
+}
+
 export type TournamentListResponse = {
   tournaments: TournamentSummary[];
   user: SessionUser | null;

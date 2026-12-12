@@ -66,64 +66,6 @@
     gap: 7px;
   }
 
-  .platform-shell .tournament-directory-grid {
-    gap: 14px;
-  }
-
-  .platform-shell .tournament-card {
-    min-height: 0;
-    border-radius: var(--site-corner);
-    padding: var(--mobile-card-padding);
-  }
-
-  .platform-shell .tournament-card-top {
-    gap: 8px;
-  }
-
-  .platform-shell .tournament-card-top h2 {
-    font-size: 28px;
-    line-height: 1.05;
-  }
-
-  .platform-shell .tournament-card-description {
-    margin-top: 10px;
-    font-size: 14px;
-    line-height: 1.5;
-  }
-
-  .platform-shell .tournament-card-date {
-    gap: 8px;
-    margin-top: 14px;
-    font-size: 14px;
-  }
-
-  .platform-shell .tournament-card-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin: 16px 0;
-  }
-
-  .platform-shell .tournament-card-stats div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-    padding-left: 8px;
-  }
-
-  .platform-shell .tournament-card-stats dt,
-  .platform-shell .tournament-card-stats dd {
-    font-size: 13px;
-  }
-
-  .platform-shell .tournament-card-actions {
-    gap: 8px;
-  }
-
-  .platform-shell .tournament-card-actions > * {
-    width: auto;
-    min-height: 44px;
-    flex: 1 1 auto;
-  }
-
   .platform-shell .season-overview {
     min-height: 0;
     gap: 14px;

@@ -42,6 +42,12 @@ const compactDateFormatter = new Intl.DateTimeFormat("ru-RU", {
   timeZone: tournamentTimeZone,
 });
 
+const directoryDateFormatter = new Intl.DateTimeFormat("ru-RU", {
+  day: "numeric",
+  month: "short",
+  timeZone: tournamentTimeZone,
+});
+
 function tournamentCalendarDate(value: string) {
   return calendarDateFormatter.format(new Date(value));
 }
@@ -75,6 +81,12 @@ export function formatTournamentShortDateRange(start: string, end: string) {
   const formattedStart = shortDateFormatter.format(new Date(start));
   if (isSameTournamentDay(start, end)) return formattedStart;
   return `${formattedStart}${dateSeparator}${shortDateFormatter.format(new Date(end))}`;
+}
+
+export function formatTournamentDirectoryDateRange(start: string, end: string, includeYear: boolean) {
+  const sameYear = tournamentCalendarDate(start).slice(0, 4) === tournamentCalendarDate(end).slice(0, 4);
+  const formatter = includeYear || !sameYear ? compactDateFormatter : directoryDateFormatter;
+  return formatter.formatRange(new Date(start), new Date(end));
 }
 
 export function formatTournamentCompactDateRange(start: string, end: string) {

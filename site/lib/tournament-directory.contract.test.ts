@@ -89,23 +89,21 @@ describe("tournament directory contract", () => {
     expect(tournamentDirectory).toContain("useTournamentArchivePreference");
   });
 
-  it("positions card details directly after descriptions of any length", () => {
-    const descriptionStyles = tournamentDirectoryStyles.match(
-      /\.tournament-card-description\s*\{[^}]*\}/,
-    )?.[0];
-
-    expect(descriptionStyles).toBeDefined();
-    expect(descriptionStyles).not.toContain("min-height");
+  it("keeps details and organizer actions available in each compact row", () => {
     expect(tournamentDirectoryStyles).toMatch(
-      /\.tournament-card-actions\s*\{[^}]*margin-top:\s*auto;/,
+      /\.tournament-card-row\s*\{[^}]*min-height:\s*71px;/,
+    );
+    expect(tournamentCard).toMatch(
+      /<details className="tournament-card-details">[\s\S]*?tournament-card-description[\s\S]*?tournament-card-stats[\s\S]*?Управление[\s\S]*?В архив[\s\S]*?<\/details>/,
     );
   });
 
   it("pulses only the registration status in every tournament card", () => {
     expect(tournamentCard).toContain("<TournamentStatusBadge");
     expect(tournamentDirectory).toContain("<TournamentCard");
-    expect(tournamentStatusBadge).toContain('status === "registration"');
-    expect(tournamentStatusBadge).not.toContain('status === "active"');
+    expect(tournamentStatusBadge).toMatch(
+      /status === "registration" && \(\s*<i className="tournament-status-pulse"/,
+    );
     expect(tournamentStatusStyles).toContain(
       ".tournament-status.registration .tournament-status-pulse",
     );

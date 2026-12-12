@@ -16,7 +16,7 @@ describe("ultrawide layout limits", () => {
       /\.community-home\s*\{[^}]*width:\s*100%;/,
     );
     expect(style("10-community-reskin.css")).not.toMatch(/\.community-home\s*\{[^}]*max-width:/);
-    expect(style("10-community-home.css")).not.toMatch(
+    expect(style("11-tournament-directory.css")).not.toMatch(
       /\.tournament-directory-grid\s*\{[^}]*max-width:\s*var\(--site-content-max\);/,
     );
   });

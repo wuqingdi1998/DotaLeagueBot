@@ -30,101 +30,187 @@
   cursor: pointer;
 }
 
-.tournament-card.status-active,
-.tournament-card.status-registration {
-  border-color: var(--line-strong);
+.tournament-directory-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+
+.tournament-card {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--site-corner);
   background: var(--surface);
 }
 
-.tournament-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 700;
+.tournament-card.status-active,
+.tournament-card.status-registration {
+  border-inline-start: 3px solid var(--site-accent);
 }
 
-.tournament-card-badges {
+.tournament-card-row {
+  display: grid;
+  min-height: 71px;
+  grid-template-columns: minmax(0, 1fr) minmax(142px, 0.44fr) minmax(122px, 0.32fr) auto;
   align-items: center;
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-end;
+  gap: 12px;
+  padding: 9px 61px 9px 15px;
 }
 
-.tournament-seasonal-badge {
-  background: color-mix(in srgb, var(--cyan) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--cyan) 55%, transparent);
-  border-radius: var(--site-corner);
-  color: var(--cyan);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  padding: 8px 12px;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.tournament-card-top .tournament-status {
-  flex: 0 0 auto;
+.tournament-card-heading {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
 }
 
 .tournament-card h2 {
-  min-width: 0;
   margin: 0;
   font-family: "5ka Sans Design", sans-serif;
-  font-size: clamp(32px, 3.5vw, 48px);
+  font-size: clamp(21px, 2vw, 26px);
   font-weight: 600;
-  line-height: 1.02;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.tournament-card-heading > span,
+.tournament-card-date {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.tournament-card .tournament-status {
+  min-height: 25px;
+  gap: 6px;
+  border: 0;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.tournament-card .tournament-status:not(.registration)::before {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.tournament-card .tournament-status.registration {
+  margin-right: 0;
+}
+
+.tournament-card .tournament-status.registration .tournament-status-pulse {
+  position: static;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  margin-top: 0;
+}
+
+.tournament-card-link {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-self: end;
+  gap: 6px;
+  color: var(--blue-strong);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tournament-card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tournament-card-link svg,
+.tournament-card-details summary svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.tournament-card-details summary {
+  position: absolute;
+  inset: 17px 11px auto auto;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--site-corner);
+  color: var(--muted);
+  list-style: none;
+  cursor: pointer;
+}
+
+.tournament-card-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.tournament-card-details summary:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.tournament-card-details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.tournament-card-info {
+  margin: 0 14px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0 13px;
+  font-size: 13px;
+}
+
+.tournament-seasonal-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  border-radius: var(--site-corner);
+  padding: 3px 6px;
+  background: var(--surface-blue);
+  color: var(--blue-strong);
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .tournament-card-description {
-  margin: 16px 0 0;
+  margin: 0 0 10px;
   color: var(--muted);
-  font-size: 16px;
-  line-height: 1.65;
-}
-
-.tournament-card-date {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 25px;
-  color: var(--text);
-  font-size: 15px;
-}
-
-.tournament-card-date svg {
-  color: var(--blue-strong);
+  line-height: 1.45;
 }
 
 .tournament-card-stats {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr 1fr;
-  gap: 12px;
-  margin: 26px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
 }
 
 .tournament-card-stats div {
   display: grid;
-  gap: 7px;
-  border-left: 2px solid var(--line-strong);
-  padding-left: 12px;
+  min-width: 0;
+  gap: 4px;
 }
 
 .tournament-card-stats dt {
   color: var(--quiet);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .tournament-card-stats dd {
   margin: 0;
-  font-size: 15px;
-  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .tournament-card-actions {
@@ -132,7 +218,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: auto;
+  margin-top: 12px;
 }
 
 .text-action {
@@ -244,10 +330,6 @@
   }
 
 
-
-  .tournament-directory-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 760px) {
@@ -297,40 +379,53 @@
     flex: 0 0 auto;
   }
 
-  .tournament-card {
-    min-height: 470px;
-    padding: 23px;
+  .tournament-directory-grid {
+    gap: 6px;
   }
 
-  .tournament-card-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+  .tournament-card-row {
+    min-height: 90px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 6px;
+    padding: 9px 48px 8px 10px;
   }
 
-  .tournament-card-badges {
-    justify-content: flex-start;
-    order: -1;
+  .tournament-card-heading,
+  .tournament-card-link {
+    grid-column: 1 / -1;
   }
 
-  .tournament-card-top h2 {
-    width: 100%;
-    max-width: 100%;
-    font-size: clamp(28px, 9vw, 40px);
-    overflow-wrap: anywhere;
+  .tournament-card h2 {
+    font-size: 20px;
   }
 
-  .tournament-card-stats {
-    grid-template-columns: 1fr;
+  .tournament-card-heading > span {
+    display: none;
   }
 
-  .tournament-card-stats div {
-    grid-template-columns: 90px 1fr;
+  .tournament-card-date {
+    font-size: 12px;
   }
 
-  .tournament-card-actions > * {
-    width: 100%;
-    justify-content: center;
+  .tournament-card .tournament-status {
+    min-height: 21px;
+    padding: 3px 5px;
+    font-size: 11px;
+  }
+
+  .tournament-card-link {
+    min-height: 32px;
+    justify-self: start;
+  }
+
+  .tournament-card-details summary {
+    inset: 9px 8px auto auto;
+    width: 35px;
+    height: 35px;
+  }
+
+  .tournament-card-info {
+    margin-inline: 10px;
   }
 
   .create-form-actions {
