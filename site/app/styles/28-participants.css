@@ -8,6 +8,7 @@
 .participant-toolbar {
   display: flex;
   align-items: end;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -394,7 +395,6 @@
 @media (max-width: 1050px) {
   .participant-toolbar {
     align-items: stretch;
-    flex-wrap: wrap;
   }
 
   .participant-toolbar .participant-search {

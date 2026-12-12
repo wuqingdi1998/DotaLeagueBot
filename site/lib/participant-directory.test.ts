@@ -211,6 +211,18 @@ describe("hall of fame and participant directory", () => {
     expect(participantsTable).toContain('aria-label="Очистить поиск"');
   });
 
+  it("uses square cards across the desktop and keeps the table on phones", () => {
+    const cards = readFileSync(new URL("../app/styles/28-participant-cards.css", import.meta.url), "utf8");
+    const heading = readFileSync(new URL("../app/participants/ParticipantsHeading.tsx", import.meta.url), "utf8");
+    expect(cards).toMatch(/\.participants-card-grid\s*\{[^}]*repeat\(auto-fill,[^}]*grid-auto-flow:\s*row;/);
+    expect(cards).toMatch(/\.participant-card\s*\{[^}]*aspect-ratio:\s*1;/);
+    expect(cards).toMatch(/@media \(width > 760px\)[^}]*\.participants-table\s*\{[^}]*display:\s*none;/);
+    expect(cards).toMatch(/@media \(max-width:\s*760px\)[^}]*\.participants-card-grid\s*\{[^}]*display:\s*none;/);
+    expect(heading).toContain('<details className="participants-info">');
+    expect(heading).toMatch(/isOrganizer && \([\s\S]*профиль в архив/);
+    expect(participantsPage).not.toContain("Все зарегистрированные участники сообщества");
+  });
+
   it("keeps every participant column inside a compact phone viewport", () => {
     expect(directoryStyles).toMatch(
       /@media \(max-width:\s*760px\)[\s\S]*?\.participants-table\s*\{[^}]*overflow-x:\s*hidden;/,

@@ -3,6 +3,7 @@ import { getSession } from "@/lib/auth";
 import { loadParticipantDirectory } from "@/lib/participants";
 import { PlatformShell } from "@/app/tournaments/TournamentsHub";
 import { ParticipantsTable } from "./ParticipantsTable";
+import { ParticipantsHeading } from "./ParticipantsHeading";
 
 export const dynamic = "force-dynamic";
 
@@ -18,16 +19,7 @@ export default async function ParticipantsPage() {
 
   return (
     <PlatformShell user={user}>
-      <section className="hall-hero participants-hero">
-        <h1>Участники</h1>
-        <p>
-          Все зарегистрированные участники сообщества, их актуальный турнирный
-          тир и ссылки на игровые профили.
-        </p>
-        {user?.isAdmin && (
-          <p>Нажмите на тир игрока, чтобы изменить его данные или отправить профиль в архив.</p>
-        )}
-      </section>
+      <ParticipantsHeading isOrganizer={user?.isAdmin ?? false} />
 
       <section className="hall-content">
         <ParticipantsTable
