@@ -171,7 +171,12 @@ describe("season overview page", () => {
       /font-size:\s*(?:10|11|12(?:\.5)?)px;/,
     );
     expect(styles).toContain(".season-cup-card .season-final-callout");
-    expect(secondaryStyles).toContain("rgba(111, 76, 255, 0.18)");
+    expect(styles).toMatch(
+      /\.season-overview-heading\s*\{[^}]*background:\s*var\(--site-masthead\);/,
+    );
+    expect(styles).toMatch(
+      /\.season-feature-card\s*\{[^}]*background:\s*var\(--surface\);/,
+    );
     expect(secondaryStyles).toContain(".fast-cup-card.is-cd");
     expect(secondaryStyles).toContain(".fast-cup-card.is-sd");
     expect(secondaryStyles).toContain(".fast-cup-card.is-cm");

@@ -19,9 +19,9 @@ describe("light theme contrast", () => {
   it("uses clearly dark primary, secondary and quiet text site-wide", () => {
     expect(foundation).toContain("--blue: #006b9f");
     expect(foundation).toContain("--blue-soft: #1c6687");
-    expect(foundation).toContain("--text: #071f2f");
-    expect(foundation).toContain("--muted: #294c61");
-    expect(foundation).toContain("--quiet: #456578");
+    expect(foundation).toContain("--text: #111d27");
+    expect(foundation).toContain("--muted: #3d4c58");
+    expect(foundation).toContain("--quiet: #485962");
     expect(foundation).toContain("--blue-strong: #006a9e");
     expect(foundation).toMatch(
       /\.site-shell\[data-theme="dark"\][^{]*\{[^}]*--blue:\s*#00c3ff;[^}]*--blue-soft:\s*#79ddff;/,
