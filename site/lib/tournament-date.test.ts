@@ -3,6 +3,7 @@ import {
   formatTournamentCompactDateRange,
   formatTournamentDateRange,
   formatTournamentDayMonthRange,
+  formatTournamentDirectoryDateRange,
   formatTournamentShortDateRange,
 } from "./tournament-date";
 
@@ -20,6 +21,13 @@ describe("tournament date ranges", () => {
     expect(formatTournamentCompactDateRange(start, sameDayEnd)).not.toContain(
       "—",
     );
+  });
+
+  it("shows one compact date span and keeps the year in archive rows", () => {
+    expect(formatTournamentDirectoryDateRange(start, nextDayEnd, false)).toMatch(/^1–2\s+авг/);
+    expect(formatTournamentDirectoryDateRange(start, nextDayEnd, true)).toContain("2026");
+    expect(formatTournamentDirectoryDateRange(start, "2027-01-02T12:00:00+03:00", false))
+      .toMatch(/2026.*2027/);
   });
 
   it("keeps a date range for multi-day tournaments", () => {

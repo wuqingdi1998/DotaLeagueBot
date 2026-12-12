@@ -28,9 +28,14 @@ describe("mobile density on main public pages", () => {
   });
 
   it("removes oversized mobile blocks without touching profile selectors", () => {
-    expect(mobileDensity).toMatch(
-      /\.platform-shell \.tournament-card\s*\{[^}]*min-height:\s*0;[^}]*padding:\s*var\(--mobile-card-padding\)/,
+    const directory = readFileSync(
+      new URL("../app/styles/11-tournament-directory.css", import.meta.url),
+      "utf8",
     );
+    expect(directory).toMatch(
+      /@media \(max-width: 760px\)[\s\S]*?\.tournament-card-row\s*\{[^}]*min-height:\s*90px;[^}]*padding:\s*9px 48px 8px 10px;/,
+    );
+    expect(mobileDensity).not.toContain(".tournament-card-row");
     expect(mobileDensity).toMatch(
       /\.platform-shell \.hall-medal-table\s*\{[^}]*--hall-row-height:\s*56px/,
     );

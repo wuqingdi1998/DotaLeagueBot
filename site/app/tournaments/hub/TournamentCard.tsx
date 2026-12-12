@@ -4,19 +4,22 @@ import Link from "next/link";
 import {
   FiArchive,
   FiArrowRight,
-  FiCalendar,
+  FiChevronDown,
   FiEdit3,
 } from "react-icons/fi";
 import {
   isPastTournament,
   type TournamentStatus,
 } from "@/lib/tournaments";
-import { formatTournamentDateRange } from "@/lib/tournament-date";
+import {
+  formatTournamentDateRange,
+  formatTournamentDirectoryDateRange,
+} from "@/lib/tournament-date";
 import {
   isSeasonLeague,
   isSeasonalTournament,
 } from "@/lib/tournament-type";
-import type { TournamentSummary } from "./tournament-hub-model";
+import { shortTournamentName, type TournamentSummary } from "./tournament-hub-model";
 import { TournamentStatusBadge } from "./TournamentStatusBadge";
 
 export function TournamentCard({
@@ -35,84 +38,91 @@ export function TournamentCard({
   const hasSeasonalBadge =
     !isCloseTournament && isSeasonalTournament(tournament.tournament_type);
 
+  const title = shortTournamentName(tournament.name);
+  const format = tournament.format.split("·").slice(0, 2).join("·").trim();
+  const fullDate = formatTournamentDateRange(tournament.start_at, tournament.end_at);
+  const date = formatTournamentDirectoryDateRange(tournament.start_at, tournament.end_at, isPast);
+
   return (
     <article className={`tournament-card status-${tournament.status}`}>
-      <div className="tournament-card-top">
-        <h2>{tournament.name}</h2>
+      <div className="tournament-card-row">
+        <div className="tournament-card-heading">
+          <h2 title={tournament.name}>{title}</h2>
+          <span>{format}</span>
+        </div>
+        <span className="tournament-card-date" title={fullDate}>{date}</span>
         <div className="tournament-card-badges">
-          {hasSeasonalBadge && (
-            <span className="tournament-seasonal-badge">Сезонный</span>
-          )}
-          {isCloseTournament && (
-            <span className="tournament-seasonal-badge">Клоз</span>
-          )}
-          <TournamentStatusBadge status={tournament.status} />
+          <TournamentStatusBadge status={tournament.status} variant="compact" />
         </div>
-      </div>
-      <p className="tournament-card-description">{tournament.description}</p>
-      <div className="tournament-card-date">
-        <FiCalendar aria-hidden="true" />
-        <strong>
-          {formatTournamentDateRange(tournament.start_at, tournament.end_at)}
-        </strong>
-      </div>
-      <dl className="tournament-card-stats">
-        <div>
-          <dt>Формат</dt>
-          <dd>{tournament.format}</dd>
-        </div>
-        <div>
-          <dt>{isSeasonLeagueTournament || isCloseTournament ? "Участники" : "Команды"}</dt>
-          <dd>
-            {isSeasonLeagueTournament || isCloseTournament ? (
-              tournament.participant_count
-            ) : (
-              <>
-                {tournament.team_count}
-                {!isPast && ` / ${tournament.max_teams}`}
-              </>
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>{isCloseTournament ? "Матч" : isSeasonLeagueTournament ? "Туры" : "Результаты"}</dt>
-          <dd>
-            {isCloseTournament
-              ? "1"
-              : isSeasonLeagueTournament
-              ? tournament.season_round_count
-              : `${tournament.finished_match_count} из ${tournament.match_count} матчей`}
-          </dd>
-        </div>
-      </dl>
-      <div className="tournament-card-actions">
         <Link
-          className="primary-button compact"
+          className="tournament-card-link"
           href={`/tournaments/${tournament.slug}`}
+          aria-label={(isPast ? "Результаты — " : "Открыть турнир — ") + tournament.name}
         >
-          {isPast ? "Результаты" : "Открыть турнир"} <FiArrowRight />
+          {isPast ? "Результаты" : "Открыть"} <FiArrowRight aria-hidden="true" />
         </Link>
-        {isAdmin && (
-          <>
-            <Link
-              className="secondary-button compact"
-              href={`/tournaments/${tournament.slug}?manage=1`}
-            >
-              <FiEdit3 /> Управление
-            </Link>
-            {tournament.status === "finished" && (
-              <button
-                className="text-action"
-                onClick={() =>
-                  void onStatusChange(tournament.id, "archived")
-                }
-              >
-                <FiArchive /> В архив
-              </button>
-            )}
-          </>
-        )}
       </div>
+
+      <details className="tournament-card-details">
+        <summary aria-label={"Подробности — " + tournament.name}>
+          <FiChevronDown aria-hidden="true" />
+        </summary>
+        <div className="tournament-card-info">
+          {(hasSeasonalBadge || isCloseTournament) && (
+            <span className="tournament-seasonal-badge">
+              {isCloseTournament ? "Клоз" : "Сезонный"}
+            </span>
+          )}
+          {tournament.description && (
+            <p className="tournament-card-description">{tournament.description}</p>
+          )}
+          <dl className="tournament-card-stats">
+            <div>
+              <dt>Формат</dt>
+              <dd>{tournament.format}</dd>
+            </div>
+            <div>
+              <dt>{isSeasonLeagueTournament || isCloseTournament ? "Участники" : "Команды"}</dt>
+              <dd>
+                {isSeasonLeagueTournament || isCloseTournament
+                  ? tournament.participant_count
+                  : isPast
+                    ? tournament.team_count
+                    : tournament.team_count + " / " + tournament.max_teams}
+              </dd>
+            </div>
+            <div>
+              <dt>{isCloseTournament ? "Матч" : isSeasonLeagueTournament ? "Туры" : "Результаты"}</dt>
+              <dd>
+                {isCloseTournament
+                  ? "1"
+                  : isSeasonLeagueTournament
+                    ? tournament.season_round_count
+                    : tournament.finished_match_count + " из " + tournament.match_count + " матчей"}
+              </dd>
+            </div>
+          </dl>
+          {isAdmin && (
+            <div className="tournament-card-actions">
+              <Link
+                className="secondary-button compact"
+                href={`/tournaments/${tournament.slug}?manage=1`}
+              >
+                <FiEdit3 aria-hidden="true" /> Управление
+              </Link>
+              {tournament.status === "finished" && (
+                <button
+                  className="text-action"
+                  onClick={() => void onStatusChange(tournament.id, "archived")}
+                  type="button"
+                >
+                  <FiArchive aria-hidden="true" /> В архив
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </details>
     </article>
   );
 }
