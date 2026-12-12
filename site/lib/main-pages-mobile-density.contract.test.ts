@@ -40,12 +40,24 @@ describe("mobile density on main public pages", () => {
     expect(mobileDensity).not.toMatch(/player-profile|archive-player/);
   });
 
-  it("keeps participant filters legible on compact phones", () => {
-    expect(mobileDensity).toMatch(
-      /@media \(max-width: 350px\)[\s\S]*\.platform-shell \.participant-toolbar\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/,
+  it("keeps three participant dropdowns on compact phones and hides tier buttons", () => {
+    const filters = readFileSync(
+      new URL("../app/styles/28-participant-filters.css", import.meta.url),
+      "utf8",
     );
-    expect(mobileDensity).toMatch(
-      /\.platform-shell \.participant-toolbar > label:nth-of-type\(4\)\s*\{[^}]*grid-column:\s*1 \/ -1/,
+    const directoryStyles = readFileSync(
+      new URL("../app/styles/player-directory-route.css", import.meta.url),
+      "utf8",
+    );
+    expect(directoryStyles).toContain('import "./28-participant-filters.css"');
+    expect(filters).toMatch(
+      /@media \(max-width: 760px\)[\s\S]*?\.participant-tier-select\s*\{[^}]*display:\s*grid;[\s\S]*?\.participant-tier-filter\s*\{[^}]*display:\s*none;/,
+    );
+    expect(filters).toMatch(
+      /\.platform-shell \.participant-toolbar\s*\{[^}]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/,
+    );
+    expect(filters).toMatch(
+      /\.platform-shell \.participant-toolbar select\s*\{[^}]*font-size:\s*13px;/,
     );
   });
 
