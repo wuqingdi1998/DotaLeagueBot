@@ -2,10 +2,17 @@ import type { ParticipantDirectoryPlayer } from "./participants";
 
 export type ParticipantTierOrder = "desc" | "asc";
 
+export const participantTierOptions = [4, 5, 6, 7, 8, 9, 10, 11, 12, "NA"] as const;
+export type ParticipantTierFilter = (typeof participantTierOptions)[number];
+
+export function getParticipantTierGroup(tier: number | null) {
+  return tier !== null && tier >= 1 && tier <= 3 ? "NA" : tier;
+}
+
 export type ParticipantDirectoryFilters = {
   search: string;
   role: number | null;
-  tier: number | null;
+  tier: ParticipantTierFilter | null;
   tierOrder: ParticipantTierOrder;
   showArchived: boolean;
   showManualTiers: boolean;
@@ -60,8 +67,9 @@ export function filterParticipantDirectory(
     )
     .filter(
       (player) =>
-        !filters.tier ||
-        (player.tierStatus === "current" && player.tier === filters.tier),
+        filters.tier === null ||
+        (player.tierStatus === "current" &&
+          getParticipantTierGroup(player.tier) === filters.tier),
     )
     .sort((left, right) => {
       const tierStatusDifference =

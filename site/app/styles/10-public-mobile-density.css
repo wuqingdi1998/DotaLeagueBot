@@ -370,11 +370,8 @@
 }
 
 @media (max-width: 350px) {
-  .platform-shell .participant-toolbar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .platform-shell .participant-toolbar > label:nth-of-type(4) {
-    grid-column: 1 / -1;
+  .platform-shell .participant-toolbar select {
+    padding-inline: 4px;
+    font-size: 12px;
   }
 }

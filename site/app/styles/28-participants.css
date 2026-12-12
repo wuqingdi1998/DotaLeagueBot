@@ -22,13 +22,14 @@
   display: none;
 }
 
-.participant-toolbar > label:not(.hall-search, .participant-archive-toggle) {
+.participant-toolbar > label:not(.hall-search, .participant-archive-toggle, .participant-tier-select) {
   display: grid;
   min-width: 138px;
   gap: 6px;
 }
 
-.participant-toolbar label > span {
+.participant-toolbar label > span,
+.participant-tier-filter > span {
   color: var(--muted);
   font-size: 12px;
   font-weight: 800;
@@ -46,6 +47,56 @@
   background: var(--surface);
   color: var(--text);
   font: inherit;
+}
+
+.participant-tier-select {
+  display: none;
+}
+
+.participant-tier-filter {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.participant-tier-options {
+  display: flex;
+  min-height: 46px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.participant-tier-options button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  padding: 0;
+  background: var(--surface-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.participant-tier-options button[aria-pressed="true"] {
+  border-color: var(--blue-strong);
+  background: var(--surface-blue);
+  box-shadow: inset 0 0 0 1px var(--blue-strong);
+  color: var(--blue-strong);
+}
+
+.participant-tier-options button:hover {
+  border-color: var(--blue-strong);
+}
+
+.participant-tier-options button:focus-visible {
+  outline: 2px solid var(--blue-strong);
+  outline-offset: 2px;
 }
 
 .participant-archive-toggle {
@@ -115,6 +166,10 @@
   font-size: 16px;
   font-weight: 900;
   white-space: nowrap;
+}
+
+.participant-tier-na {
+  border-radius: 50%;
 }
 
 .participant-tier.editable {
@@ -425,6 +480,15 @@
 
   .participant-toolbar > label:not(.hall-search) {
     flex-basis: calc(50% - 6px);
+  }
+
+  .participant-tier-select {
+    display: grid;
+    gap: 6px;
+  }
+
+  .participant-tier-filter {
+    display: none;
   }
 
   .participants-table {
