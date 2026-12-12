@@ -8,13 +8,13 @@ import { PlayerServiceIcon } from "@/app/components/PlayerServiceIcon";
 import {
   filterParticipantDirectory,
   getParticipantTierGroup,
-  participantTierOptions,
   type ParticipantTierFilter,
   type ParticipantTierOrder,
 } from "@/lib/participant-filter";
 import { compactDiscordAvatarUrl } from "@/lib/avatar-url";
 import { AvatarImage } from "@/app/components/AvatarImage";
 import type { ParticipantDirectoryPlayer } from "@/lib/participants";
+import { ParticipantTierFilters } from "./ParticipantTierFilters";
 import { OctoberClanBadge } from "@/app/components/october-clan-badges/OctoberClanBadge";
 import {
   getSubscriptionRuneVariant,
@@ -42,7 +42,7 @@ export function ParticipantsTable({
 }) {
   const [search, setSearch] = useState("");
   const [role, setRole] = useState<number | null>(null);
-  const [tier, setTier] = useState<ParticipantTierFilter | null>(null);
+  const [tiers, setTiers] = useState<readonly ParticipantTierFilter[]>([]);
   const [tierOrder, setTierOrder] = useState<ParticipantTierOrder>("desc");
   const [showArchived, setShowArchived] = useState(false);
   const [showManualTiers, setShowManualTiers] = useState(false);
@@ -53,12 +53,12 @@ export function ParticipantsTable({
     return filterParticipantDirectory(players, {
       search,
       role,
-      tier,
+      tiers,
       tierOrder,
       showArchived,
       showManualTiers,
     });
-  }, [players, role, search, showArchived, showManualTiers, tier, tierOrder]);
+  }, [players, role, search, showArchived, showManualTiers, tiers, tierOrder]);
 
   return (
     <>
@@ -93,23 +93,7 @@ export function ParticipantsTable({
             <option value="asc">1 → 12</option>
           </select>
         </label>
-        <label className="participant-tier-select">
-          <span>Тир</span>
-          <select
-            value={tier ?? ""}
-            onChange={(event) => {
-              const value = event.target.value;
-              setTier(participantTierOptions.find((option) => String(option) === value) ?? null);
-            }}
-          >
-            <option value="">Все тиры</option>
-            {participantTierOptions.map((value) => (
-              <option value={value} key={value}>
-                {value === "NA" ? value : "Тир " + value}
-              </option>
-            ))}
-          </select>
-        </label>
+        <ParticipantTierFilters layout="mobile" selected={tiers} onChange={setTiers} />
         <label>
           <span>Роль</span>
           <select
@@ -126,22 +110,7 @@ export function ParticipantsTable({
             ))}
           </select>
         </label>
-        <div className="participant-tier-filter" role="group" aria-labelledby="participant-tier-label">
-          <span id="participant-tier-label">Тир</span>
-          <div className="participant-tier-options">
-            {participantTierOptions.map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-label={value === "NA" ? "NA, тиры 1, 2 и 3" : "Тир " + value}
-                aria-pressed={tier === value}
-                onClick={() => setTier((selected) => selected === value ? null : value)}
-              >
-                {value}
-              </button>
-            ))}
-          </div>
-        </div>
+        <ParticipantTierFilters layout="desktop" selected={tiers} onChange={setTiers} />
         {isOrganizer && (
           <label className="participant-archive-toggle">
             <input

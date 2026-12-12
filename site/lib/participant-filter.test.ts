@@ -41,7 +41,7 @@ function player(
 const defaultFilters: ParticipantDirectoryFilters = {
   search: "",
   role: null,
-  tier: null,
+  tiers: [],
   tierOrder: "desc",
   showArchived: false,
   showManualTiers: false,
@@ -95,9 +95,23 @@ describe("participant directory filters", () => {
     expect(participantTierOptions).toEqual([4, 5, 6, 7, 8, 9, 10, 11, 12, "NA"]);
     expect(players.map(({ tier }) => getParticipantTierGroup(tier))).toEqual(["NA", "NA", "NA", 4, "NA", null]);
     expect(
-      filterParticipantDirectory(players, { ...defaultFilters, tier: "NA" })
+      filterParticipantDirectory(players, { ...defaultFilters, tiers: ["NA"] })
         .map(({ tier }) => tier),
     ).toEqual([3, 2, 1]);
+  });
+
+  it("matches any selected tier and supports excluding a single tier", () => {
+    const players = [3, 5, 6, 7, 8, 10].map((tier) => player(String(tier), tier, 1, 2));
+    const visibleTiers = (tiers: ParticipantDirectoryFilters["tiers"]) =>
+      filterParticipantDirectory(players, { ...defaultFilters, tiers })
+        .map(({ tier }) => tier);
+
+    expect(visibleTiers([5, 10])).toEqual([10, 5]);
+    expect(visibleTiers([6, 7, 8])).toEqual([8, 7, 6]);
+    expect(visibleTiers(["NA", 8])).toEqual([8, 3]);
+    expect(visibleTiers(participantTierOptions.filter((tier) => tier !== 7)))
+      .toEqual([10, 8, 6, 5, 3]);
+    expect(visibleTiers([])).toEqual([10, 8, 7, 6, 5, 3]);
   });
 
   it("always places outdated tiers last and excludes them from tier filters", () => {
@@ -121,7 +135,7 @@ describe("participant directory filters", () => {
     expect(
       filterParticipantDirectory(players, {
         ...defaultFilters,
-        tier: 12,
+        tiers: [12],
       }),
     ).toEqual([]);
   });
