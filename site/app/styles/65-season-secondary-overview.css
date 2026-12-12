@@ -1,22 +1,11 @@
-.season-cup-card {
-  background:
-    linear-gradient(145deg, rgba(111, 76, 255, 0.18), rgba(0, 195, 255, 0.05) 52%, transparent 74%),
-    var(--surface);
-}
-
-.season-cup-card::after {
-  background: radial-gradient(circle at 30% 30%, rgba(135, 104, 255, 0.2), rgba(33, 97, 226, 0.05) 62%, transparent 63%);
-}
-
 .fast-cups-overview {
   display: grid;
   gap: 18px;
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   padding: clamp(20px, 2vw, 28px);
   background: var(--surface);
-  box-shadow: 0 18px 48px rgba(26, 104, 148, 0.09);
 }
 
 .fast-cups-heading {

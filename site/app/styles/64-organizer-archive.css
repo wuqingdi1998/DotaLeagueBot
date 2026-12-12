@@ -1,9 +1,7 @@
 .organizer-archive {
   min-height: calc(100vh - 120px);
   padding: 36px clamp(20px, 5vw, 78px) 54px;
-  background:
-    radial-gradient(circle at 78% 12%, rgba(0, 195, 255, 0.14), transparent 30%),
-    var(--bg);
+  background: var(--site-masthead);
 }
 
 .organizer-archive-heading {
@@ -54,11 +52,10 @@
   align-items: center;
   gap: 12px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   padding: 18px;
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 18px 52px rgba(3, 25, 39, 0.16);
   transition: border-color 160ms ease, transform 160ms ease;
 }
 

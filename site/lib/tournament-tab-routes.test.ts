@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  readTournamentRoundSelection,
   tournamentRoundHref,
   tournamentSectionTabs,
   tournamentTabFromLocation,
@@ -25,6 +26,18 @@ describe("tournament tab routes", () => {
     );
     expect(tournamentTabFromLocation("/tournaments/league-season-9", 3)).toBe(
       "round",
+    );
+  });
+  it("opens League finals by stage even if its round number differs", () => {
+    const href = tournamentRoundHref("league-season-9", "finals");
+    const location = new URL(href, "https://lsesports.ru");
+    expect(href).toBe("/tournaments/league-season-9?round=finals");
+    expect(tournamentTabFromLocation(
+      location.pathname,
+      readTournamentRoundSelection(location.searchParams.get("round")),
+    )).toBe("round");
+    expect(tournamentTabHref("league-cup-season-9", "playoffs")).toBe(
+      "/tournaments/league-cup-season-9/playoffs",
     );
   });
 });

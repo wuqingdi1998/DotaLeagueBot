@@ -6,11 +6,8 @@
   gap: 26px;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
-  padding: 36px clamp(22px, 7vw, 112px) 28px;
-  background:
-    radial-gradient(circle at 78% 8%, rgba(0, 195, 255, 0.2), transparent 32%),
-    radial-gradient(circle at 25% 100%, rgba(124, 92, 252, 0.15), transparent 34%),
-    var(--surface-soft);
+  padding: 36px var(--site-gutter) 28px;
+  background: var(--site-masthead);
 }
 
 .calendar-hero-icon {
@@ -20,10 +17,9 @@
   flex: 0 0 88px;
   place-items: center;
   border: 1px solid var(--line-strong);
-  border-radius: 26px;
+  border-radius: var(--site-corner);
   background: var(--surface);
   color: var(--blue-deep);
-  box-shadow: var(--shadow);
   font-size: 42px;
 }
 
@@ -53,7 +49,7 @@
 }
 
 .calendar-content {
-  padding: 38px clamp(18px, 5vw, 78px) 76px;
+  padding: 38px var(--site-gutter) 76px;
 }
 
 .calendar-hint {
@@ -63,7 +59,7 @@
   gap: 10px;
   margin: 0 0 24px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--site-corner);
   padding: 11px 15px;
   background: var(--surface);
   color: var(--muted);
@@ -86,10 +82,9 @@
 .season-calendar-month {
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   padding: 22px;
   background: var(--surface);
-  box-shadow: 0 18px 52px rgba(7, 63, 97, 0.08);
 }
 
 .season-calendar-month > header {

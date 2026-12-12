@@ -11,17 +11,18 @@ describe("ultrawide layout limits", () => {
     );
   });
 
-  it("limits the home content and tournament directory", () => {
+  it("uses the full width on the home page and tournament directory", () => {
     expect(style("10-community-reskin.css")).toMatch(
-      /\.community-home\s*\{[^}]*max-width:\s*var\(--site-padded-content-max\);/,
+      /\.community-home\s*\{[^}]*width:\s*100%;/,
     );
-    expect(style("10-community-home.css")).toMatch(
+    expect(style("10-community-reskin.css")).not.toMatch(/\.community-home\s*\{[^}]*max-width:/);
+    expect(style("10-community-home.css")).not.toMatch(
       /\.tournament-directory-grid\s*\{[^}]*max-width:\s*var\(--site-content-max\);/,
     );
   });
 
-  it("limits wide tables while the public profile fills its page", () => {
-    expect(style("19-hall-of-fame.css")).toMatch(
+  it("uses the full width for public tables and profiles", () => {
+    expect(style("19-hall-of-fame.css")).not.toMatch(
       /\.hall-content\s*\{[^}]*max-width:\s*var\(--site-padded-content-max\);/,
     );
 

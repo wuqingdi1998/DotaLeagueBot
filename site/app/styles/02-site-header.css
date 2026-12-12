@@ -1,7 +1,7 @@
 .site-header {
   --header-min-height: 76px;
   --header-block-padding: 2px;
-  --header-inline-padding: clamp(22px, 5vw, 78px);
+  --header-inline-padding: var(--site-gutter);
   --header-gap: 26px;
   position: absolute;
   z-index: 20;
@@ -18,7 +18,6 @@
   border-bottom: 1px solid var(--line);
   padding: var(--header-block-padding) var(--header-inline-padding);
   background: var(--header);
-  backdrop-filter: blur(18px);
 }
 
 .site-header > .platform-navigation {
@@ -49,6 +48,7 @@
   object-fit: contain;
   aspect-ratio: 1;
   box-shadow: none;
+  border-radius: 0;
 }
 
 .brand > span {
@@ -136,8 +136,8 @@
   height: 52px;
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--surface);
+  border-radius: 0;
+  background: transparent;
   color: var(--text);
   cursor: pointer;
   font-size: 22px;
@@ -152,48 +152,34 @@
   min-height: 52px;
   align-items: center;
   justify-content: center;
-  border-radius: 15px;
+  border-radius: 0;
   padding: 0;
   font-size: 22px;
   transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
 }
 
-.boosty-action-button {
-  border: 1px solid rgba(241, 95, 44, 0.5);
-  background: rgba(241, 95, 44, 0.12);
-  color: #e65322;
+.header-actions .community-action-button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
 }
 
 .boosty-button svg {
   font-size: 21px;
 }
 
-.discord-community-button {
-  border: 1px solid rgba(88, 101, 242, 0.5);
-  background: rgba(88, 101, 242, 0.12);
-  color: #5865f2;
+.header-actions .discord-community-button:is(:hover, :focus-visible) {
+  border-color: var(--site-accent);
+  background: var(--site-accent);
+  color: var(--site-accent-ink);
 }
 
-.boosty-action-button:hover {
-  border-color: #f15f2c;
-  background: #f15f2c;
-  color: #fff;
-}
-
-[data-theme="dark"] .boosty-action-button {
-  color: #ff8157;
-}
-
-[data-theme="dark"] .discord-community-button { color: #8f9aff; }
-
-.discord-community-button:hover {
-  border-color: #5865f2;
-  background: #5865f2;
-  color: #fff;
-}
-
-[data-theme="dark"] .boosty-action-button:hover {
-  color: #fff;
+.header-actions .boosty-action-button:is(:hover, :focus-visible),
+.boosty-action-button:is(:hover, :focus-visible),
+.mobile-navigation .mobile-boosty-link:is(:hover, :focus-visible) {
+  border-color: var(--boosty);
+  background: var(--boosty);
+  color: var(--site-accent-ink);
 }
 
 .mobile-menu-button {
@@ -202,8 +188,8 @@
   height: 52px;
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--surface);
+  border-radius: 0;
+  background: transparent;
   color: var(--text);
   cursor: pointer;
   font-size: 22px;
@@ -212,9 +198,22 @@
 
 .mobile-menu-button:hover,
 .theme-button:hover {
-  border-color: var(--line-strong);
-  background: var(--surface-blue);
-  color: var(--blue-deep);
+  border-color: var(--site-accent);
+  background: var(--site-accent);
+  color: var(--site-accent-ink);
+}
+
+.header-actions .discord-login {
+  border: 1px solid var(--text);
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: none;
+}
+
+.header-actions .discord-login:is(:hover, :focus-visible) {
+  border-color: var(--site-accent);
+  background: var(--site-accent);
+  color: var(--site-accent-ink);
 }
 
 .discord-login {
@@ -224,7 +223,7 @@
   justify-content: center;
   gap: 9px;
   border: 0;
-  border-radius: 15px;
+  border-radius: 0;
   padding: 0 20px;
   background: var(--discord);
   color: #fff;
@@ -291,7 +290,7 @@
   align-items: center;
   gap: 12px;
   border: 1px solid var(--line-strong);
-  border-radius: 17px;
+  border-radius: var(--site-corner);
   padding: 7px 17px 7px 7px;
   background: var(--surface);
   color: var(--text);

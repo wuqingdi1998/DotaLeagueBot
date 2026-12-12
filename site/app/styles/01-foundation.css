@@ -42,9 +42,14 @@
   --blue-deep: #075f9d;
   --blue-solid: #075f9d;
   --blue-night: #173f8f;
-  --blue-gradient: linear-gradient(135deg, #009edc 0%, #0079c9 52%, #3155b5 100%);
-  --blue-gradient-hover: linear-gradient(135deg, #00ade8 0%, #0087d7 52%, #365fc5 100%);
+  --blue-gradient: #075878;
+  --blue-gradient-hover: #086b88;
   --discord: #5865f2;
+  --boosty: #f15f2c;
+  --site-accent: #00bde6;
+  --site-accent-ink: #10191f;
+  --site-gutter: clamp(20px, 4vw, 72px);
+  --site-corner: 4px;
   --scrollbar-track: #081a28;
   --scrollbar-thumb: #287896;
   --scrollbar-thumb-hover: #00a9d9;
@@ -93,8 +98,8 @@ html {
 
 body {
   margin: 0;
-  background: #071827;
-  color: #f6fbff;
+  background: var(--site-accent-ink);
+  color: #f4f6f3;
   font-family: "Montserrat", Arial, sans-serif;
   font-size: 16px;
 }
@@ -124,26 +129,32 @@ a {
 .loading-screen,
 .error-screen,
 .setup-screen {
-  --bg: #f2f9fe;
-  --surface: #ffffff;
-  --surface-soft: #eaf6fd;
-  --surface-blue: #dff4ff;
-  --surface-violet: #eef0ff;
+  --bg: #f3f3ee;
+  --surface: #fcfcf8;
+  --surface-soft: #e9eeed;
+  --surface-blue: #dceef2;
+  --surface-violet: #e8eaf4;
   --blue: #006b9f;
   --blue-soft: #1c6687;
   --blue-strong: #006a9e;
   --blue-deep: #064f7d;
   --blue-solid: #064f7d;
-  --text: #071f2f;
+  --text: #111d27;
+  --site-masthead: linear-gradient(151deg, transparent 52%,
+    color-mix(in srgb, var(--site-accent) 20%, var(--bg)) 52% 64%,
+    transparent 64% 67%,
+    color-mix(in srgb, var(--site-accent-text) 18%, var(--bg)) 67% 68%,
+    transparent 68%) right center / min(46vw, 680px) 100% no-repeat var(--bg);
   --season-player-name-color: var(--text);
   --season-player-roles-color: var(--text);
   --season-player-tier-color: #f4c96b;
-  --muted: #294c61;
-  --quiet: #456578;
-  --line: rgba(20, 91, 132, 0.15);
-  --line-strong: rgba(0, 164, 222, 0.38);
-  --shadow: 0 24px 70px rgba(26, 104, 148, 0.13);
-  --header: rgba(255, 255, 255, 0.9);
+  --muted: #3d4c58;
+  --quiet: #485962;
+  --line: #b7c0c4;
+  --line-strong: #7a9da8;
+  --shadow: 0 8px 26px rgba(17, 29, 39, 0.09);
+  --header: var(--bg);
+  --site-accent-text: #2434b5;
   --scrollbar-track: #d9eaf3;
   --scrollbar-thumb: #2c7695;
   --scrollbar-thumb-hover: #006b9f;
@@ -158,23 +169,23 @@ a {
 .loading-screen[data-theme="dark"],
 .error-screen[data-theme="dark"],
 .setup-screen[data-theme="dark"] {
-  --bg: #071827;
-  --surface: #0d2434;
-  --surface-soft: #122f42;
-  --surface-blue: #0e3b52;
-  --surface-violet: #182948;
+  --bg: #10191f;
+  --surface: #172329;
+  --surface-soft: #1f2e35;
+  --surface-blue: #203d49;
+  --surface-violet: #232e45;
   --blue: #00c3ff;
   --blue-soft: #79ddff;
   --blue-strong: #62d8ff;
   --blue-deep: #a9e7ff;
   --blue-solid: #075f9d;
-  --text: #f6fbff;
-  --muted: #b2cad8;
-  --quiet: #89a8ba;
-  --line: rgba(173, 220, 245, 0.14);
+  --text: #f4f6f3;
+  --muted: #c1cbd2;
+  --quiet: #a2b3bf;
+  --line: #52616a;
   --line-strong: rgba(0, 195, 255, 0.34);
-  --shadow: 0 24px 75px rgba(2, 10, 20, 0.36);
-  --header: rgba(7, 24, 39, 0.91);
+  --shadow: 0 8px 26px rgba(2, 10, 20, 0.22);
+  --site-accent-text: #80e2fc;
   --scrollbar-track: #081a28;
   --scrollbar-thumb: #287896;
   --scrollbar-thumb-hover: #00a9d9;
@@ -265,23 +276,22 @@ time[datetime] {
   align-items: center;
   justify-content: center;
   gap: 13px;
-  border: 1px solid rgba(121, 221, 255, 0.72);
-  border-radius: 13px;
+  border: 1px solid var(--text);
+  border-radius: var(--site-corner);
   padding: 0 23px;
-  background: var(--blue-gradient);
-  color: #fff;
+  background: var(--text);
+  color: var(--bg);
   cursor: pointer;
   font-size: 15px;
   font-weight: 600;
-  box-shadow: 0 12px 28px rgba(0, 121, 201, 0.2);
-  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
 }
 
 .primary-button:hover,
 .secondary-button:hover {
-  transform: translateY(-2px);
-  background: var(--blue-gradient-hover);
-  box-shadow: 0 16px 34px rgba(0, 121, 201, 0.28);
+  border-color: var(--site-accent);
+  background: var(--site-accent);
+  color: var(--site-accent-ink);
 }
 
 .primary-button:disabled {

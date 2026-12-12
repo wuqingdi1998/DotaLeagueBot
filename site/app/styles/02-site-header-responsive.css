@@ -108,7 +108,7 @@
   .theme-button {
     width: 46px;
     height: 46px;
-    border-radius: 12px;
+    border-radius: 0;
     font-size: 19px;
   }
 

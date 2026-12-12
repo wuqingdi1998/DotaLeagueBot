@@ -6,6 +6,7 @@ import { announcePlayerActionNotificationsChanged } from "@/lib/player-action-no
 import type { TournamentTab } from "../model/types";
 import type { SeasonData } from "../model/season-types";
 import {
+  readTournamentRoundSelection,
   tournamentRoundHref,
   tournamentTabHref,
 } from "../model/tournament-route";
@@ -26,7 +27,9 @@ export function useSeasonController({
 }) {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const requestedRound = Number(searchParams.get("round") || 0);
+  const requestedRound = readTournamentRoundSelection(searchParams.get("round"));
+  const isFinalsRequested = requestedRound === "finals";
+  const roundNumber = typeof requestedRound === "number" ? requestedRound : null;
   const [data, setData] = useState<SeasonData | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -37,9 +40,9 @@ export function useSeasonController({
   const [checkingRankedWins, setCheckingRankedWins] = useState(false);
   const [rankedWinsStatus, setRankedWinsStatus] = useState("");
   const activeRoundNumber =
-    Number.isInteger(requestedRound) && requestedRound > 0
-      ? requestedRound
-      : null;
+    isFinalsRequested
+      ? data?.rounds.find((round) => round.round_kind === "finals")?.round_number ?? null
+      : roundNumber;
 
   const load = useCallback(async () => {
     if (!enabled) {
@@ -50,7 +53,7 @@ export function useSeasonController({
     setLoading(true);
     try {
       const roundQuery =
-        activeRoundNumber !== null ? `&round=${activeRoundNumber}` : "";
+        roundNumber !== null ? `&round=${roundNumber}` : "";
       const response = await fetchSeasonRequest(
         `/api/season?slug=${encodeURIComponent(slug)}${roundQuery}`,
         {
@@ -70,7 +73,7 @@ export function useSeasonController({
     } finally {
       setLoading(false);
     }
-  }, [activeRoundNumber, enabled, slug]);
+  }, [enabled, roundNumber, slug]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => void load(), 0);
@@ -237,6 +240,7 @@ export function useSeasonController({
 
   return {
     activeRoundNumber,
+    isFinalsRequested,
     checkIn,
     checkInRoundId,
     checkMyRankedWins,

@@ -2,12 +2,10 @@
   position: relative;
   overflow: hidden;
   padding: 62px
-    max(clamp(24px, 7vw, 110px), calc((100% - var(--site-content-max)) / 2))
+    var(--site-gutter)
     64px;
-  background:
-    radial-gradient(circle at 86% 18%, rgba(0, 195, 255, 0.2), transparent 30%),
-    radial-gradient(circle at 72% 78%, rgba(179, 78, 232, 0.14), transparent 28%),
-    var(--surface-soft);
+  background: var(--site-masthead);
+  border-bottom: 1px solid var(--line);
 }
 
 .boosty-hero-content {
@@ -25,7 +23,10 @@
   min-height: 48px;
   align-items: center;
   gap: 10px;
-  border-radius: 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--site-corner);
+  background: var(--surface);
+  color: var(--text);
   padding: 0 17px;
   font-size: 15px;
   font-weight: 800;
@@ -62,9 +63,7 @@
 
 .boosty-benefits-section {
   width: 100%;
-  max-width: var(--site-padded-content-max);
-  margin-inline: auto;
-  padding: 64px clamp(24px, 7vw, 110px);
+  padding: 64px var(--site-gutter);
 }
 
 .boosty-section-heading {
@@ -101,9 +100,8 @@
 .boosty-benefits-matrix {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   background: var(--surface);
-  box-shadow: var(--shadow);
 }
 
 .boosty-matrix-head,
