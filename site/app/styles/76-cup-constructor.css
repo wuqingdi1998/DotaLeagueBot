@@ -1,28 +1,23 @@
 .cup-constructor {
-  --cup-panel: #102432;
-  --cup-card: #163443;
-  --cup-border: #365363;
-  --cup-muted: #b3c7d3;
+  --cup-panel: var(--surface);
+  --cup-card: var(--surface-soft);
+  --cup-border: var(--line);
+  --cup-muted: var(--muted);
   --cup-ready: #48d894;
   --cup-coach: #efd070;
   --cup-coach-background: #443b24;
-  --cup-radius: 12px;
+  --cup-radius: var(--site-corner);
   width: min(100%, var(--site-padded-content-max));
   margin: 0 auto;
   padding: 32px clamp(16px, 3vw, 50px) 60px;
-  color: #eef8ff;
+  color: var(--text);
   font-size: 14px;
 }
 
 [data-theme="light"] .cup-constructor {
-  --cup-panel: #f3f8fb;
-  --cup-card: #fff;
-  --cup-border: #adbfca;
-  --cup-muted: #4b6474;
   --cup-ready: #167443;
   --cup-coach: #755700;
   --cup-coach-background: #fff2bd;
-  color: #102f42;
 }
 
 .cup-constructor button, .cup-constructor input { font: inherit; }

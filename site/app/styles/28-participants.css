@@ -1,9 +1,8 @@
 /* Participant directory and archive identities */
 
 .participants-hero {
-  background:
-    radial-gradient(circle at 82% 15%, rgba(0, 195, 255, 0.16), transparent 32%),
-    var(--surface-soft);
+  background: var(--site-masthead);
+  border-bottom: 1px solid var(--line);
 }
 
 .participant-toolbar {

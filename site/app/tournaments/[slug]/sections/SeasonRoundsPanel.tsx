@@ -55,6 +55,14 @@ export function SeasonRoundPanel() {
   ) {
     return null;
   }
+  if (season.data && !round && season.isFinalsRequested) {
+    return (
+      <div className="tab-panel season-round-panel">
+        <h3>Финалы</h3>
+        <p>Данные финалов пока не опубликованы.</p>
+      </div>
+    );
+  }
   if (!season.data || !round) return <SeasonLoadState />;
 
   const isRegularRound = round.round_kind === "regular";

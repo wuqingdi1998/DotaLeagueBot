@@ -1,4 +1,7 @@
-import type { SeasonCalendarEvent } from "@/lib/season-calendar";
+import { seasonCalendar, type SeasonCalendarEvent } from "@/lib/season-calendar";
+import { leagueCupOverview } from "@/app/season/model/season-overview-model";
+import { seasonNineSlug } from "@/lib/season-standings-order";
+import { tournamentRoundHref, tournamentTabHref } from "@/app/tournaments/[slug]/model/tournament-route";
 
 export type UpcomingHomeEvent = Pick<SeasonCalendarEvent, "id" | "title" | "url"> & {
   startDate: string;
@@ -31,10 +34,16 @@ export function getUpcomingHomeEvents(events: SeasonCalendarEvent[], today: stri
     previousByEvent.set(key, range);
   }
 
-  return ranges.filter((event) => event.endDate >= today).slice(0, 2).map((event) => ({
-    ...event,
-    title: event.title
-      .replace(/^Финал Linken's Sphere Esports League Cup Season \d+$/, "Финал Кубка лиги")
-      .replace(/^Финалы Linken's Sphere Esports 5x5 League Season \d+$/, "Финалы лиги 5×5"),
-  }));
+  return ranges.filter((event) => event.endDate >= today).slice(0, 2).map(linkFinals);
+}
+
+function linkFinals(event: UpcomingHomeEvent): UpcomingHomeEvent {
+  const title = event.title.trim();
+  if (title === "Финал Кубка лиги" || title === `Финал Linken's Sphere Esports League Cup Season ${seasonCalendar.seasonNumber}`) {
+    return { ...event, title: "Финал Кубка лиги", url: tournamentTabHref(leagueCupOverview.linkId, "playoffs") };
+  }
+  if (title === "Финалы лиги 5×5" || title === `Финалы Linken's Sphere Esports 5x5 League Season ${seasonCalendar.seasonNumber}`) {
+    return { ...event, title: "Финалы лиги 5×5", url: tournamentRoundHref(seasonNineSlug, "finals") };
+  }
+  return event;
 }

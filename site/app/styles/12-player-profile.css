@@ -5,9 +5,8 @@
   gap: 42px;
   padding: clamp(42px, 4vw, 58px) clamp(24px, 7vw, 110px)
     clamp(50px, 5vw, 76px);
-  background:
-    radial-gradient(circle at 84% 20%, rgba(0, 195, 255, 0.2), transparent 28%),
-    linear-gradient(145deg, var(--bg), var(--surface-soft));
+  background: var(--site-masthead);
+  border-bottom: 1px solid var(--line);
 }
 
 .player-profile-identity {

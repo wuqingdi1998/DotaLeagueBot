@@ -1,11 +1,7 @@
 .header-navigation-link {
   position: relative;
-  --navigation-active: var(--blue-deep);
+  --navigation-active: var(--text);
   --navigation-bottom: 0px;
-}
-
-[data-theme="dark"] .header-navigation-link {
-  --navigation-active: var(--blue-soft);
 }
 
 .header-navigation-label {
@@ -41,6 +37,7 @@
 
 .header-navigation-link::before {
   content: "";
+  background: transparent;
   opacity: 0;
   transition: opacity 180ms ease;
 }
@@ -52,9 +49,7 @@
   bottom: var(--navigation-bottom, 0px);
   left: 0;
   height: 3px;
-  border-radius: 999px;
-  background: var(--blue-soft);
-  box-shadow: 0 0 6px var(--blue), 0 0 14px color-mix(in srgb, var(--blue) 55%, transparent);
+  background: var(--site-accent);
   content: "";
 }
 

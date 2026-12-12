@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid var(--line);
-  padding: 0 clamp(24px, 5vw, 78px);
+  padding: 0 var(--site-gutter);
   background: var(--bg);
   color: var(--muted);
   font-size: 15px;
@@ -27,6 +27,11 @@
   opacity: 0.8;
 }
 
+.site-footer .brand img {
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .site-footer button {
   border: 0;
   background: transparent;
@@ -41,7 +46,7 @@
   align-items: center;
   gap: 8px;
   border: 1px solid var(--line) !important;
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 0 14px;
 }
 
@@ -59,7 +64,7 @@
   align-items: center;
   gap: 8px;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: var(--site-corner);
   padding: 0 14px;
   background: var(--surface);
   color: var(--muted);

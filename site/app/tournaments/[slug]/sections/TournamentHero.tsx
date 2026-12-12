@@ -78,8 +78,6 @@ export function TournamentHero() {
           inert={isCollapsed ? true : undefined}
         >
           <section className="hero" id="top">
-        <div className="hero-orb hero-orb-one" />
-        <div className="hero-orb hero-orb-two" />
         <div className="hero-content">
           <div className="status-pill">
             <i />

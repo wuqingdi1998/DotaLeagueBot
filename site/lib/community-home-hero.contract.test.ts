@@ -32,8 +32,8 @@ describe("community home", () => {
       event(7, "2026-12-21", "Другой турнир"),
     ];
     expect(getUpcomingHomeEvents(events, "2026-12-12")).toEqual([
-      { id: 3, startDate: "2026-12-11", endDate: "2026-12-13", title: "Финал Кубка лиги", url: null },
-      { id: 5, startDate: "2026-12-18", endDate: "2026-12-19", title: "Финалы лиги 5×5", url: "/tournaments/league" },
+      { id: 3, startDate: "2026-12-11", endDate: "2026-12-13", title: "Финал Кубка лиги", url: "/tournaments/league-cup-season-9/playoffs" },
+      { id: 5, startDate: "2026-12-18", endDate: "2026-12-19", title: "Финалы лиги 5×5", url: "/tournaments/league-season-9?round=finals" },
     ]);
     expect(formatHomeEventDates("2026-12-11", "2026-12-13")).toMatch(/11\s*–\s*13\s+дек/);
   });

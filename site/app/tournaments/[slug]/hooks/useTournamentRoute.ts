@@ -8,6 +8,7 @@ import {
   useSearchParams,
 } from "next/navigation";
 import {
+  readTournamentRoundSelection,
   tournamentTabFromLocation,
   tournamentTabHref,
 } from "../model/tournament-route";
@@ -19,7 +20,7 @@ export function useTournamentRoute(isAdmin: boolean) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tournamentSlug = params.slug;
-  const requestedRound = Number(searchParams.get("round") || 0);
+  const requestedRound = readTournamentRoundSelection(searchParams.get("round"));
   const manageRequested = searchParams.get("manage") === "1";
   const routeActiveTab = tournamentTabFromLocation(pathname, requestedRound);
   const activeTab = manageRequested && isAdmin ? "admin" : routeActiveTab;

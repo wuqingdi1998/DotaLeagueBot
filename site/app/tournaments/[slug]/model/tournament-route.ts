@@ -10,13 +10,23 @@ export const tournamentSectionTabs = [
   "admin",
 ] as const satisfies readonly TournamentTab[];
 
+type TournamentRoundSelection = number | "finals";
+
+export function readTournamentRoundSelection(value: string | null): TournamentRoundSelection | null {
+  if (value === "finals") return value;
+  const round = Number(value);
+  return Number.isInteger(round) && round > 0 ? round : null;
+}
+
 export type TournamentSectionTab = (typeof tournamentSectionTabs)[number];
 
 export function tournamentTabFromLocation(
   pathname: string,
-  requestedRound: number,
+  requestedRound: TournamentRoundSelection | null,
 ): TournamentTab {
-  if (Number.isInteger(requestedRound) && requestedRound > 0) return "round";
+  if (requestedRound === "finals" || (requestedRound !== null && requestedRound > 0 && Number.isInteger(requestedRound))) {
+    return "round";
+  }
   const section = pathname.split("/").filter(Boolean).at(2);
   return tournamentSectionTabs.includes(section as TournamentSectionTab)
     ? (section as TournamentSectionTab)
@@ -31,6 +41,6 @@ export function tournamentTabHref(
   return tab === "overview" ? basePath : `${basePath}/${tab}`;
 }
 
-export function tournamentRoundHref(slug: string, roundNumber: number): string {
-  return `${tournamentTabHref(slug, "overview")}?round=${roundNumber}`;
+export function tournamentRoundHref(slug: string, round: TournamentRoundSelection): string {
+  return `${tournamentTabHref(slug, "overview")}?round=${round}`;
 }

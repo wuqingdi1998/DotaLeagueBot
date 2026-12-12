@@ -2,11 +2,10 @@
 
 .hall-hero {
   padding: 30px
-    max(clamp(24px, 7vw, 110px), calc((100% - var(--site-content-max)) / 2))
+    var(--site-gutter)
     34px;
-  background:
-    radial-gradient(circle at 82% 15%, rgba(255, 202, 57, 0.16), transparent 32%),
-    var(--surface-soft);
+  background: var(--site-masthead);
+  border-bottom: 1px solid var(--line);
 }
 
 .hall-hero h1 {
@@ -27,9 +26,7 @@
 
 .hall-content {
   width: 100%;
-  max-width: var(--site-padded-content-max);
-  margin-inline: auto;
-  padding: 24px clamp(24px, 7vw, 110px) 100px;
+  padding: 24px var(--site-gutter) 100px;
 }
 
 .hall-search {
@@ -39,12 +36,11 @@
   gap: 11px;
   max-width: 620px;
   border: 1px solid var(--line-strong);
-  border-radius: 15px;
+  border-radius: var(--site-corner);
   margin-bottom: 16px;
   padding: 0 15px;
   background: var(--surface);
   color: var(--muted);
-  box-shadow: 0 10px 30px rgba(24, 98, 141, 0.07);
 }
 
 .hall-search > svg {
@@ -79,9 +75,8 @@
 .hall-table {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--site-corner);
   background: var(--surface);
-  box-shadow: var(--shadow);
 }
 
 .hall-row {
