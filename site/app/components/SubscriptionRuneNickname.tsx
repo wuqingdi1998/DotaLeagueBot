@@ -35,6 +35,10 @@ const runePresentation: Record<
   },
 };
 
+export function getSubscriptionRuneVariant(role: SubscriptionRoleName | null) {
+  return role ? runePresentation[role].nicknameClass : undefined;
+}
+
 export function SubscriptionRuneNickname({
   nickname,
   subscriptionRole,
@@ -49,6 +53,7 @@ export function SubscriptionRuneNickname({
     <span className="subscription-rune-identity">
       <span
         className={`subscription-rune-nickname subscription-rune-nickname-${presentation.nicknameClass}`}
+        data-subscription-rune={presentation.nicknameClass}
       >
         {nickname}
       </span>

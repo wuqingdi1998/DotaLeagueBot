@@ -151,7 +151,8 @@ describe("hall of fame and participant directory", () => {
     expect(runeNickname).toContain('nicknameClass: "water"');
     expect(runeNickname).toContain('nicknameClass: "damage"');
     expect(runeNickname).toContain('nicknameClass: "illusion"');
-    expect(runeNicknameStyles).toContain("color: #26bfd6");
+    expect(runeNicknameStyles).toMatch(/\[data-subscription-rune="water"\]\s*\{[^}]*--rune-nickname-start: #26bfd6;/);
+    expect(runeNicknameStyles).toMatch(/\.subscription-rune-nickname-water\s*\{[^}]*color: var\(--rune-nickname-start\);/);
     expect(runeNicknameStyles).toContain("--rune-nickname-start: #2f32cf");
     expect(runeNicknameStyles).toContain("--rune-nickname-end: #38c2fd");
     expect(runeNicknameStyles).toContain("--rune-nickname-start: #fafadc");
