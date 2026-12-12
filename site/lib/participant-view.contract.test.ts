@@ -23,6 +23,18 @@ describe("organizer participant view boundaries", () => {
     expect(breakPage).toContain("<ParticipantViewToggle isEnabled />");
   });
 
+  it("supports password organizers on dev while keeping the dev login gate", () => {
+    const auth = source("lib/auth.ts");
+    const developmentAccess = source("lib/development/access.ts");
+    const tools = source("app/components/development/DevelopmentTools.tsx");
+    const panel = source("app/components/development/DevelopmentInfoButton.tsx");
+    expect(auth).toMatch(/if \(!standaloneSession\) return null;[\s\S]*?return isDevelopmentSite\(\)[\s\S]*?sessionForParticipantView\(organizer,/);
+    expect(developmentAccess).toContain("if (hasAccess) return null;");
+    expect(tools).toContain("if (!isDevelopmentSite()) return null;");
+    expect(tools).toContain("user?.hasOrganizerAccess");
+    expect(panel).toContain("<ParticipantViewToggle isEnabled={participantView} staysOnPage />");
+  });
+
   it("shows the switch only to an account with organizer access", () => {
     const header = source("app/components/SiteHeader.tsx");
     expect(header).toContain("user.hasOrganizerAccess && (");

@@ -151,6 +151,23 @@ export function ParticipantsTable({
         )}
       </div>
 
+      <ul className="participants-card-grid" aria-label="Карточки участников">
+        {visiblePlayers.map((player) => (
+          <li className="participant-card" key={`${player.kind}-${player.identityId}`}>
+            <ParticipantIdentity player={player} />
+            <div className="participant-card-meta">
+              <span className="participant-roles">Роли {player.positions ?? "—"}</span>
+              <ParticipantTierCell
+                player={player}
+                isOrganizer={isOrganizer}
+                onEdit={() => setEditedPlayer(player)}
+              />
+            </div>
+            <ParticipantLinks player={player} />
+          </li>
+        ))}
+      </ul>
+
       <div
         className={`hall-table participants-table${isOrganizer ? " organizer" : ""}`}
         role="table"
@@ -170,7 +187,7 @@ export function ParticipantsTable({
             key={`${player.kind}-${player.identityId}`}
           >
             <strong role="cell">{index + 1}</strong>
-            <ParticipantIdentity player={player} />
+            <ParticipantIdentity player={player} isTableCell />
             <span className="participant-roles" role="cell">
               {player.positions ?? "—"}
             </span>
@@ -178,16 +195,17 @@ export function ParticipantsTable({
               player={player}
               isOrganizer={isOrganizer}
               onEdit={() => setEditedPlayer(player)}
+              isTableCell
             />
-            <ParticipantLinks player={player} />
+            <ParticipantLinks player={player} isTableCell />
           </div>
         ))}
-        {!visiblePlayers.length && (
-          <div className="hall-empty">
-            Участники с выбранными условиями не найдены
-          </div>
-        )}
       </div>
+      {!visiblePlayers.length && (
+        <div className="hall-empty" role="status">
+          Участники с выбранными условиями не найдены
+        </div>
+      )}
       {isOrganizer && editedPlayer && (
         <ParticipantAdminDialog
           player={editedPlayer}
@@ -204,10 +222,12 @@ function ParticipantTierCell({
   player,
   isOrganizer,
   onEdit,
+  isTableCell = false,
 }: {
   player: ParticipantDirectoryPlayer;
   isOrganizer: boolean;
   onEdit: () => void;
+  isTableCell?: boolean;
 }) {
   const isOutdated = player.tierStatus !== "current";
   const value = isOutdated ? "!" : (player.tier ?? "—");
@@ -215,7 +235,7 @@ function ParticipantTierCell({
     ? "Ранг неактуален"
     : `Тир игрока ${player.nickname}`;
   return (
-    <span className="participant-tier-cell" role="cell">
+    <span className="participant-tier-cell" role={isTableCell ? "cell" : undefined}>
       {isOrganizer && player.tierStatus === "inactive" && (
         <span className="participant-inactive-badge">Инактив</span>
       )}
@@ -243,8 +263,10 @@ function ParticipantTierCell({
 
 function ParticipantIdentity({
   player,
+  isTableCell = false,
 }: {
   player: ParticipantDirectoryPlayer;
+  isTableCell?: boolean;
 }) {
   const content = (
     <>
@@ -260,7 +282,7 @@ function ParticipantIdentity({
         unoptimized
         fallback={<i>{player.nickname.slice(0, 1).toUpperCase()}</i>}
       />
-      <span>
+      <span title={player.nickname}>
         <b>
           <SubscriptionRuneNickname
             nickname={player.nickname}
@@ -276,7 +298,7 @@ function ParticipantIdentity({
     <Link
       className="hall-player participants-player"
       href={`/players/${player.dotaId}`}
-      role="cell"
+      role={isTableCell ? "cell" : undefined}
     >
       {content}
     </Link>
@@ -284,7 +306,7 @@ function ParticipantIdentity({
     <Link
       className="hall-player participants-player archive"
       href={`/archive-players/${player.identityId}`}
-      role="cell"
+      role={isTableCell ? "cell" : undefined}
     >
       {content}
     </Link>
@@ -293,18 +315,20 @@ function ParticipantIdentity({
 
 function ParticipantLinks({
   player,
+  isTableCell = false,
 }: {
   player: ParticipantDirectoryPlayer;
+  isTableCell?: boolean;
 }) {
   if (!player.links) {
     return (
-      <span className="participant-links empty" role="cell">
+      <span className="participant-links empty" role={isTableCell ? "cell" : undefined}>
         —
       </span>
     );
   }
   return (
-    <span className="participant-links" role="cell">
+    <span className="participant-links" role={isTableCell ? "cell" : undefined}>
       {(["dotabuff", "stratz", "steam"] as const).map((service) => (
         <a
           href={player.links?.[service]}
