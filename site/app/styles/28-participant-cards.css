@@ -75,10 +75,11 @@
 }
 
 .participant-card {
+  position: relative;
   display: grid;
   min-width: 0;
   aspect-ratio: 1;
-  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-rows: minmax(0, 1fr) auto;
   align-items: center;
   row-gap: 6px;
   border: 1px solid var(--line);
@@ -116,24 +117,25 @@
 }
 
 .participant-card-meta {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 30px;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
   border-top: 1px solid var(--line);
   padding-top: 5px;
   font-size: 12px;
 }
 
 .participant-card .participant-roles {
-  text-align: start;
+  justify-self: end;
+  text-align: end;
   overflow-wrap: anywhere;
 }
 
-.participant-card .participant-tier-cell {
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px;
+.participant-card .participant-inactive-badge {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 5px;
 }
 
 .participant-card .participant-tier {
@@ -145,12 +147,13 @@
 .participant-card .participant-links {
   min-height: 28px;
   align-items: center;
-  gap: 5px;
+  justify-self: start;
+  gap: 3px;
 }
 
 .participant-card .participant-links a {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: var(--site-corner);
 }
 

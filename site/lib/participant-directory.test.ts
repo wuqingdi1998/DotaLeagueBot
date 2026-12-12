@@ -218,6 +218,8 @@ describe("hall of fame and participant directory", () => {
     expect(cards).toMatch(/\.participant-card\s*\{[^}]*aspect-ratio:\s*1;/);
     expect(cards).toMatch(/@media \(width > 760px\)[^}]*\.participants-table\s*\{[^}]*display:\s*none;/);
     expect(cards).toMatch(/@media \(max-width:\s*760px\)[^}]*\.participants-card-grid\s*\{[^}]*display:\s*none;/);
+    expect(participantsTable).toMatch(/participant-card-meta[\s\S]*?<ParticipantLinks[\s\S]*?title="Роли"[\s\S]*?<ParticipantTierCell/);
+    expect(participantsTable).not.toContain("Роли {player.positions");
     expect(heading).toContain('<details className="participants-info">');
     expect(heading).toMatch(/isOrganizer && \([\s\S]*профиль в архив/);
     expect(participantsPage).not.toContain("Все зарегистрированные участники сообщества");

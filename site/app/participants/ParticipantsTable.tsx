@@ -156,14 +156,16 @@ export function ParticipantsTable({
           <li className="participant-card" key={`${player.kind}-${player.identityId}`}>
             <ParticipantIdentity player={player} />
             <div className="participant-card-meta">
-              <span className="participant-roles">Роли {player.positions ?? "—"}</span>
+              <ParticipantLinks player={player} />
+              <span className="participant-roles" title="Роли">
+                {player.positions ?? "—"}
+              </span>
               <ParticipantTierCell
                 player={player}
                 isOrganizer={isOrganizer}
                 onEdit={() => setEditedPlayer(player)}
               />
             </div>
-            <ParticipantLinks player={player} />
           </li>
         ))}
       </ul>
