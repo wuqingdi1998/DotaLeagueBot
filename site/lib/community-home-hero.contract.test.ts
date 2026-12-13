@@ -15,7 +15,7 @@ describe("community home", () => {
     expect(home).toContain("Смотреть календарь");
     expect(home).toContain('href={leagueOverview.calendarHref}');
     expect(home).toContain('href={leagueOverview.tournamentHref}>Сезонная лига');
-    expect(home).toContain('href="/season#league-cup">Кубок лиги');
+    expect(home).toContain('href={tournamentTabHref(leagueCupOverview.linkId, "overview")}>Кубок лиги');
     expect(home).toContain('href={url ?? leagueOverview.calendarHref}');
   });
 

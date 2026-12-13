@@ -21,7 +21,7 @@ const server = createServer((_request, response) => {
           </section>
           <section class="community-schedule"><h2>Ближайшие события</h2></section>
         </div>
-        <div class="community-shortcuts"><a href="/tournaments/league-season-9">Сезонная лига</a><a href="/season#league-cup">Кубок лиги</a></div>
+        <div class="community-shortcuts"><a href="/tournaments/league-season-9">Сезонная лига</a><a href="/tournaments/league-cup-season-9">Кубок лиги</a></div>
       </div>
     </main>`);
 });
