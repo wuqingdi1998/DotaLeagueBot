@@ -24,7 +24,6 @@
     line-height: 1.05;
   }
 
-  .platform-shell .directory-hero p:not(.eyebrow),
   .platform-shell .hall-hero > p:last-child,
   .platform-shell .boosty-hero p {
     font-size: var(--mobile-page-copy);
@@ -32,7 +31,8 @@
   }
 
   .platform-shell .directory-hero {
-    gap: 12px;
+    gap: 8px;
+    padding-block: 15px;
   }
 
   .platform-shell .directory-content {
@@ -69,7 +69,7 @@
   .platform-shell .season-overview {
     min-height: 0;
     gap: 14px;
-    padding: 18px 17px 30px;
+    padding: 14px 17px 30px;
     font-size: 13px;
   }
 
@@ -143,7 +143,7 @@
   .platform-shell .calendar-hero {
     align-items: center;
     gap: 12px;
-    padding: 20px var(--mobile-page-inline) 22px;
+    padding: 14px var(--mobile-page-inline) 16px;
   }
 
   .platform-shell .calendar-hero-icon {
@@ -152,11 +152,6 @@
     flex-basis: 44px;
     border-radius: var(--site-corner);
     font-size: 22px;
-  }
-
-  .platform-shell .calendar-hero p {
-    margin-bottom: 7px;
-    font-size: 13px;
   }
 
   .platform-shell .calendar-hero h1 {

@@ -11,10 +11,7 @@ function source(path: string) {
 
 const header = source("../app/components/SiteHeader.tsx");
 const platformShell = source("../app/tournaments/TournamentsHub.tsx");
-const tournamentFooter = source(
-  "../app/tournaments/[slug]/sections/TournamentFooter.tsx",
-);
-const organizerLink = source("../app/tournaments/OrganizerArchiveLink.tsx");
+const organizerActions = source("../app/components/header/OrganizerProfileActions.tsx");
 const organizerArchive = source(
   "../app/organizer/sections/OrganizerArchive.tsx",
 );
@@ -23,13 +20,13 @@ const organizerRouteStyles = source("../app/styles/organizer-route.css");
 const organizerStyles = source("../app/styles/64-organizer-archive.css");
 
 describe("organizer archive navigation", () => {
-  it("moves the organizer entry from the header to both site footers", () => {
-    expect(header).not.toContain("organizer-menu-button");
-    expect(header).not.toContain('href="/organizer"');
-    expect(platformShell).toContain("<OrganizerArchiveLink");
-    expect(tournamentFooter).toContain("<OrganizerArchiveLink");
-    expect(organizerLink).toContain("if (!isOrganizer) return null");
-    expect(organizerLink).toContain("Архив организатора");
+  it("restricts archive, draft and organizer controls to the organizer profile menu", () => {
+    expect(header).toMatch(/\{user\.isAdmin && \(\s*<OrganizerProfileActions/);
+    expect(platformShell).not.toContain("<OrganizerArchiveLink");
+    expect(organizerActions).toContain('href="/organizer"');
+    expect(organizerActions).toContain("Архив организатора");
+    expect(organizerActions).toContain('href="/fearless-draft"');
+    expect(organizerActions).toContain("<OrganizerAccess");
   });
 
   it("removes compendium results from desktop and mobile header navigation", () => {
@@ -40,8 +37,7 @@ describe("organizer archive navigation", () => {
   it("replaces direct base and test profile buttons with the cup constructor and retains the archived test", () => {
     expect(header).not.toContain('href="/compendium/base"');
     expect(header).not.toContain('href="/compendium/test"');
-    expect(header).toContain("user.isAdmin && <Link");
-    expect(header).toContain("Конструктор кубка");
+    expect(organizerActions).toContain("Конструктор кубка");
     expect(organizerArchive).toContain('href="/compendium/test"');
     expect(source("../app/organizer/compendium-october/components/OctoberPreviewProfileActions.tsx")).not.toContain('href="/compendium/test"');
   });

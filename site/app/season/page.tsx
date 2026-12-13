@@ -19,7 +19,7 @@ export default async function SeasonPage() {
   ]);
 
   return (
-    <PlatformShell user={user} hasFooter={false}>
+    <PlatformShell user={user}>
       <SeasonOverviewPage
         currentMoscowDate={currentMoscowDate}
         isOrganizer={Boolean(user?.isAdmin)}

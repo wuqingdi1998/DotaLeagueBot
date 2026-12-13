@@ -119,7 +119,7 @@ describe("season nine calendar contract", () => {
   });
 
   it("keeps calendar callouts balanced and the hero compact in both themes", () => {
-    expect(calendarSection).toContain("Linken&apos;s Sphere Esports");
+    expect(calendarSection).not.toContain("Linken&apos;s Sphere Esports");
     expect(calendarSection).not.toContain("Linken&apos;s Sphere League");
     expect(calendarStyles).toMatch(
       /\.calendar-event-fill::after\s*\{[^}]*background:\s*var\(--text\);[^}]*color:\s*var\(--surface\);[^}]*text-align:\s*center;[^}]*text-wrap:\s*balance;/,
@@ -128,22 +128,13 @@ describe("season nine calendar contract", () => {
       /\.calendar-event-fill::after\s*\{[^}]*width:\s*max-content;[^}]*max-width:\s*190px;[^}]*padding:\s*7px 8px;/,
     );
     expect(calendarStyles).toMatch(
-      /\.calendar-hero\s*\{[^}]*min-height:\s*0;[^}]*padding:\s*36px/,
+      /\.calendar-hero\s*\{[^}]*min-height:\s*0;[^}]*padding:\s*22px/,
     );
     expect(tournamentDirectoryStyles).toMatch(
-      /\.directory-hero\s*\{[^}]*padding:\s*36px/,
+      /\.directory-hero\s*\{[^}]*padding:\s*22px/,
     );
     expect(calendarStyles).toMatch(
-      /\.calendar-hero p\s*\{[^}]*font-size:\s*15px;/,
-    );
-    expect(calendarStyles).toMatch(
-      /@media \(max-width:\s*1050px\)[\s\S]*\.calendar-hero\s*\{[^}]*padding:\s*36px/,
-    );
-    expect(calendarStyles).toMatch(
-      /@media \(max-width:\s*800px\)[\s\S]*\.calendar-hero\s*\{[^}]*padding-top:\s*38px;/,
-    );
-    expect(calendarStyles).toMatch(
-      /@media \(max-width:\s*560px\)[\s\S]*\.calendar-hero\s*\{[^}]*padding:\s*38px 18px 24px;/,
+      /@media \(max-width:\s*560px\)[\s\S]*\.calendar-hero\s*\{[^}]*padding:\s*15px 18px 17px;/,
     );
     expect(headerStyles).toMatch(
       /\.site-header \.brand img\s*\{[^}]*box-shadow:\s*none;/,

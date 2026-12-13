@@ -156,7 +156,7 @@ describe("season overview page", () => {
   });
 
   it("uses balanced desktop grids and isolates its styles", () => {
-    expect(page).toContain("hasFooter={false}");
+    expect(page).toContain("<PlatformShell user={user}>");
     expect(styles).toMatch(
       /\.season-primary-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);/,
     );

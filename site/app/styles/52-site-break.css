@@ -5,6 +5,47 @@
   gap: 8px;
 }
 
+.organizer-entry {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--site-corner);
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.player-profile-popover:has(.organizer-profile-actions) {
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+}
+
+.organizer-profile-actions {
+  display: grid;
+  gap: 6px;
+}
+
+.organizer-profile-actions .profile-popover-link {
+  margin-top: 0;
+}
+
+.organizer-profile-actions .organizer-controls {
+  display: grid;
+  justify-content: stretch;
+  gap: 6px;
+}
+
+.organizer-profile-actions :is(.organizer-entry, .site-break-toggle) {
+  width: 100%;
+  justify-content: flex-start;
+  font-size: 13px;
+  text-align: start;
+}
+
 .site-break-control {
   position: relative;
   display: inline-flex;

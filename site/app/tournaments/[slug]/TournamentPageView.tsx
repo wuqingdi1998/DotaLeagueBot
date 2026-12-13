@@ -10,7 +10,6 @@ import { SiteHeader } from "@/app/components/SiteHeader";
 import { TournamentModals } from "./components/TournamentModals";
 import { useTournament } from "./hooks/TournamentContext";
 import { useTournamentActionTarget } from "./hooks/useTournamentActionTarget";
-import { TournamentFooter } from "./sections/TournamentFooter";
 import { MatchesPanel } from "./sections/MatchesPanel";
 import { CloseTournamentOverview } from "./sections/CloseTournamentOverview";
 import { OverviewPanel } from "./sections/OverviewPanel";
@@ -102,6 +101,7 @@ export function TournamentPageView() {
         setTheme={setTheme}
         user={data.user}
         discordUrl={data.tournament.discord_url}
+        organizerManageHref={`/tournaments/${data.tournament.slug}?manage=1`}
         profileMenuExtras={canPreviewBackdrop ? <>
           <LeagueBackdropPicker organizerId={data.user!.discordId} />
           {data.tournament.tournament_type === "seasonal" && <LeagueExcelDownload slug={data.tournament.slug} title={data.tournament.name} />}
@@ -132,7 +132,6 @@ export function TournamentPageView() {
         {data.user?.isAdmin && <TournamentAdminPanel />}
       </section>
 
-      <TournamentFooter />
       <TournamentModals />
     </main>
   );

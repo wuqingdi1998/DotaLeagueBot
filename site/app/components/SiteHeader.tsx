@@ -19,10 +19,9 @@ import { usePlayerActionNotifications } from "./header/usePlayerActionNotificati
 import { ParticipantViewToggle } from "./ParticipantViewToggle";
 import { OctoberClanBadge } from "./october-clan-badges/OctoberClanBadge";
 import { CompendiumNavigationLink } from "./header/CompendiumNavigationLink";
-import { CUP_CONSTRUCTOR_HREF } from "@/app/organizer/cup/model/cup-board";
+import { OrganizerProfileActions } from "./header/OrganizerProfileActions";
 import {
   FiArrowRight,
-  FiGrid,
   FiLogIn,
   FiMenu,
   FiMoon,
@@ -52,6 +51,7 @@ type SiteHeaderProps = {
   user: SessionUser | null;
   discordUrl?: string;
   profileMenuExtras?: React.ReactNode;
+  organizerManageHref?: string;
 };
 
 const longProfileNameLength = 24;
@@ -92,6 +92,7 @@ export function SiteHeader({
   user,
   discordUrl = "https://discord.gg/lsesports",
   profileMenuExtras,
+  organizerManageHref,
 }: SiteHeaderProps) {
   const pathname = usePathname();
   const { beginNavigation, cancelAnimation, isMobileAnimation } = useHeaderNavigation();
@@ -319,10 +320,13 @@ export function SiteHeader({
                     )}
                   </>
                 )}
-                {user.isAdmin && <Link className="profile-popover-link" href={CUP_CONSTRUCTOR_HREF}
-                  onClick={() => setProfileOpen(false)}>
-                  Конструктор кубка <FiGrid aria-hidden="true" />
-                </Link>}
+                {user.isAdmin && (
+                  <OrganizerProfileActions
+                    user={user}
+                    manageHref={organizerManageHref}
+                    closeMenu={() => setProfileOpen(false)}
+                  />
+                )}
                 <button
                   type="button"
                   onClick={logoutAndReload}

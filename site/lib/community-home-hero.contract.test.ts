@@ -14,7 +14,7 @@ describe("community home", () => {
     expect(home).toContain("Турниры <span>по Dota 2</span>");
     expect(home).toContain("Смотреть календарь");
     expect(home).toContain('href={leagueOverview.calendarHref}');
-    expect(home).toContain('href={leagueOverview.tournamentHref}>Лига 5×5');
+    expect(home).toContain('href={leagueOverview.tournamentHref}>Сезонная лига');
     expect(home).toContain('href="/season#league-cup">Кубок лиги');
     expect(home).toContain('href={url ?? leagueOverview.calendarHref}');
   });
@@ -32,10 +32,26 @@ describe("community home", () => {
       event(7, "2026-12-21", "Другой турнир"),
     ];
     expect(getUpcomingHomeEvents(events, "2026-12-12")).toEqual([
-      { id: 3, startDate: "2026-12-11", endDate: "2026-12-13", title: "Финал Кубка лиги", url: "/tournaments/league-cup-season-9/playoffs" },
+      { id: 2, startDate: "2026-12-13", endDate: "2026-12-13", title: "Грант-финал Кубка лиги", url: "/tournaments/league-cup-season-9/playoffs" },
       { id: 5, startDate: "2026-12-18", endDate: "2026-12-19", title: "Финалы лиги 5×5", url: "/tournaments/league-season-9?round=finals" },
     ]);
+    expect(formatHomeEventDates("2026-12-13", "2026-12-13")).toBe("13 декабря");
     expect(formatHomeEventDates("2026-12-11", "2026-12-13")).toMatch(/11\s*–\s*13\s+дек/);
+  });
+
+  it("uses the confirmed match day rather than the calendar's final weekend", () => {
+    const events = [
+      event(1, "2026-12-12", "Финал Кубка лиги"),
+      event(2, "2026-12-13", "Гранд-финал Кубка лиги"),
+      event(3, "2026-12-15", "Другой турнир"),
+    ];
+    expect(getUpcomingHomeEvents(events, "2026-12-13", "2026-12-14")).toMatchObject([
+      { title: "Грант-финал Кубка лиги", startDate: "2026-12-14", endDate: "2026-12-14" },
+      { title: "Другой турнир" },
+    ]);
+    expect(getUpcomingHomeEvents(events, "2026-12-15", "2026-12-14")).toMatchObject([
+      { title: "Другой турнир" },
+    ]);
   });
 
   it("keeps separate occurrences of an event and handles an empty calendar", () => {

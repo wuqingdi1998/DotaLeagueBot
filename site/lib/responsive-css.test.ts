@@ -29,7 +29,7 @@ describe("mobile tournament directory", () => {
       /@media \(max-width:\s*760px\)[\s\S]*?\.tournament-card-row\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) auto;/,
     );
     expect(css).toMatch(
-      /\.tournament-card-heading,\s*\.tournament-card-link\s*\{[^}]*grid-column:\s*1 \/ -1;/,
+      /\.tournament-card-heading\s*\{[^}]*grid-column:\s*1 \/ -1;/,
     );
     expect(css).toMatch(/\.tournament-card h2\s*\{[^}]*overflow-wrap:\s*anywhere;/);
   });

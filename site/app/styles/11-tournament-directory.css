@@ -54,7 +54,7 @@
 .tournament-card-row {
   display: grid;
   min-height: 71px;
-  grid-template-columns: minmax(0, 1fr) minmax(142px, 0.44fr) minmax(122px, 0.32fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(162px, 0.46fr) minmax(118px, 0.3fr);
   align-items: center;
   gap: 12px;
   padding: 9px 61px 9px 15px;
@@ -81,6 +81,10 @@
   font-size: 13px;
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+.tournament-card-date {
+  font-size: 15px;
 }
 
 .tournament-card .tournament-status {
@@ -116,24 +120,18 @@
 }
 
 .tournament-card-link {
-  display: inline-flex;
-  min-height: 38px;
-  align-items: center;
-  justify-self: end;
-  gap: 6px;
-  color: var(--blue-strong);
-  font-size: 13px;
-  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
 }
 
-.tournament-card-link:hover {
+.tournament-card-link:hover,
+.tournament-card-link:focus-visible {
+  color: var(--text);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 
-.tournament-card-link svg,
 .tournament-card-details summary svg {
-  flex: none;
   width: 16px;
   height: 16px;
 }
@@ -351,11 +349,9 @@
   }
 
   .directory-hero {
-    min-height: 230px;
     align-items: flex-start;
     flex-direction: column;
     justify-content: center;
-    padding: 38px 18px 30px;
   }
 
   .directory-hero h1 {
@@ -384,14 +380,13 @@
   }
 
   .tournament-card-row {
-    min-height: 90px;
+    min-height: 70px;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 3px 6px;
     padding: 9px 48px 8px 10px;
   }
 
-  .tournament-card-heading,
-  .tournament-card-link {
+  .tournament-card-heading {
     grid-column: 1 / -1;
   }
 
@@ -404,18 +399,13 @@
   }
 
   .tournament-card-date {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .tournament-card .tournament-status {
     min-height: 21px;
     padding: 3px 5px;
     font-size: 11px;
-  }
-
-  .tournament-card-link {
-    min-height: 32px;
-    justify-self: start;
   }
 
   .tournament-card-details summary {

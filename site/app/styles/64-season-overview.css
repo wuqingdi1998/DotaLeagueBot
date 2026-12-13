@@ -2,7 +2,7 @@
   display: grid;
   gap: 24px;
   min-height: calc(100svh - 76px);
-  padding: 30px var(--site-gutter) 48px;
+  padding: 19px var(--site-gutter) 48px;
   overflow-x: clip;
   background: var(--bg);
 }
@@ -29,15 +29,6 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
-}
-
-.season-overview-heading .eyebrow {
-  margin: 0;
-  color: var(--blue-strong);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .season-overview-heading h1 {
@@ -381,7 +372,7 @@
 @media (max-width: 700px) {
   .season-overview {
     gap: 18px;
-    padding: 24px 17px 34px;
+    padding: 14px 17px 34px;
   }
 
   .season-overview-title-row {

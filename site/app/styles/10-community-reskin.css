@@ -1,5 +1,7 @@
 .community-shell.site-shell {
+  display: flex;
   min-height: 100dvh;
+  flex-direction: column;
 }
 
 .community-home {
@@ -14,9 +16,6 @@
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  margin-block: clamp(22px, 4dvh, 58px) 0;
-  padding-inline: var(--site-gutter);
-  gap: clamp(12px, 2vw, 29px);
 }
 
 .community-intro {
@@ -33,9 +32,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--site-corner);
-  padding: clamp(19px, 4.5dvh, 49px) clamp(17px, 3vw, 42px) clamp(18px, 3dvh, 36px);
+  padding: clamp(19px, 4.5dvh, 49px) clamp(17px, 3vw, 42px) clamp(18px, 3dvh, 36px) var(--site-gutter);
   background: var(--surface);
 }
 
@@ -70,7 +67,6 @@
   inset: 0 0 0 auto;
   width: 52%;
   overflow: hidden;
-  border-radius: inherit;
   background: var(--surface-blue);
   clip-path: polygon(25% 0, 100% 0, 100% 100%, 13% 100%);
   pointer-events: none;
@@ -94,7 +90,6 @@
   inset: auto 0 0 auto;
   width: 41%;
   height: 3px;
-  border-bottom-right-radius: var(--site-corner);
   background: var(--home-hero-accent);
   content: "";
 }
@@ -199,7 +194,7 @@
   min-width: 0;
   align-self: stretch;
   border-inline-start: 1px solid var(--line);
-  padding: clamp(12px, 3dvh, 38px) 0 18px clamp(18px, 3vw, 52px);
+  padding: clamp(19px, 4.5dvh, 49px) var(--site-gutter) 18px clamp(18px, 3vw, 52px);
 }
 
 .community-schedule h2 {
@@ -270,52 +265,15 @@
   outline-offset: -2px;
 }
 
-.community-shell .platform-footer {
-  min-height: 58px;
-  flex-basis: auto;
-  flex-wrap: wrap;
-  gap: 0 12px;
-  justify-content: space-between;
-  border: 0;
-  padding: 4px var(--site-gutter);
-}
-
-.community-shell .platform-footer-links {
-  width: auto;
-  gap: 0 14px;
-}
-
-.community-shell .platform-footer-links a,
-.community-shell .platform-footer .organizer-entry {
-  min-height: 38px;
-  border-radius: var(--site-corner);
-  padding: 0;
-  background: transparent;
-  font-size: 13px;
-}
-
-.community-shell .platform-footer-links a {
-  border: 0;
-}
-
-.community-shell .platform-footer .organizer-entry {
-  padding-inline: 8px;
-}
-
-body:has(.development-info-button) .community-shell .platform-footer {
-  padding-inline-end: max(var(--site-gutter), 110px);
-}
-
 @media (max-width: 760px) {
   .community-home-main {
-    grid-template-columns: 1fr;
-    margin-top: 10px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .community-intro {
     min-height: clamp(197px, 30dvh, 270px);
     gap: 12px;
-    padding: 14px;
+    padding: 14px var(--site-gutter);
   }
 
   .community-intro h1 {
@@ -357,7 +315,7 @@ body:has(.development-info-button) .community-shell .platform-footer {
   .community-schedule {
     border-inline-start: 0;
     border-top: 1px solid var(--line);
-    padding: 13px 0;
+    padding: 13px var(--site-gutter);
   }
 
   .community-schedule h2 {
@@ -373,52 +331,5 @@ body:has(.development-info-button) .community-shell .platform-footer {
     min-height: 46px;
     grid-template-columns: minmax(7.5em, 0.55fr) minmax(0, 1fr) auto;
     padding-block: 5px;
-  }
-
-  .community-shell .platform-footer {
-    min-height: 42px;
-    flex-direction: row;
-    align-items: center;
-  }
-}
-
-@media (max-width: 360px) {
-  body:has(.development-info-button) .community-shell .platform-footer {
-    padding-inline-end: 100px;
-  }
-
-  .community-shell .platform-footer:has(.organizer-archive-link) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-    column-gap: 8px;
-  }
-
-  .community-shell .platform-footer:has(.organizer-archive-link) .platform-footer-links {
-    display: grid;
-  }
-
-  .community-shell .platform-footer .organizer-controls {
-    min-width: 0;
-    gap: 4px;
-  }
-
-  .community-shell .platform-footer .site-break-toggle {
-    min-height: 34px;
-    border-radius: var(--site-corner);
-    padding-inline: 5px;
-    font-size: 13px;
-  }
-
-  .community-shell .platform-footer :is(.organizer-entry, .site-break-toggle) svg {
-    flex-shrink: 0;
-  }
-
-  .community-shell .platform-footer-links {
-    column-gap: 6px;
-  }
-
-  .community-shell .platform-footer-links a {
-    min-height: 30px;
   }
 }
