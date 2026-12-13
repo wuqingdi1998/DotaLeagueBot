@@ -189,7 +189,9 @@ describe("compendium persistence and security contract", () => {
     expect(dashboard).not.toContain('href="/compendium/base"');
     expect(header).toContain("user.hasOrganizerAccess");
     expect(header).not.toContain('href="/compendium/base"');
-    expect(header).toContain("Конструктор кубка");
+    expect(header).toMatch(/user\.isAdmin && \(\s*<OrganizerProfileActions/);
+    const organizerActions = source("../app/components/header/OrganizerProfileActions.tsx");
+    expect(organizerActions).toContain("Конструктор кубка");
     expect(basePage).toContain("if (!user?.isAdmin) notFound()");
   });
 
