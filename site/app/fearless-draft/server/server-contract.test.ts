@@ -34,8 +34,8 @@ const route = readFileSync(
   resolve(process.cwd(), "app/api/fearless-draft/route.ts"),
   "utf8",
 ).replaceAll("\r\n", "\n");
-const footer = readFileSync(
-  resolve(process.cwd(), "app/tournaments/TournamentsHub.tsx"),
+const organizerActions = readFileSync(
+  resolve(process.cwd(), "app/components/header/OrganizerProfileActions.tsx"),
   "utf8",
 ).replaceAll("\r\n", "\n");
 const heroGrid = readFileSync(
@@ -82,12 +82,12 @@ describe("Fearless Draft server safety contract", () => {
     expect(route).not.toContain("command.playerId");
   });
 
-  it("reuses the shared hero catalog and names the footer button Fearless Draft", () => {
+  it("reuses the shared hero catalog and links to Fearless Draft from the organizer menu", () => {
     expect(heroGrid).toContain("FEARLESS_DRAFT_HEROES");
     expect(heroModel).toContain("COMPENDIUM_HEROES.map");
     expect(heroModel).toContain("disabledCaptainModeHeroIds");
-    expect(footer).toMatch(/<FiCrosshair\s*\/>\s*Fearless Draft/);
-    expect(footer).toContain('href="/fearless-draft"');
+    expect(organizerActions).toMatch(/Fearless Draft\s+<FiCrosshair/);
+    expect(organizerActions).toContain('href="/fearless-draft"');
   });
 
   it("stores the current player's highlight for timeout fallback and team preview", () => {
