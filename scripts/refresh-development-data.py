@@ -14,6 +14,7 @@ import uuid
 
 
 DEVELOPMENT_DATABASE = "linkens_development"
+AUTOBATTLER_TABLES = ("public.autobattler_profiles", "public.autobattler_operations")
 SESSION_TABLES = (
     "web_sessions", "web_organizer_sessions", "temporary_organizer_passwords",
     "web_organizer_login_attempts",
@@ -114,6 +115,42 @@ def uploads_fingerprint(root: Path) -> dict[str, str]:
     return result
 
 
+def preserve_development_uploads(uploads: Path, staged_uploads: Path, expected: dict[str, str]) -> dict[str, str]:
+    development_files = uploads_fingerprint(uploads)
+    for name in development_files.keys() - expected.keys():
+        destination = staged_uploads / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(uploads / name, destination)
+    merged = {**development_files, **expected}
+    if uploads_fingerprint(staged_uploads) != merged:
+        raise RuntimeError("Development uploads were not preserved in the staged copy")
+    return merged
+
+
+def preserve_autobattler(target: Database, stage_name: str, folder: Path) -> list[dict]:
+    def game_fingerprints(database: str) -> list[dict]:
+        return [row for row in target.fingerprint(database) if row["table"] in AUTOBATTLER_TABLES]
+
+    expected = game_fingerprints(DEVELOPMENT_DATABASE)
+    if len(expected) != len(AUTOBATTLER_TABLES):
+        raise RuntimeError("The existing development game tables are unavailable")
+    with (folder / "autobattler.dump").open("w+b") as archive:
+        subprocess.run(target.command(
+            "pg_dump", "-U", target.user, "-d", DEVELOPMENT_DATABASE,
+            "--format=custom", "--no-owner", "--no-acl",
+            *("--table=" + table for table in AUTOBATTLER_TABLES),
+        ), cwd=target.root, stdout=archive, check=True)
+        archive.seek(0)
+        subprocess.run(target.command(
+            "pg_restore", "-U", target.user, "-d", stage_name,
+            "--no-owner", "--no-acl", "--exit-on-error", "--single-transaction",
+        ), cwd=target.root, stdin=archive, check=True)
+    (folder / "autobattler.dump").unlink()
+    if game_fingerprints(stage_name) != expected:
+        raise RuntimeError("Development game progress was not preserved in the staged copy")
+    return expected
+
+
 def database_identifier(name: str) -> str:
     if not re.fullmatch(r"linkens_development(?:_(?:stage|backup)_[a-z0-9]+)?", name):
         raise RuntimeError("Only the isolated development database can be replaced")
@@ -146,7 +183,7 @@ def prune_recovery_copies(target: Database, development: Path) -> None:
         shutil.rmtree(directory)
 
 
-def refresh(production: Path, development: Path, revision: str) -> dict:
+def refresh(production: Path, development: Path, revision: str, *, keep_autobattler: bool = False) -> dict:
     production, development = production.resolve(), development.resolve()
     if production.name != "DotaLeagueBot" or development != production.parent / "DotaLeagueBotDev":
         raise RuntimeError("Refresh requires separate production and development workspaces")
@@ -202,6 +239,9 @@ def refresh(production: Path, development: Path, revision: str) -> dict:
               "backupDatabase": backup_name, "tables": expected, "uploads": before_files,
               "clearedSessionTables": list(SESSION_TABLES)}
     try:
+        if keep_autobattler:
+            report["retainedGameTables"] = preserve_autobattler(target, stage_name, folder)
+            report["uploads"] = preserve_development_uploads(uploads, staged_uploads, before_files)
         rename_database(target, DEVELOPMENT_DATABASE, backup_name)
         is_database_backed_up = True
         rename_database(target, stage_name, DEVELOPMENT_DATABASE)
@@ -209,7 +249,11 @@ def refresh(production: Path, development: Path, revision: str) -> dict:
         uploads.rename(backup_uploads)
         is_uploads_backed_up = True
         staged_uploads.rename(uploads)
-        if target.fingerprint(DEVELOPMENT_DATABASE) != expected or uploads_fingerprint(uploads) != before_files:
+        activated_tables = target.fingerprint(DEVELOPMENT_DATABASE)
+        expected_tables = expected + report.get("retainedGameTables", [])
+        activated_by_table = {row["table"]: row for row in activated_tables}
+        expected_by_table = {row["table"]: row for row in expected_tables}
+        if activated_by_table != expected_by_table or uploads_fingerprint(uploads) != report["uploads"]:
             raise RuntimeError("Development activation verification failed")
         (folder / "verified.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         marker = folder / "last-refresh.json"
@@ -227,7 +271,10 @@ def refresh(production: Path, development: Path, revision: str) -> dict:
             rename_database(target, backup_name, DEVELOPMENT_DATABASE)
         subprocess.run([*target.compose, "start", "development-site"], cwd=development, check=False)
         raise
-    print(f"Development refreshed from {revision[:8]}: {len(expected)} tables and {len(before_files)} uploads verified; previous data retained for recovery")
+    print(f"Development refreshed from {revision[:8]}: {len(expected)} production tables "
+          f"and {len(report['uploads'])} uploads verified; previous data retained for recovery")
+    if keep_autobattler:
+        print("Autobattler game tables and progress verified against the previous development database")
     try:
         prune_recovery_copies(target, development)
     except (OSError, RuntimeError, subprocess.CalledProcessError):
@@ -239,8 +286,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--production-dir", type=Path, required=True)
     parser.add_argument("--production-revision", required=True)
+    parser.add_argument("--keep-autobattler", action="store_true")
     arguments = parser.parse_args()
-    refresh(arguments.production_dir, Path.cwd(), arguments.production_revision)
+    refresh(arguments.production_dir, Path.cwd(), arguments.production_revision,
+            keep_autobattler=arguments.keep_autobattler)
 
 
 if __name__ == "__main__":
