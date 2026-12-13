@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUpRight, FiCalendar, FiChevronDown } from "react-icons/fi";
-import { leagueOverview } from "@/app/season/model/season-overview-model";
+import { leagueCupOverview, leagueOverview } from "@/app/season/model/season-overview-model";
+import { tournamentTabHref } from "@/app/tournaments/[slug]/model/tournament-route";
 import { formatHomeEventDates, type UpcomingHomeEvent } from "../model/upcoming-events";
 
 export function CommunityHome({ events }: { events: UpcomingHomeEvent[] | null }) {
@@ -72,7 +73,7 @@ export function CommunityHome({ events }: { events: UpcomingHomeEvent[] | null }
 
       <div className="community-shortcuts">
         <Link href={leagueOverview.tournamentHref}>Сезонная лига <FiArrowUpRight aria-hidden="true" /></Link>
-        <Link href="/season#league-cup">Кубок лиги <FiArrowUpRight aria-hidden="true" /></Link>
+        <Link href={tournamentTabHref(leagueCupOverview.linkId, "overview")}>Кубок лиги <FiArrowUpRight aria-hidden="true" /></Link>
       </div>
     </div>
   );
