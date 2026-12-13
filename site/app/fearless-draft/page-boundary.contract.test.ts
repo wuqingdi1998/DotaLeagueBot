@@ -30,9 +30,7 @@ describe("Fearless Draft page boundary", () => {
     expect(styles).toMatch(
       /body\.fearless-active-draft-document \.platform-shell\s*\{[^}]*min-height:\s*0;/,
     );
-    expect(styles).toMatch(
-      /body\.fearless-active-draft-document \.platform-footer\s*\{[^}]*display:\s*none;/,
-    );
+    expect(styles).not.toContain(".platform-footer");
     expect(styles).toMatch(
       /body\.fearless-active-draft-document \.fearless-draft-page\s*\{[^}]*min-height:\s*0;[^}]*padding-bottom:\s*8px;/,
     );

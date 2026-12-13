@@ -53,7 +53,7 @@ export default async function OctoberCompendiumPage({
   return (
     <PlatformShell
       user={user}
-      hasFooter={false}
+
       profileMenuExtras={(
         <OctoberPreviewProfileActions
           isMaximumStarsEnabled={personalStars === OCTOBER_PREVIEW_MAXIMUM_STARS}

@@ -18,6 +18,10 @@
   box-shadow: 0 3px 18px #0004;
 }
 
+body:has(.community-shell) .development-info-button {
+  bottom: calc(clamp(45px, 8dvh, 74px) + 16px);
+}
+
 .development-info-dialog {
   width: min(560px, calc(100vw - 32px));
   max-height: calc(100dvh - 48px);

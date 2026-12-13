@@ -1,62 +1,21 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const globals = readFileSync(
-  new URL("../app/globals.css", import.meta.url),
-  "utf8",
-);
-const footerStyles = readFileSync(
-  new URL("../app/styles/03-site-footer.css", import.meta.url),
-  "utf8",
-);
-const platformShell = readFileSync(
-  new URL("../app/tournaments/TournamentsHub.tsx", import.meta.url),
-  "utf8",
-);
-const tournamentFooter = readFileSync(
-  new URL(
-    "../app/tournaments/[slug]/sections/TournamentFooter.tsx",
-    import.meta.url,
-  ),
-  "utf8",
-);
+function source(path: string) {
+  return readFileSync(new URL(path, import.meta.url), "utf8");
+}
 
-describe("site footer", () => {
-  it("loads its shared styles on every route", () => {
-    expect(globals).toContain('@import "./styles/03-site-footer.css";');
-    expect(footerStyles).toMatch(
-      /\.site-footer\s*\{[^}]*display:\s*flex;[^}]*min-height:\s*120px;/,
-    );
+describe("public page layout without a footer bar", () => {
+  it("leaves the home shortcuts and interior page content at the end of their shells", () => {
+    const shell = source("../app/tournaments/TournamentsHub.tsx");
+    const home = source("../app/home/sections/CommunityHome.tsx");
+    expect(shell).toMatch(/<SiteHeader[\s\S]*?\{children\}\s*<\/main>/);
+    expect(shell).not.toContain("platform-footer");
+    expect(home).toMatch(/community-shortcuts[\s\S]*?Сезонная лига[\s\S]*?Кубок лиги/);
   });
 
-  it("uses the shared footer class in both public footer variants", () => {
-    expect(platformShell).toContain(
-      '<footer className="site-footer platform-footer">',
-    );
-    expect(tournamentFooter).toContain('<footer className="site-footer">');
-  });
-
-  it("keeps every page footer at the bottom when content shrinks", () => {
-    expect(platformShell).toContain(
-      'platform-shell${hasFooter ? " has-platform-footer" : ""}',
-    );
-    expect(footerStyles).toMatch(
-      /\.site-shell:has\(> \.site-footer\)\s*\{[^}]*display:\s*flex;[^}]*flex-direction:\s*column;/,
-    );
-    expect(footerStyles).toMatch(
-      /\.platform-footer\s*\{[^}]*flex:\s*0 0 120px;[^}]*margin-top:\s*auto;/,
-    );
-  });
-
-  it("keeps the footer usable on phones", () => {
-    expect(footerStyles).toMatch(
-      /@media \(max-width:\s*760px\)[\s\S]*\.site-footer\s*\{[^}]*flex-direction:\s*column;/,
-    );
-    expect(footerStyles).toMatch(
-      /@media \(max-width:\s*760px\)[\s\S]*\.platform-footer-links\s*\{[^}]*flex-wrap:\s*wrap;/,
-    );
-    expect(footerStyles).toMatch(
-      /@media \(max-width:\s*760px\)[\s\S]*\.platform-footer\s*\{[^}]*flex-basis:\s*auto;/,
-    );
+  it("removes shared footer styles and leaves the login link in the header", () => {
+    expect(source("../app/globals.css")).not.toContain("03-site-footer.css");
+    expect(source("../app/components/SiteHeader.tsx")).toContain("discord-login");
   });
 });

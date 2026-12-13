@@ -93,6 +93,10 @@ describe("tournament directory contract", () => {
     expect(tournamentDirectoryStyles).toMatch(
       /\.tournament-card-row\s*\{[^}]*min-height:\s*71px;/,
     );
+    expect(tournamentCard).toMatch(/<h2>\s*<Link\s+className="tournament-card-link"/);
+    expect(tournamentDirectoryStyles).toMatch(
+      /\.tournament-card-link:hover,[\s\S]*?color:\s*var\(--text\);[^}]*text-decoration:\s*underline;/,
+    );
     expect(tournamentCard).toMatch(
       /<details className="tournament-card-details">[\s\S]*?tournament-card-description[\s\S]*?tournament-card-stats[\s\S]*?Управление[\s\S]*?В архив[\s\S]*?<\/details>/,
     );

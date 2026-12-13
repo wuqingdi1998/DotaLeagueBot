@@ -43,7 +43,7 @@ export default async function CompendiumPage() {
   if (scheduledPhase === "hidden") redirect("/compendium/results");
   if (await isExcludedFromCompendium(user.discordId)) {
     return (
-      <PlatformShell user={user} hasFooter={false}>
+      <PlatformShell user={user}>
         <CompendiumExclusionNotice />
       </PlatformShell>
     );
@@ -70,7 +70,7 @@ export default async function CompendiumPage() {
       : OCTOBER_COMPENDIUM_END_AT;
 
   return (
-    <PlatformShell user={user} hasFooter={false}>
+    <PlatformShell user={user}>
       <OctoberReleaseRefresh nextTransitionAt={nextTransitionAt} />
       <OctoberCompendiumPreview
         week={octoberRaceForMoment(now)}

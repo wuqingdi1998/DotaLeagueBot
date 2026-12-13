@@ -61,7 +61,7 @@ export function CommunityHome({ events }: { events: UpcomingHomeEvent[] | null }
       </div>
 
       <div className="community-shortcuts">
-        <Link href={leagueOverview.tournamentHref}>Лига 5×5 <FiArrowUpRight aria-hidden="true" /></Link>
+        <Link href={leagueOverview.tournamentHref}>Сезонная лига <FiArrowUpRight aria-hidden="true" /></Link>
         <Link href="/season#league-cup">Кубок лиги <FiArrowUpRight aria-hidden="true" /></Link>
       </div>
     </div>

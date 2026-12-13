@@ -3,6 +3,7 @@
 import { fetchSiteRequest } from "@/lib/site-request";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { FaDiscord } from "react-icons/fa";
@@ -31,6 +32,9 @@ export function OrganizerAccess({
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const modalRoot = open
+    ? document.querySelector(".site-shell, .site-break-screen, .setup-screen") ?? document.body
+    : null;
 
   async function deactivate() {
     setSaving(true);
@@ -69,7 +73,7 @@ export function OrganizerAccess({
         {user?.isAdmin && <SiteBreakButton />}
       </div>
 
-      {open && (
+      {modalRoot && createPortal(
         <div className="modal-backdrop" onMouseDown={() => setOpen(false)}>
           <section
             className="modal organizer-modal"
@@ -150,7 +154,8 @@ export function OrganizerAccess({
             )}
             {user?.isAdmin && error && <p className="field-error">{error}</p>}
           </section>
-        </div>
+        </div>,
+        modalRoot,
       )}
     </>
   );

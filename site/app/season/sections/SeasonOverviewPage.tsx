@@ -31,7 +31,6 @@ export function SeasonOverviewPage({
     <section className="season-overview" aria-labelledby="season-title">
       <header className="season-overview-heading">
         <div className="season-overview-copy">
-          <p className="eyebrow">Linken&apos;s Sphere Esports</p>
           <div className="season-overview-title-row">
             <h1 id="season-title">Сезон</h1>
             <span>{seasonPeriod}</span>

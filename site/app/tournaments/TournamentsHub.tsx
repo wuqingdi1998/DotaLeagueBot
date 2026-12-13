@@ -6,13 +6,9 @@ import { tournamentDirectoryBackdropId } from "./[slug]/model/league-backdrops";
 import "@/app/styles/league-backdrop-preview.css";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
-  FiArrowUpRight,
   FiCalendar,
-  FiCrosshair,
   FiPlus,
 } from "react-icons/fi";
 import {
@@ -20,8 +16,6 @@ import {
   type SessionUser,
 } from "@/app/components/SiteHeader";
 import type { TournamentStatus } from "@/lib/tournaments";
-import { OrganizerAccess } from "./OrganizerAccess";
-import { OrganizerArchiveLink } from "./OrganizerArchiveLink";
 import { TournamentCard } from "./hub/TournamentCard";
 import {
   filterTournamentSummaries,
@@ -78,14 +72,12 @@ function useTournamentList(initialUser: SessionUser | null = null) {
 export function PlatformShell({
   children,
   user,
-  hasFooter = true,
   profileMenuExtras,
   hasLeagueBackdrop = false,
   isCommunityHome = false,
 }: {
   children: React.ReactNode;
   user: SessionUser | null;
-  hasFooter?: boolean;
   profileMenuExtras?: React.ReactNode;
   hasLeagueBackdrop?: boolean;
   isCommunityHome?: boolean;
@@ -98,7 +90,7 @@ export function PlatformShell({
 
   return (
     <main
-      className={`site-shell platform-shell${hasFooter ? " has-platform-footer" : ""}${isCommunityHome ? " community-shell" : ""}${hasLeagueBackdrop ? " league-backdrop-preview-shell" : ""}`}
+      className={`site-shell platform-shell${isCommunityHome ? " community-shell" : ""}${hasLeagueBackdrop ? " league-backdrop-preview-shell" : ""}`}
       data-theme={theme}
     >
       {hasLeagueBackdrop && <LeagueBackdrop variantId={tournamentDirectoryBackdropId} />}
@@ -109,43 +101,6 @@ export function PlatformShell({
         profileMenuExtras={profileMenuExtras}
       />
       {children}
-      {hasFooter && (
-        <footer className="site-footer platform-footer">
-          {!isCommunityHome && (
-            <>
-              <Link className="brand" href="/">
-                <Image
-                  src="/linkens-sphere-logo.png"
-                  alt=""
-                  width={48}
-                  height={48}
-                  unoptimized
-                />
-                <span>
-                  <strong>Linken&apos;s Sphere</strong>
-                  <small>Esports community</small>
-                </span>
-              </Link>
-              <p>Турниры, лиги и события нашего Dota-сообщества</p>
-            </>
-          )}
-          <div className="platform-footer-links">
-            <Link className="fearless-footer-link" href="/fearless-draft">
-              <FiCrosshair /> Fearless Draft
-            </Link>
-            <a
-              className="discord-link"
-              href="https://discord.gg/lsesports"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Discord <FiArrowUpRight />
-            </a>
-            <OrganizerArchiveLink isOrganizer={user?.isAdmin ?? false} />
-          </div>
-          <OrganizerAccess user={user} />
-        </footer>
-      )}
     </main>
   );
 }
@@ -211,13 +166,7 @@ export function TournamentsDirectory({
   return (
     <PlatformShell user={data.user} hasLeagueBackdrop>
       <section className="directory-hero">
-        <div>
-          <h1>Турниры</h1>
-          <p>
-            Будущие регистрации, идущие соревнования и полная история
-            завершённых событий.
-          </p>
-        </div>
+        <h1>Турниры</h1>
         {data.user?.isAdmin && (
           <button className="primary-button" onClick={() => setCreateOpen(true)}>
             <FiPlus /> Добавить турнир

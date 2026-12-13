@@ -3,7 +3,6 @@
 import Link from "next/link";
 import {
   FiArchive,
-  FiArrowRight,
   FiChevronDown,
   FiEdit3,
 } from "react-icons/fi";
@@ -47,20 +46,21 @@ export function TournamentCard({
     <article className={`tournament-card status-${tournament.status}`}>
       <div className="tournament-card-row">
         <div className="tournament-card-heading">
-          <h2 title={tournament.name}>{title}</h2>
+          <h2>
+            <Link
+              className="tournament-card-link"
+              href={`/tournaments/${tournament.slug}`}
+              title={tournament.name}
+            >
+              {title}
+            </Link>
+          </h2>
           <span>{format}</span>
         </div>
         <span className="tournament-card-date" title={fullDate}>{date}</span>
         <div className="tournament-card-badges">
           <TournamentStatusBadge status={tournament.status} variant="compact" />
         </div>
-        <Link
-          className="tournament-card-link"
-          href={`/tournaments/${tournament.slug}`}
-          aria-label={(isPast ? "Результаты — " : "Открыть турнир — ") + tournament.name}
-        >
-          {isPast ? "Результаты" : "Открыть"} <FiArrowRight aria-hidden="true" />
-        </Link>
       </div>
 
       <details className="tournament-card-details">

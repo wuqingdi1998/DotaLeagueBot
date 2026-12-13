@@ -14,14 +14,31 @@ const dateFormat = new Intl.DateTimeFormat("ru-RU", {
   timeZone: "UTC",
 });
 
+const singleDateFormat = new Intl.DateTimeFormat("ru-RU", {
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
+
 export function formatHomeEventDates(startDate: string, endDate: string) {
+  if (startDate === endDate) return singleDateFormat.format(new Date(startDate));
   return dateFormat.formatRange(new Date(startDate), new Date(endDate)).replaceAll(".", "");
 }
 
-export function getUpcomingHomeEvents(events: SeasonCalendarEvent[], today: string) {
+export function getUpcomingHomeEvents(
+  events: SeasonCalendarEvent[],
+  today: string,
+  cupFinalDate?: string | null,
+) {
   const ranges: UpcomingHomeEvent[] = [];
   const previousByEvent = new Map<string, UpcomingHomeEvent>();
+  let cupFinal: UpcomingHomeEvent | undefined;
   for (const { id, title, url, date } of [...events].sort((a, b) => a.date.localeCompare(b.date))) {
+    if (isCupFinal(title.trim())) {
+      const finalDate = cupFinalDate ?? date;
+      cupFinal = { id, title: "Грант-финал Кубка лиги", url: tournamentTabHref(leagueCupOverview.linkId, "playoffs"), startDate: finalDate, endDate: finalDate };
+      continue;
+    }
     const key = JSON.stringify([title, url]);
     const previous = previousByEvent.get(key);
     const dayGap = previous ? Date.parse(date) - Date.parse(previous.endDate) : Infinity;
@@ -34,14 +51,21 @@ export function getUpcomingHomeEvents(events: SeasonCalendarEvent[], today: stri
     previousByEvent.set(key, range);
   }
 
-  return ranges.filter((event) => event.endDate >= today).slice(0, 2).map(linkFinals);
+  if (cupFinal) ranges.push(cupFinal);
+  return ranges
+    .filter((event) => event.endDate >= today)
+    .sort((left, right) => left.startDate.localeCompare(right.startDate))
+    .slice(0, 2)
+    .map(linkLeagueFinals);
 }
 
-function linkFinals(event: UpcomingHomeEvent): UpcomingHomeEvent {
+function isCupFinal(title: string) {
+  return /^(?:Гран[дт]-)?финал кубка лиги$/i.test(title) ||
+    title === `Финал Linken's Sphere Esports League Cup Season ${seasonCalendar.seasonNumber}`;
+}
+
+function linkLeagueFinals(event: UpcomingHomeEvent): UpcomingHomeEvent {
   const title = event.title.trim();
-  if (title === "Финал Кубка лиги" || title === `Финал Linken's Sphere Esports League Cup Season ${seasonCalendar.seasonNumber}`) {
-    return { ...event, title: "Финал Кубка лиги", url: tournamentTabHref(leagueCupOverview.linkId, "playoffs") };
-  }
   if (title === "Финалы лиги 5×5" || title === `Финалы Linken's Sphere Esports 5x5 League Season ${seasonCalendar.seasonNumber}`) {
     return { ...event, title: "Финалы лиги 5×5", url: tournamentRoundHref(seasonNineSlug, "finals") };
   }

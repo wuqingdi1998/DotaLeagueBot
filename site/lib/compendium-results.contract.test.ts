@@ -19,7 +19,7 @@ const organizerResultsPage = source(
   "../app/organizer/compendium/results/page.tsx",
 );
 const organizerArchiveLink = source(
-  "../app/tournaments/OrganizerArchiveLink.tsx",
+  "../app/components/header/OrganizerProfileActions.tsx",
 );
 const resultsPage = source("../app/compendium/results/page.tsx");
 const resultsRepository = source(

@@ -33,7 +33,7 @@ describe("mobile density on main public pages", () => {
       "utf8",
     );
     expect(directory).toMatch(
-      /@media \(max-width: 760px\)[\s\S]*?\.tournament-card-row\s*\{[^}]*min-height:\s*90px;[^}]*padding:\s*9px 48px 8px 10px;/,
+      /@media \(max-width: 760px\)[\s\S]*?\.tournament-card-row\s*\{[^}]*min-height:\s*70px;[^}]*padding:\s*9px 48px 8px 10px;/,
     );
     expect(mobileDensity).not.toContain(".tournament-card-row");
     expect(mobileDensity).toMatch(
