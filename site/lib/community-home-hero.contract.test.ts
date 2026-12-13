@@ -19,6 +19,14 @@ describe("community home", () => {
     expect(home).toContain('href={url ?? leagueOverview.calendarHref}');
   });
 
+  it("opens participation steps, registration and organizer contact from the home button", () => {
+    expect(home).toMatch(/<details className="community-hero-help">\s*<summary>Как принять участие/);
+    expect(home).toContain("https://discord.gg/lsesports");
+    expect(home).toContain("#регистрация");
+    expect(home).toContain('<Link href="/tournaments">турнир</Link>');
+    expect(home).toContain("@frokeng");
+  });
+
   it("groups current multi-day events, skips past events and limits the preview", () => {
     const cup = "Финал Linken's Sphere Esports League Cup Season 9";
     const league = "Финалы Linken's Sphere Esports 5x5 League Season 9";
@@ -32,7 +40,7 @@ describe("community home", () => {
       event(7, "2026-12-21", "Другой турнир"),
     ];
     expect(getUpcomingHomeEvents(events, "2026-12-12")).toEqual([
-      { id: 2, startDate: "2026-12-13", endDate: "2026-12-13", title: "Грант-финал Кубка лиги", url: "/tournaments/league-cup-season-9/playoffs" },
+      { id: 2, startDate: "2026-12-13", endDate: "2026-12-13", title: "Гранд-финал Кубка лиги", url: "/tournaments/league-cup-season-9/playoffs" },
       { id: 5, startDate: "2026-12-18", endDate: "2026-12-19", title: "Финалы лиги 5×5", url: "/tournaments/league-season-9?round=finals" },
     ]);
     expect(formatHomeEventDates("2026-12-13", "2026-12-13")).toBe("13 декабря");
@@ -46,7 +54,7 @@ describe("community home", () => {
       event(3, "2026-12-15", "Другой турнир"),
     ];
     expect(getUpcomingHomeEvents(events, "2026-12-13", "2026-12-14")).toMatchObject([
-      { title: "Грант-финал Кубка лиги", startDate: "2026-12-14", endDate: "2026-12-14" },
+      { title: "Гранд-финал Кубка лиги", startDate: "2026-12-14", endDate: "2026-12-14" },
       { title: "Другой турнир" },
     ]);
     expect(getUpcomingHomeEvents(events, "2026-12-15", "2026-12-14")).toMatchObject([

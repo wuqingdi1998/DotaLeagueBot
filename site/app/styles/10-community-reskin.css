@@ -169,7 +169,9 @@
   position: absolute;
   z-index: 2;
   inset: auto auto calc(100% + 5px) 0;
-  width: min(290px, calc(100cqi + 12px));
+  width: min(330px, 100cqi);
+  max-height: min(60dvh, 260px);
+  overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: var(--site-corner);
   padding: 10px 12px;
@@ -180,8 +182,17 @@
   line-height: 1.4;
 }
 
+.community-hero-help-content ol {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
 .community-hero-help-content p {
-  margin: 0 0 7px;
+  margin: 9px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
 }
 
 .community-hero-help-content a {
@@ -299,7 +310,14 @@
   }
 
   .community-hero-actions {
+    position: static;
     max-width: 100%;
+  }
+
+  .community-hero-help-content {
+    inset: 12px var(--site-gutter) auto;
+    width: auto;
+    max-height: calc(100% - 100px);
   }
 
   .community-calendar-link {
