@@ -29,10 +29,20 @@ export function CommunityHome({ events }: { events: UpcomingHomeEvent[] | null }
               <FiArrowUpRight aria-hidden="true" />
             </Link>
             <details className="community-hero-help">
-              <summary>Как участвовать <FiChevronDown aria-hidden="true" /></summary>
+              <summary>Как принять участие <FiChevronDown aria-hidden="true" /></summary>
               <div className="community-hero-help-content">
-                <p>Выбери турнир и проверь условия и сроки регистрации на его странице.</p>
-                <Link href="/tournaments">Открыть список турниров</Link>
+                <ol>
+                  <li>
+                    Вступи в <a href="https://discord.gg/lsesports">Discord</a> и заполни анкету в{" "}
+                    <a href="https://discord.com/channels/328205360466755584/1457019432034504776">#регистрация</a>.
+                  </li>
+                  <li>Войди на сайт через тот же Discord.</li>
+                  <li>Выбери <Link href="/tournaments">турнир</Link> или запишись на тур сезонной лиги.</li>
+                </ol>
+                <p>
+                  Вопросы по рангу, тиру или участию —{" "}
+                  <a href="https://discord.com/users/311247030422863882">@frokeng</a>.
+                </p>
               </div>
             </details>
           </div>

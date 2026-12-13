@@ -36,7 +36,7 @@ export function getUpcomingHomeEvents(
   for (const { id, title, url, date } of [...events].sort((a, b) => a.date.localeCompare(b.date))) {
     if (isCupFinal(title.trim())) {
       const finalDate = cupFinalDate ?? date;
-      cupFinal = { id, title: "Грант-финал Кубка лиги", url: tournamentTabHref(leagueCupOverview.linkId, "playoffs"), startDate: finalDate, endDate: finalDate };
+      cupFinal = { id, title: "Гранд-финал Кубка лиги", url: tournamentTabHref(leagueCupOverview.linkId, "playoffs"), startDate: finalDate, endDate: finalDate };
       continue;
     }
     const key = JSON.stringify([title, url]);
