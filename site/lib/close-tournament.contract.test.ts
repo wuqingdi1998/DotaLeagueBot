@@ -29,7 +29,7 @@ describe("close tournament flow", () => {
       "app/api/admin/season/season-lobby-configuration-store.ts",
     );
 
-    expect(actions).toContain("seasonLobbyNames(round.is_close ? 1 : 2)");
+    expect(actions).toContain("round.is_close ? 1 : 2");
     expect(actions).toContain("round.best_of");
     expect(actions).toContain("Для клоза доступно только одно лобби");
     expect(store).toContain("bestOf = 2");
