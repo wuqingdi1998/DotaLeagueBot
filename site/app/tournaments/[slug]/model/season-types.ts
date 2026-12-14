@@ -188,9 +188,10 @@ export type SeasonFinalist = {
   dota_id: string;
   nickname: string;
   avatar_url: string | null;
-  seed: number | null;
+  tier_snapshot: number | null;
+  positions: string | null;
+  created_at: string;
   medal: "gold" | "silver" | null;
-  note: string | null;
 };
 
 export type SeasonData = {

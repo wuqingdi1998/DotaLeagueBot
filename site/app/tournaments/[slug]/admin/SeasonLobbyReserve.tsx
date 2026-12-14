@@ -8,14 +8,16 @@ import type { SeasonRoundRegistration } from "../model/season-types";
 export function SeasonLobbyReserve({
   busy,
   isEditing,
+  isFinals = false,
   onSelect,
   registrations,
   selectedPlayerId,
 }: {
   busy: boolean;
   isEditing: boolean;
+  isFinals?: boolean;
   onSelect: (playerId: string) => void;
-  registrations: SeasonRoundRegistration[];
+  registrations: Pick<SeasonRoundRegistration, "player_id" | "nickname" | "tier_snapshot" | "positions" | "created_at">[];
   selectedPlayerId: string | null;
 }) {
   const [playerOrder, setPlayerOrder] = useState<"registration" | "tier">(
@@ -25,8 +27,8 @@ export function SeasonLobbyReserve({
     () =>
       playerOrder === "tier"
         ? sortSeasonRegistrations(registrations, "tier", "descending")
-        : registrations,
-    [playerOrder, registrations],
+        : isFinals ? sortSeasonRegistrations(registrations, "createdAt", "ascending") : registrations,
+    [isFinals, playerOrder, registrations],
   );
   const longestNicknameLength = Math.max(
     10,
@@ -43,10 +45,8 @@ export function SeasonLobbyReserve({
     <section className="season-builder-reserve">
       <header className="season-builder-pool-heading">
         <div className="season-builder-pool-title">
-          <strong>Запас</strong>
-          <small>
-            Игроки из неполной десятки и участники без места в лобби.
-          </small>
+          <strong>{isFinals ? "Нераспределённые финалисты" : "Запас"}</strong>
+          {!isFinals && <small>Игроки из неполной десятки и участники без места в лобби.</small>}
         </div>
         <div className="season-builder-pool-sorts">
           <button
@@ -54,7 +54,7 @@ export function SeasonLobbyReserve({
             type="button"
             onClick={() => setPlayerOrder("registration")}
           >
-            По регистрации
+            {isFinals ? "Порядок добавления" : "По регистрации"}
           </button>
           <button
             className={playerOrder === "tier" ? "active" : ""}
@@ -97,7 +97,7 @@ export function SeasonLobbyReserve({
         })}
         {!orderedRegistrations.length && (
           <p className="season-builder-pool-empty">
-            Запас пуст — все игроки распределены по полным лобби.
+            {isFinals ? "Нет нераспределённых финалистов." : "Запас пуст — все игроки распределены по полным лобби."}
           </p>
         )}
       </div>

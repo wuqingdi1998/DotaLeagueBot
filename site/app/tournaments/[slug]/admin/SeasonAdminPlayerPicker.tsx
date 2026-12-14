@@ -13,9 +13,11 @@ export function SeasonAdminPlayerPicker({
   label,
   initialValue = "",
   onSelect,
+  placeholder = "Ник, Discord ID или Dota ID",
 }: {
   label: string;
   initialValue?: string;
+  placeholder?: string;
   onSelect: (player: SeasonAdminPlayerOption | null) => void;
 }) {
   const listId = useId();
@@ -57,7 +59,7 @@ export function SeasonAdminPlayerPicker({
         aria-controls={listId}
         aria-expanded={isFocused && search.trim().length >= 2}
         autoComplete="off"
-        placeholder="Ник, Discord ID или Dota ID"
+        placeholder={placeholder}
         onBlur={() => setIsFocused(false)}
         onChange={(event) => {
           setSearch(event.target.value);

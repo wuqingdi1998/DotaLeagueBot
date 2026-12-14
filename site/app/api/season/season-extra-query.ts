@@ -1,3 +1,4 @@
+import { seasonPlayerTierSql } from "@/lib/season-player-tier-sql";
 import { query } from "@/lib/db";
 
 export type PointAdjustmentRow = {
@@ -53,8 +54,9 @@ export type FinalistRow = {
   dota_id: string;
   nickname: string;
   avatar_url: string | null;
-  seed: number | null;
-  note: string | null;
+  created_at: string;
+  tier_snapshot: number | null;
+  positions: string | null;
 };
 
 export async function loadSeasonExtras(
@@ -210,7 +212,8 @@ export async function loadSeasonExtras(
          COALESCE(current_player.steam_id32, player.steam_id32)::text AS dota_id,
          COALESCE(NULLIF(season_player.nickname_snapshot, ''), player.ingame_name) AS nickname,
          COALESCE(NULLIF(current_player.avatar_url, ''), player.avatar_url) AS avatar_url,
-         finalist.seed::int, finalist.note
+         finalist.created_at, ${seasonPlayerTierSql} AS tier_snapshot,
+         COALESCE(NULLIF(current_player.positions, ''), player.positions) AS positions
        FROM season_finalists finalist
        JOIN players player ON player.discord_id = finalist.player_id
        LEFT JOIN season_participants season_player
@@ -224,7 +227,7 @@ export async function loadSeasonExtras(
          ON current_player.discord_id = identity.registered_player_id
         AND current_player.is_archived = FALSE
        WHERE finalist.tournament_id = $1 ${finalsVisibility}
-       ORDER BY finalist.seed NULLS LAST, nickname`,
+       ORDER BY nickname, finalist.player_id`,
       [tournamentId],
     ),
   ]);

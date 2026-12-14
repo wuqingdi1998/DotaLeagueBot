@@ -26,9 +26,9 @@ export function SeasonDisciplineAdmin() {
   const [penaltyNote, setPenaltyNote] = useState("");
   const [penaltyOrder, setPenaltyOrder] =
     useState<SeasonPenaltyEventOrder>("createdAt");
-  const [finalistPlayerId, setFinalistPlayerId] = useState("");
-  const [finalistSeed, setFinalistSeed] = useState("");
-  const [finalistNote, setFinalistNote] = useState("");
+  const [finalist, setFinalist] = useState<SeasonAdminPlayerOption | null>(null);
+  const [finalistPickerRevision, setFinalistPickerRevision] = useState(0);
+  const [isSavingFinalist, setIsSavingFinalist] = useState(false);
 
   if (
     !data ||
@@ -78,17 +78,20 @@ export function SeasonDisciplineAdmin() {
   }
 
   async function saveFinalist() {
-    const result = await season.mutate("POST", {
-      entity: "finalist",
-      tournamentId,
-      playerId: finalistPlayerId,
-      seed: finalistSeed,
-      note: finalistNote,
-    });
-    if (result.ok) {
-      setFinalistPlayerId("");
-      setFinalistSeed("");
-      setFinalistNote("");
+    if (!finalist || isSavingFinalist) return;
+    setIsSavingFinalist(true);
+    try {
+      const result = await season.mutate("POST", {
+        entity: "finalist",
+        tournamentId,
+        playerId: finalist.discord_id,
+      });
+      if (result.ok) {
+        setFinalist(null);
+        setFinalistPickerRevision((current) => current + 1);
+      }
+    } finally {
+      setIsSavingFinalist(false);
     }
   }
 
@@ -266,38 +269,20 @@ export function SeasonDisciplineAdmin() {
       </AdminBlock>
 
       <AdminBlock title="Участники финалов">
-        <p className="season-empty-copy">
-          Добавьте 20 игроков и распределите их по двум финальным матчам 5×5.
-          Победители автоматически получат золото, проигравшие — серебро.
-        </p>
         <div className="season-inline-admin-form">
-          <label>
-            <span>ID игрока</span>
-            <input
-              inputMode="numeric"
-              value={finalistPlayerId}
-              onChange={(event) => setFinalistPlayerId(event.target.value)}
-            />
-          </label>
-          <label>
-            <span>Номер посева</span>
-            <input
-              type="number"
-              min="1"
-              max="20"
-              value={finalistSeed}
-              onChange={(event) => setFinalistSeed(event.target.value)}
-            />
-          </label>
-          <label>
-            <span>Комментарий</span>
-            <input
-              value={finalistNote}
-              onChange={(event) => setFinalistNote(event.target.value)}
-            />
-          </label>
-          <button className="secondary-button" type="button" onClick={() => void saveFinalist()}>
-            Добавить или обновить
+          <SeasonAdminPlayerPicker
+            key={finalistPickerRevision}
+            label="Ник игрока"
+            placeholder="Введите ник"
+            onSelect={setFinalist}
+          />
+          <button
+            className="secondary-button"
+            type="button"
+            disabled={!finalist || isSavingFinalist}
+            onClick={() => void saveFinalist()}
+          >
+            Добавить игрока
           </button>
         </div>
         <RecordList
@@ -305,14 +290,7 @@ export function SeasonDisciplineAdmin() {
           records={season.data.finalists.map((finalist) => ({
             id: finalist.player_id,
             title: finalist.nickname,
-            value: [
-              finalist.seed ? `Посев ${finalist.seed}` : "",
-              finalist.medal === "gold"
-                ? "Золото"
-                : finalist.medal === "silver"
-                  ? "Серебро"
-                  : "",
-            ].filter(Boolean).join(" · ") || "Ожидает результата финала",
+            value: "",
             onDelete: () =>
               season.mutate("DELETE", {
                 entity: "finalist",

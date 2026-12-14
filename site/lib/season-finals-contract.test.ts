@@ -38,8 +38,8 @@ describe("two-finals contract", () => {
   });
 
   it("limits manual finalists to twenty players", () => {
-    expect(finalistActions).toMatch(/COUNT\(\*\)[\s\S]+< 20/);
-    expect(finalistActions).toContain("не более 20 игроков");
+    expect(finalistActions).toContain("COUNT(*) < $3");
+    expect(finalistActions).toContain("SEASON_FINALS_PLAYER_LIMIT");
   });
 
   it("completes the finals stage only after both matches", () => {

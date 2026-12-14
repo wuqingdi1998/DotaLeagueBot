@@ -3,20 +3,18 @@
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import {
-  FiArrowDown,
-  FiArrowUp,
   FiCheckCircle,
   FiClock,
   FiLock,
 } from "react-icons/fi";
-import { AvatarImage } from "@/app/components/AvatarImage";
-import { PlayerProfileLink } from "@/app/components/PlayerProfileLink";
 import { useServerClock } from "@/hooks/useServerClock";
 import {
   SEASON_PRIMARY_ROLE_WINS_REQUIRED,
   SEASON_RANKED_WIN_WINDOW_DAYS,
   SEASON_SECONDARY_ROLE_WINS_REQUIRED,
 } from "@/lib/season-ranked-wins/model";
+import { SeasonPlayerSortButton } from "../components/SeasonPlayerSortButton";
+import { SeasonRegistrationPlayer } from "../components/SeasonRegistrationPlayer";
 import { useTournament } from "../hooks/TournamentContext";
 import { formatDayMonth, formatTime } from "../model/formatters";
 import {
@@ -203,19 +201,19 @@ export function SeasonRoundRegistration({ round }: { round: SeasonRound }) {
           <h4>Зарегистрированные игроки</h4>
         </div>
         <div className="season-registration-sorts" aria-label="Сортировка списка">
-          <SortButton
+          <SeasonPlayerSortButton
             active={sort === "createdAt"}
             direction={direction}
             label="По времени"
             onClick={() => changeSort("createdAt")}
           />
-          <SortButton
+          <SeasonPlayerSortButton
             active={sort === "nickname"}
             direction={direction}
             label="По нику"
             onClick={() => changeSort("nickname")}
           />
-          <SortButton
+          <SeasonPlayerSortButton
             active={sort === "tier"}
             direction={direction}
             label="По тиру"
@@ -253,23 +251,7 @@ export function SeasonRoundRegistration({ round }: { round: SeasonRound }) {
               <li key={registration.player_id}>
                 <span className="season-registration-number">{index + 1}</span>
                 <span className="season-registration-player">
-                  <AvatarImage
-                    source={registration.avatar_url}
-                    className="season-registration-player-avatar"
-                    width={30}
-                    height={30}
-                    alt=""
-                    unoptimized
-                    fallback={
-                      <i className="season-registration-player-avatar">
-                        {registration.nickname.slice(0, 1).toUpperCase()}
-                      </i>
-                    }
-                  />
-                  <PlayerProfileLink
-                    dotaId={registration.dota_id}
-                    nickname={registration.nickname}
-                  />
+                  <SeasonRegistrationPlayer player={registration} />
                   {registration.is_checked_in && (
                     <span
                       className="season-registration-check-in"
@@ -343,34 +325,5 @@ export function SeasonRoundRegistration({ round }: { round: SeasonRound }) {
         </p>
       )}
     </section>
-  );
-}
-
-function SortButton({
-  active,
-  direction,
-  label,
-  onClick,
-}: {
-  active: boolean;
-  direction: SeasonRegistrationDirection;
-  label: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      className={active ? "active" : ""}
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-    >
-      {label}
-      {active &&
-        (direction === "ascending" ? (
-          <FiArrowUp aria-hidden="true" />
-        ) : (
-          <FiArrowDown aria-hidden="true" />
-        ))}
-    </button>
   );
 }

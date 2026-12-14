@@ -1,3 +1,6 @@
+export const SEASON_FINALS_LOBBY_COUNT = 2;
+export const SEASON_FINALS_PLAYER_LIMIT = 20;
+
 export type SeasonFinalMatch = {
   status: "draft" | "published" | "completed" | "cancelled";
   result: "team_a" | "draw" | "team_b" | null;

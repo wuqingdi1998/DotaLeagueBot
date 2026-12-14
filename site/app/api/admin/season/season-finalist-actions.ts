@@ -1,53 +1,57 @@
 import { transaction } from "@/lib/db";
-import { requiredId, textValue } from "./season-admin-model";
+import { SEASON_FINALS_PLAYER_LIMIT } from "@/lib/season-finals";
+import type { PoolClient } from "pg";
+import { requiredId } from "./season-admin-model";
 import {
   addSeasonParticipant,
   resolveSeasonPlayer,
 } from "./season-admin-player";
 
+async function lockFinalsRound(client: PoolClient, tournamentId: number) {
+  const finals = await client.query<{ id: number }>(
+    `SELECT round.id::int
+     FROM season_rounds round
+     JOIN tournaments tournament ON tournament.id = round.tournament_id
+     WHERE round.tournament_id = $1 AND round.round_kind = 'finals'
+       AND tournament.tournament_type = 'seasonal'
+     FOR UPDATE OF round`,
+    [tournamentId],
+  );
+  if (!finals.rowCount) {
+    throw new Response("Финальный этап не найден", { status: 404 });
+  }
+  return finals.rows[0].id;
+}
+
 export async function saveSeasonFinalist(body: Record<string, unknown>) {
   const tournamentId = requiredId(body.tournamentId, "турнир");
-  const seed = body.seed ? Number(body.seed) : null;
-  if (seed !== null && (!Number.isInteger(seed) || seed < 1 || seed > 20)) {
-    throw new Response("Номер посева должен быть от 1 до 20", { status: 400 });
-  }
   return transaction(async (client) => {
+    const roundId = await lockFinalsRound(client, tournamentId);
     const player = await resolveSeasonPlayer(client, body.playerId);
-    await addSeasonParticipant(client, tournamentId, player.discord_id);
     const capacity = await client.query<{ can_add: boolean }>(
-      `SELECT (
-         EXISTS (
-           SELECT 1 FROM season_finalists
-           WHERE tournament_id = $1 AND player_id = $2
-         )
-         OR (
-           SELECT COUNT(*) FROM season_finalists WHERE tournament_id = $1
-         ) < 20
-       ) AS can_add
-       FROM tournaments
-       WHERE id = $1 AND tournament_type = 'seasonal'
-       FOR UPDATE`,
-      [tournamentId, player.discord_id],
+      `SELECT COUNT(*) < $3 OR COALESCE(BOOL_OR(player_id = $2), FALSE) AS can_add
+       FROM season_finalists WHERE tournament_id = $1`,
+      [tournamentId, player.discord_id, SEASON_FINALS_PLAYER_LIMIT],
     );
-    if (!capacity.rowCount || !capacity.rows[0].can_add) {
-      throw new Response("В финалы можно добавить не более 20 игроков", {
+    if (!capacity.rows[0].can_add) {
+      throw new Response(`В финалы можно добавить не более ${SEASON_FINALS_PLAYER_LIMIT} игроков`, {
         status: 400,
       });
     }
-    await client.query(
-      `INSERT INTO season_finalists
-        (tournament_id, player_id, seed, note)
-       VALUES ($1, $2, $3, $4)
-       ON CONFLICT (tournament_id, player_id)
-       DO UPDATE SET seed = EXCLUDED.seed, note = EXCLUDED.note,
-         updated_at = NOW()`,
-      [
-        tournamentId,
-        player.discord_id,
-        seed,
-        textValue(body.note, "", 240) || null,
-      ],
+    await addSeasonParticipant(client, tournamentId, player.discord_id);
+    const inserted = await client.query(
+      `INSERT INTO season_finalists (tournament_id, player_id)
+       VALUES ($1, $2)
+       ON CONFLICT (tournament_id, player_id) DO NOTHING`,
+      [tournamentId, player.discord_id],
     );
+    if (inserted.rowCount) {
+      await client.query(
+        `UPDATE season_rounds SET is_visible = TRUE, updated_at = NOW()
+         WHERE id = $1 AND NOT is_visible AND status IN ('planned', 'active')`,
+        [roundId],
+      );
+    }
     return { ok: true };
   });
 }
@@ -56,6 +60,7 @@ export async function deleteSeasonFinalist(body: Record<string, unknown>) {
   const tournamentId = requiredId(body.tournamentId, "турнир");
   return transaction(async (client) => {
     const player = await resolveSeasonPlayer(client, body.playerId);
+    await lockFinalsRound(client, tournamentId);
     const removed = await client.query(
       `DELETE FROM season_finalists
        WHERE tournament_id = $1 AND player_id = $2
