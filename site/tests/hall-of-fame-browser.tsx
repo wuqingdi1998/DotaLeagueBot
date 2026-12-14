@@ -18,7 +18,9 @@ const players: HallOfFamePlayer[] = Array.from({ length: 24 }, (_, index) => ({
 }));
 
 createRoot(document.getElementById("root")!).render(
-  <section className="hall-content">
-    <HallOfFameTable players={players} tournaments={tournaments} />
-  </section>,
+  <main className="site-shell platform-shell" data-theme="dark">
+    <section className="hall-content">
+      <HallOfFameTable players={players} tournaments={tournaments} />
+    </section>
+  </main>,
 );

@@ -207,8 +207,8 @@
 }
 
 @media (max-width: 440px) {
-  .hall-medal-table {
-    --hall-head-height: 106px;
+  .hall-panel-head {
+    min-height: 106px;
   }
 
   .hall-season-tournament {

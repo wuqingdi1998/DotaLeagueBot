@@ -51,7 +51,7 @@ try {
     executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     ignoreDefaultArgs: ["--hide-scrollbars"],
   });
-  for (const [width, height] of [[1440, 900], [414, 896], [393, 852], [320, 740]]) {
+  for (const [width, height] of [[1440, 900], [450, 900], [414, 896], [393, 852], [320, 740]]) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 600 });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
