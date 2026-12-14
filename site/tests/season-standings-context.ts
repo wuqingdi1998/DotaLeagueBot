@@ -1,7 +1,9 @@
 import type { SeasonStanding } from "@/lib/season";
 import { seasonNineSlug } from "@/lib/season-standings-order";
 
-const isHistorical = new URLSearchParams(window.location.search).has("historical");
+const scenario = new URLSearchParams(window.location.search);
+const isHistorical = scenario.has("historical");
+const isOrganizer = !scenario.has("participant");
 const rows: SeasonStanding[] = Array.from({ length: 13 }, (_, index) => ({
   playerId: String(index + 1), dotaId: String(index + 1),
   nickname: index === 0 ? "ОченьДлинныйНикнеймУчастника" : `Player ${index + 1}`,
@@ -23,7 +25,8 @@ export function useTournament() {
     data: { tournament: { slug: isHistorical ? "league-season-8" : seasonNineSlug, tournament_type: "seasonal", season_activity_points_note: "Базовые очки за активность этого сезона." } },
     season: {
       data: {
-        isOrganizer: true, standings: rows, previewStandings: rows,
+        isOrganizer, standings: rows, previewStandings: rows,
+        finalists: [{ player_id: "1" }, { player_id: "13" }],
         rounds: Array.from({ length: 15 }, (_, i) => ({ id: i + 1, round_number: i + 1, round_kind: "regular", is_visible: i < 14 })),
         coolingProgress: [], penaltyEvents: [],
       },

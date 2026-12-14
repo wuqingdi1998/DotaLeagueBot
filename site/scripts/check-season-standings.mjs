@@ -42,6 +42,10 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
+    const badgeSelector = ".season-standing-finalist-badge";
+    await page.goto(`http://127.0.0.1:${server.address().port}/?participant`);
+    await page.locator(".season-standings-table").first().waitFor();
+    assert.equal(await page.locator(badgeSelector).count(), 0, "Participants never see finalist badges");
     for (const historical of [false, true]) {
       await page.goto(`http://127.0.0.1:${server.address().port}/${historical ? "?historical" : ""}`);
       const button = page.getByRole("button", { name: "Как начисляются очки", exact: true });
@@ -52,6 +56,17 @@ try {
         await Promise.all(node.getAnimations().map((animation) => animation.finished));
       });
       const table = page.locator(".season-standings-table").first();
+      const badges = page.locator(badgeSelector);
+      assert.deepEqual(await badges.allTextContents(), ["F", "F"]);
+      assert.equal(await badges.first().getAttribute("title"), "Участник финалов");
+      assert.deepEqual(await badges.evaluateAll((nodes) =>
+        nodes.map((node) => ({ player: node.closest("a").getAttribute("href"),
+          followsNickname: node.previousElementSibling?.tagName === "STRONG" }))),
+      [{ player: "/players/1", followsNickname: true }, { player: "/players/13", followsNickname: true }]);
+      const badge = await badges.first().boundingBox();
+      const nickname = await table.locator(".season-player-name-link strong").first().boundingBox();
+      assert.ok(badge.width === badge.height && badge.x >= nickname.x + nickname.width,
+        "Badge stays circular and to the right of a long nickname");
       const scroll = page.locator(".season-table-scroll").first();
       const fullWidth = await page.locator(".season-standings-panel").evaluate((node) => node.clientWidth);
       const scrollWidth = await scroll.evaluate((node) => node.clientWidth);
