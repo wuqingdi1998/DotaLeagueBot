@@ -167,17 +167,15 @@ export function SeasonLobbyBuilder({
         <div className="season-builder-optimization">
           <span>
             {isFinals
-              ? "Перетащите финалиста или выберите игрока, затем его слот."
+              ? "Автобаланс заполняет лобби из подтверждённых финалистов. Составы можно поправить вручную."
               : "Нажмите для обычного оптимального состава или наведите, чтобы выбрать другой вариант. Позиции 1–5 показаны сверху вниз."}
           </span>
           <div className="season-builder-optimization-actions">
-            {!isFinals && (
-              <SeasonLobbyOptimizationMenu
-                busy={Boolean(busyAction)}
-                disabled={round.registrations.length < SEASON_LOBBY_SIZE}
-                onOptimize={requestOptimization}
-              />
-            )}
+            <SeasonLobbyOptimizationMenu
+              busy={Boolean(busyAction)}
+              disabled={eligiblePlayers.length < SEASON_LOBBY_SIZE}
+              onOptimize={requestOptimization}
+            />
             <button
               className="secondary-button compact"
               type="button"
