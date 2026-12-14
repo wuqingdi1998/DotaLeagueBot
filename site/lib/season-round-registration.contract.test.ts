@@ -29,6 +29,9 @@ const roundPanel = source(
 const registrationSection = source(
   "../app/tournaments/[slug]/sections/SeasonRoundRegistration.tsx",
 );
+const registrationPlayer = source(
+  "../app/tournaments/[slug]/components/SeasonRegistrationPlayer.tsx",
+);
 const registrationConfirmation = source(
   "../app/tournaments/[slug]/components/SeasonRegistrationConfirmationDialog.tsx",
 );
@@ -127,8 +130,9 @@ describe("season round registration contract", () => {
       tierColumn,
     );
 
-    expect(registrationSection).toContain("registration.avatar_url");
-    expect(registrationSection).toContain("<AvatarImage");
+    expect(registrationSection).toContain("<SeasonRegistrationPlayer player={registration} />");
+    expect(registrationPlayer).toContain("source={player.avatar_url}");
+    expect(registrationPlayer).toContain("<AvatarImage");
     expect(registrationSection).not.toContain("<FiUser");
     expect(registrationSection).not.toContain(
       "Тир {registration.tier_snapshot",

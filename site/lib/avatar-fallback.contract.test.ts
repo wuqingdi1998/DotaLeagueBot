@@ -22,7 +22,7 @@ const avatarConsumers = [
   "../app/tournaments/[slug]/admin/SeasonTeamSelection.tsx",
   "../app/tournaments/[slug]/components/TournamentModals.tsx",
   "../app/tournaments/[slug]/sections/SeasonLobbyDisplay.tsx",
-  "../app/tournaments/[slug]/sections/SeasonRoundRegistration.tsx",
+  "../app/tournaments/[slug]/components/SeasonRegistrationPlayer.tsx",
   "../app/tournaments/[slug]/sections/SeasonStandingsPanel.tsx",
 ].map(source);
 

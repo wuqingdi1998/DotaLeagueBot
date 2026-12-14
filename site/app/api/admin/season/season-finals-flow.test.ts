@@ -115,3 +115,18 @@ it("opens the roster, creates two draft lobbies, and publishes only confirmed li
   await database.exec("UPDATE season_matches SET status = 'completed' WHERE id = 1");
   await expect(lobby("unpublish")).rejects.toMatchObject({ status: 409 });
 });
+
+it("still creates one regular close lobby in its configured format", async () => {
+  await database.exec(`
+    INSERT INTO tournaments VALUES (2, 'seasonal');
+    INSERT INTO season_rounds VALUES (3, 2, 'regular', 'none', 'planned', TRUE);
+    INSERT INTO close_events VALUES (1, 2, '3');
+  `);
+  await updateSeasonLobbyConfiguration({ roundId: 3, action: "create" }, null);
+  const matches = await database.query(`
+    SELECT match.best_of FROM season_matches match
+    JOIN season_lobbies lobby ON lobby.id = match.lobby_id
+    WHERE lobby.round_id = 3
+  `);
+  expect(matches.rows).toEqual([{ best_of: 3 }]);
+});
