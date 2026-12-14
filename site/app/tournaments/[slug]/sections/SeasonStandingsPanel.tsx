@@ -120,6 +120,9 @@ function StandingsTable({
   rows: SeasonStanding[];
 }) {
   const { season } = useTournament();
+  const finalistIds = new Set(
+    season.data?.isOrganizer ? season.data.finalists.map((player) => player.player_id) : [],
+  );
   const showsActivityPoints = rows.some((row) => row.hasActivityPoints);
   return (
     <HorizontalDragScroll className="season-table-scroll season-table-drag-scroll">
@@ -155,6 +158,7 @@ function StandingsTable({
                 dotaId={row.dotaId}
                 nickname={row.nickname}
                 avatarUrl={row.avatarUrl}
+                isFinalist={finalistIds.has(row.playerId)}
               />
               <td className="season-compact-column">{row.playedRounds}</td>
               <td className="season-compact-column">{row.wins}</td>
@@ -360,10 +364,12 @@ function PlayerIdentityCells({
   dotaId,
   nickname,
   avatarUrl,
+  isFinalist,
 }: {
   dotaId: string;
   nickname: string;
   avatarUrl: string | null;
+  isFinalist: boolean;
 }) {
   return (
     <>
@@ -391,6 +397,11 @@ function PlayerIdentityCells({
           showClanBadge
         >
           <strong>{nickname}</strong>
+          {isFinalist && (
+            <span className="season-standing-finalist-badge" title="Участник финалов">
+              <span aria-hidden="true">F</span>
+            </span>
+          )}
         </PlayerProfileLink>
       </td>
     </>
