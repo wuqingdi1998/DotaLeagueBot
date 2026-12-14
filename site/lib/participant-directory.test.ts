@@ -80,36 +80,28 @@ describe("hall of fame and participant directory", () => {
     );
   });
 
-  it("keeps names and medal totals fixed around a horizontal tournament strip", () => {
+  it("keeps names and medal totals fixed around one shared tournament scroller", () => {
     expect(hallTable).toContain('className="hall-player-panel"');
     expect(hallTable).toContain('className="hall-season-panel"');
     expect(hallTable).toContain('className="hall-totals-panel"');
-    expect(hallTable).toContain('className="hall-season-header-scroll"');
-    expect(hallTable).toContain('className="hall-season-body-scroll"');
-    expect(hallTable).toContain("syncSeasonScroll");
+    expect(hallTable.match(/className="hall-medal-scroll"/g)).toHaveLength(1);
+    expect(hallTable).not.toContain("onScroll=");
     expect(hallTable).toContain('className="hall-table hall-medal-table"');
     expect(seasonalHallStyles).toMatch(
-      /\.hall-medal-table\s*\{[^}]*display:\s*grid;/,
+      /\.hall-medal-grid\s*\{[^}]*display:\s*grid;/,
     );
     expect(seasonalHallStyles).not.toMatch(/(^|\n)\.hall-table\s*\{/);
     expect(hallStyles).toMatch(
-      /\.hall-season-header-scroll\s*\{[^}]*overflow-x:\s*scroll;/,
-    );
-    expect(hallStyles).toMatch(
-      /\.hall-season-body-scroll\s*\{[^}]*overflow-x:\s*auto;/,
+      /\.hall-medal-scroll\s*\{[^}]*direction:\s*rtl;[^}]*overflow-x:\s*auto;/,
     );
     expect(hallStyles).toContain(".hall-season-tournament");
     expect(hallStyles).toContain(".hall-season-medal");
     expect(hallStyles).toMatch(
-      /\.hall-season-row\s*\{[^}]*width:\s*max-content;/,
+      /\.hall-player-panel\s*\{[^}]*position:\s*sticky;[^}]*left:\s*0;/,
     );
     expect(hallStyles).toMatch(
-      /\.hall-player-row\.hall-panel-head\s*\{[^}]*padding-bottom:\s*10px;/,
+      /\.hall-totals-panel\s*\{[^}]*position:\s*sticky;[^}]*right:\s*0;/,
     );
-    expect(hallStyles).toMatch(
-      /\.hall-totals-row\.hall-panel-head\s*\{[^}]*padding-bottom:\s*10px;/,
-    );
-    expect(hallStyles).not.toContain("position: sticky");
   });
 
   it("adds the participant directory after the hall of fame in both menus", () => {
