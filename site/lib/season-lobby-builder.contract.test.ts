@@ -168,7 +168,7 @@ describe("season lobby builder contract", () => {
     expect(reserveComponent).toBeGreaterThan(lobbies);
     expect(reserve).toContain("Запас");
     expect(optimizationActions).toContain("optimizeSeasonLobbyPlayers");
-    expect(optimizationActions).toContain("registration.created_at");
+    expect(optimizationActions).toContain("ORDER BY roster.created_at, roster.player_id");
     expect(optimizationActions).toContain("reservePlayerIds");
     expect(optimizationActions).toContain("sortSeasonLobbyTeamByTier");
   });

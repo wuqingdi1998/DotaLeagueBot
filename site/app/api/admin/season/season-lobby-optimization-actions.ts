@@ -1,4 +1,6 @@
 import type { PoolClient } from "pg";
+import { SEASON_FINALS_LOBBY_COUNT } from "@/lib/season-finals";
+import { seasonPlayerTierSql } from "@/lib/season-player-tier-sql";
 import {
   EMPTY_SEASON_LOBBY_PAIR_HISTORY,
   loadSeasonLobbyPairHistory,
@@ -18,7 +20,13 @@ import {
   renameAndOrderSeasonLobbies,
 } from "./season-lobby-configuration-store";
 
-type RegistrationRow = {
+type OptimizationRound = {
+  id: number;
+  tournament_id: number;
+  round_kind: "regular" | "finals";
+};
+
+type OptimizationPlayerRow = {
   player_id: string;
   positions: string | null;
   tier_snapshot: number | null;
@@ -34,10 +42,12 @@ type AssignedPlayerRow = {
 
 export async function optimizeSeasonLobbyConfiguration(
   client: PoolClient,
-  roundId: number,
-  variant: SeasonLobbyOptimizationVariant = "optimal",
+  round: OptimizationRound,
+  variant: SeasonLobbyOptimizationVariant,
 ) {
-  const registrations = await loadOptimizationRegistrations(client, roundId);
+  const roundId = round.id;
+  const isFinals = round.round_kind === "finals";
+  const registrations = await loadOptimizationPlayers(client, round);
   if (registrations.length < SEASON_LOBBY_SIZE) {
     throw new Response(
       `Для полного лобби нужно минимум ${SEASON_LOBBY_SIZE} игроков`,
@@ -66,7 +76,8 @@ export async function optimizeSeasonLobbyConfiguration(
     ? await loadSeasonLobbyPairHistory(client, roundId)
     : EMPTY_SEASON_LOBBY_PAIR_HISTORY;
   const roleHistory = await loadSeasonLobbyRoleHistory(client, roundId, players);
-  const plan = optimizeSeasonLobbyPlayers(players, MAX_SEASON_LOBBY_COUNT, {
+  const maxLobbyCount = isFinals ? SEASON_FINALS_LOBBY_COUNT : MAX_SEASON_LOBBY_COUNT;
+  const plan = optimizeSeasonLobbyPlayers(players, maxLobbyCount, {
     pairHistory,
     roleHistory,
     variant,
@@ -83,11 +94,12 @@ export async function optimizeSeasonLobbyConfiguration(
   }
 
   await clearRoundLobbyAssignments(client, roundId);
-  const lobbies = await resizeRoundLobbies(
-    client,
-    roundId,
-    plan.lobbies.length,
-  );
+  const lobbies = isFinals
+    ? await loadSeasonLobbyReferences(client, roundId)
+    : await resizeRoundLobbies(client, roundId, plan.lobbies.length);
+  if (isFinals && lobbies.length !== SEASON_FINALS_LOBBY_COUNT) {
+    throw new Response("Для автобаланса сначала создайте оба лобби финалов", { status: 409 });
+  }
   for (const [lobbyIndex, optimizedLobby] of plan.lobbies.entries()) {
     const matchId = lobbies[lobbyIndex]?.match_id;
     if (!matchId) {
@@ -179,32 +191,32 @@ export async function sortSeasonLobbyConfigurationByTier(
 }
 
 function registrationHasTier(
-  registration: RegistrationRow,
-): registration is RegistrationRow & { tier_snapshot: number } {
-  return registration.tier_snapshot !== null;
+  player: OptimizationPlayerRow,
+): player is OptimizationPlayerRow & { tier_snapshot: number } {
+  return player.tier_snapshot !== null;
 }
 
-async function loadOptimizationRegistrations(
-  client: PoolClient,
-  roundId: number,
-) {
-  const result = await client.query<RegistrationRow>(
-    `SELECT registration.player_id::text,
-       registration.tier_snapshot::int,
-       COALESCE(NULLIF(current_player.positions, ''), player.positions)
-         AS positions
-     FROM season_round_registrations registration
-     JOIN players player ON player.discord_id = registration.player_id
+async function loadOptimizationPlayers(client: PoolClient, round: OptimizationRound) {
+  const isFinals = round.round_kind === "finals";
+  const roster = isFinals
+    ? `SELECT player_id, created_at FROM season_finalists WHERE tournament_id = $1`
+    : `SELECT player_id, created_at, tier_snapshot FROM season_round_registrations WHERE round_id = $1`;
+  const tier = isFinals ? seasonPlayerTierSql : "roster.tier_snapshot::int";
+  const result = await client.query<OptimizationPlayerRow>(
+    `WITH roster AS (${roster})
+     SELECT roster.player_id::text, ${tier} AS tier_snapshot,
+       COALESCE(NULLIF(current_player.positions, ''), player.positions) AS positions
+     FROM roster
+     JOIN players player ON player.discord_id = roster.player_id
      LEFT JOIN player_identity_members identity_member
-       ON identity_member.player_id = registration.player_id
+       ON identity_member.player_id = roster.player_id
      LEFT JOIN player_identities identity
        ON identity.id = identity_member.identity_id
      LEFT JOIN players current_player
        ON current_player.discord_id = identity.registered_player_id
       AND current_player.is_archived = FALSE
-     WHERE registration.round_id = $1
-     ORDER BY registration.created_at, registration.player_id`,
-    [roundId],
+     ORDER BY roster.created_at, roster.player_id`,
+    [isFinals ? round.tournament_id : round.id],
   );
   return result.rows;
 }

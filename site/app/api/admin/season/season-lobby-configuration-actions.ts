@@ -367,8 +367,8 @@ export async function updateSeasonLobbyConfiguration(
     const round = await lockRoundConfiguration(client, roundId);
     const status = round.lobby_configuration_status;
 
-    if (round.round_kind === "finals" && ["add", "remove", "optimize"].includes(action)) {
-      throw new Response("В финалах два лобби с ручным распределением игроков", { status: 409 });
+    if (round.round_kind === "finals" && (action === "add" || action === "remove")) {
+      throw new Response("В финалах всегда два лобби", { status: 409 });
     }
 
     if (action === "create") {
@@ -393,11 +393,8 @@ export async function updateSeasonLobbyConfiguration(
       if (action === "remove") await removeLobby(client, roundId);
       if (action === "assign") await assignPlayer(client, round, body);
       if (action === "optimize" && optimizationVariant) {
-        await optimizeSeasonLobbyConfiguration(
-          client,
-          roundId,
-          optimizationVariant,
-        );
+        await optimizeSeasonLobbyConfiguration(client, round, optimizationVariant);
+        if (round.round_kind === "finals") await clearUnassignedFinalsHosts(client, roundId);
       }
       if (action === "sortTier") {
         await sortSeasonLobbyConfigurationByTier(client, roundId);
