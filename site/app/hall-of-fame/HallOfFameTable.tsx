@@ -64,59 +64,59 @@ export function HallOfFameTable({
         aria-label="Медальный зачёт"
         style={{ "--hall-season-count": tournaments.length } as CSSProperties}
       >
-        <div
-          className="hall-medal-scroll"
-          role="region"
-          aria-label="Прокрутка сезонных турниров"
-          tabIndex={0}
-        >
-          <div className="hall-medal-grid">
-            <div className="hall-player-panel">
-              <div className="hall-player-row hall-panel-head hall-head">
-                <span>Место</span>
-                <span>Игрок</span>
-              </div>
-              {visiblePlayers.map(({ player, rank }) => {
-                const playerContent = (
-                  <>
-                    <strong>{rank}</strong>
-                    <span className="hall-player">
-                      <AvatarImage
-                        source={player.avatarUrl}
-                        alt=""
-                        width={46}
-                        height={46}
-                        unoptimized
-                        fallback={
-                          <i>{player.nickname.slice(0, 1).toUpperCase()}</i>
-                        }
-                      />
-                      <b>
-                        {player.nickname}
-                        <OctoberClanBadge dotaId={player.dotaId} />
-                      </b>
-                    </span>
-                  </>
-                );
-                return player.isArchive || !player.dotaId ? (
-                  <div
-                    className="hall-player-row hall-panel-row hall-archive-row"
-                    key={player.identityId}
-                  >
-                    {playerContent}
-                  </div>
-                ) : (
-                  <Link
-                    className="hall-player-row hall-panel-row"
-                    href={`/players/${player.dotaId}`}
-                    key={player.identityId}
-                  >
-                    {playerContent}
-                  </Link>
-                );
-              })}
+        <div className="hall-medal-grid">
+          <div className="hall-player-panel">
+            <div className="hall-player-row hall-panel-head hall-head">
+              <span>Место</span>
+              <span>Игрок</span>
             </div>
+            {visiblePlayers.map(({ player, rank }) => {
+              const playerContent = (
+                <>
+                  <strong>{rank}</strong>
+                  <span className="hall-player">
+                    <AvatarImage
+                      source={player.avatarUrl}
+                      alt=""
+                      width={46}
+                      height={46}
+                      unoptimized
+                      fallback={
+                        <i>{player.nickname.slice(0, 1).toUpperCase()}</i>
+                      }
+                    />
+                    <b>
+                      {player.nickname}
+                      <OctoberClanBadge dotaId={player.dotaId} />
+                    </b>
+                  </span>
+                </>
+              );
+              return player.isArchive || !player.dotaId ? (
+                <div
+                  className="hall-player-row hall-panel-row hall-archive-row"
+                  key={player.identityId}
+                >
+                  {playerContent}
+                </div>
+              ) : (
+                <Link
+                  className="hall-player-row hall-panel-row"
+                  href={`/players/${player.dotaId}`}
+                  key={player.identityId}
+                >
+                  {playerContent}
+                </Link>
+              );
+            })}
+          </div>
 
+          <div
+            className="hall-medal-scroll"
+            role="region"
+            aria-label="Прокрутка сезонных турниров"
+            tabIndex={0}
+          >
             <div className="hall-season-panel">
               <div className="hall-season-row hall-panel-head hall-head">
                 {tournaments.map((tournament) => (
@@ -151,36 +151,36 @@ export function HallOfFameTable({
                 </div>
               ))}
             </div>
+          </div>
 
-            <div className="hall-totals-panel">
-              <div className="hall-totals-row hall-panel-head hall-head">
-                <span className="hall-medal-heading gold">
-                  <FaMedal aria-hidden="true" />
-                  <b>Золото</b>
+          <div className="hall-totals-panel">
+            <div className="hall-totals-row hall-panel-head hall-head">
+              <span className="hall-medal-heading gold">
+                <FaMedal aria-hidden="true" />
+                <b>Золото</b>
+              </span>
+              <span className="hall-medal-heading silver">
+                <FaMedal aria-hidden="true" />
+                <b>Серебро</b>
+              </span>
+              <span className="hall-medal-heading bronze">
+                <FaMedal aria-hidden="true" />
+                <b>Бронза</b>
+              </span>
+            </div>
+            {visiblePlayers.map(({ player }) => (
+              <div className="hall-totals-row hall-panel-row" key={player.identityId}>
+                <span className="hall-medal gold">
+                  <FaMedal aria-hidden="true" /> {player.medals.gold}
                 </span>
-                <span className="hall-medal-heading silver">
-                  <FaMedal aria-hidden="true" />
-                  <b>Серебро</b>
+                <span className="hall-medal silver">
+                  <FaMedal aria-hidden="true" /> {player.medals.silver}
                 </span>
-                <span className="hall-medal-heading bronze">
-                  <FaMedal aria-hidden="true" />
-                  <b>Бронза</b>
+                <span className="hall-medal bronze">
+                  <FaMedal aria-hidden="true" /> {player.medals.bronze}
                 </span>
               </div>
-              {visiblePlayers.map(({ player }) => (
-                <div className="hall-totals-row hall-panel-row" key={player.identityId}>
-                  <span className="hall-medal gold">
-                    <FaMedal aria-hidden="true" /> {player.medals.gold}
-                  </span>
-                  <span className="hall-medal silver">
-                    <FaMedal aria-hidden="true" /> {player.medals.silver}
-                  </span>
-                  <span className="hall-medal bronze">
-                    <FaMedal aria-hidden="true" /> {player.medals.bronze}
-                  </span>
-                </div>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
 

@@ -6,13 +6,21 @@
   --hall-silver-column: 88px;
   --hall-bronze-column: 96px;
   --hall-totals-width: 320px;
-  --hall-player-width: max(300px, (100cqw - var(--hall-totals-width)) / 3);
+  --hall-player-width: clamp(260px, 20.5cqw, 380px);
   --hall-season-viewport: calc(100cqw - var(--hall-player-width) - var(--hall-totals-width));
+  --hall-heading-height: var(--hall-narrow-heading-height, var(--hall-head-height));
   container-type: inline-size;
 }
 
+.hall-medal-grid {
+  display: grid;
+  grid-template-columns: var(--hall-player-width) minmax(0, 1fr) var(--hall-totals-width);
+}
+
 .hall-medal-scroll {
-  /* Start at the latest tournament and keep the native scrollbar above the table. */
+  /* Start at the latest tournament with a native scrollbar inside this panel. */
+  min-width: 0;
+  align-self: start;
   direction: rtl;
   overflow-x: auto;
   overflow-y: hidden;
@@ -20,36 +28,30 @@
   transform: scaleY(-1);
 }
 
-.hall-medal-grid {
+.hall-season-panel {
   direction: ltr;
-  display: grid;
-  grid-template-columns:
-    var(--hall-player-width)
-    max(var(--hall-season-viewport), var(--hall-season-count) * var(--hall-season-column))
-    var(--hall-totals-width);
   width: max-content;
+  min-width: 100%;
+  background: var(--surface);
   transform: scaleY(-1);
 }
 
 .hall-player-panel,
-.hall-season-panel,
 .hall-totals-panel {
+  /* Keep data rows level across panels even if the native scrollbar takes up space. */
+  display: grid;
+  grid-template-rows: minmax(var(--hall-heading-height), 1fr);
+  grid-auto-rows: var(--hall-row-height);
   min-width: 0;
 }
 
 .hall-player-panel {
-  position: sticky;
-  left: 0;
-  z-index: 1;
   border-right: 1px solid var(--line);
   background: var(--surface);
   box-shadow: 12px 0 14px -14px rgba(9, 45, 68, 0.52);
 }
 
 .hall-totals-panel {
-  position: sticky;
-  right: 0;
-  z-index: 1;
   border-left: 1px solid var(--line);
   background: var(--surface);
   box-shadow: -12px 0 14px -14px rgba(9, 45, 68, 0.52);
@@ -69,8 +71,9 @@
 }
 
 .hall-panel-head {
-  height: var(--hall-head-height);
-  min-height: var(--hall-head-height);
+  height: var(--hall-heading-height);
+  min-height: var(--hall-heading-height);
+  align-self: end;
 }
 
 .hall-player-row {
@@ -97,10 +100,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.hall-season-panel {
-  background: var(--surface);
 }
 
 .hall-season-row {
@@ -207,8 +206,8 @@
 }
 
 @media (max-width: 440px) {
-  .hall-panel-head {
-    min-height: 106px;
+  .hall-medal-table {
+    --hall-narrow-heading-height: 106px;
   }
 
   .hall-season-tournament {

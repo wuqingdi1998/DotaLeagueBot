@@ -96,11 +96,8 @@ describe("hall of fame and participant directory", () => {
     );
     expect(hallStyles).toContain(".hall-season-tournament");
     expect(hallStyles).toContain(".hall-season-medal");
-    expect(hallStyles).toMatch(
-      /\.hall-player-panel\s*\{[^}]*position:\s*sticky;[^}]*left:\s*0;/,
-    );
-    expect(hallStyles).toMatch(
-      /\.hall-totals-panel\s*\{[^}]*position:\s*sticky;[^}]*right:\s*0;/,
+    expect(hallTable).toMatch(
+      /className="hall-medal-grid"[\s\S]*?className="hall-player-panel"[\s\S]*?className="hall-medal-scroll"[\s\S]*?className="hall-season-panel"[\s\S]*?className="hall-totals-panel"/,
     );
   });
 
