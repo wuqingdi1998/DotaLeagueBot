@@ -21,7 +21,7 @@ const roundTabStrip = source(
   "../app/tournaments/[slug]/components/SeasonRoundTabStrip.tsx",
 );
 const horizontalDragScroll = source(
-  "../app/tournaments/[slug]/components/HorizontalDragScroll.tsx",
+  "../app/components/HorizontalDragScroll.tsx",
 );
 const standings = source(
   "../app/tournaments/[slug]/sections/SeasonStandingsPanel.tsx",

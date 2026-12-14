@@ -3,6 +3,7 @@
 import {
   useRef,
   useState,
+  type ComponentPropsWithoutRef,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
@@ -16,13 +17,27 @@ type DragState = {
   hasMoved: boolean;
 };
 
-export function HorizontalDragScroll({ children }: { children: ReactNode }) {
+type HorizontalDragScrollProps = Pick<
+  ComponentPropsWithoutRef<"div">,
+  "aria-label" | "role" | "tabIndex" | "onScroll"
+> & { children: ReactNode; className: string };
+
+export function HorizontalDragScroll({
+  children,
+  className,
+  ...props
+}: HorizontalDragScrollProps) {
   const dragStateRef = useRef<DragState | null>(null);
   const suppressClickRef = useRef(false);
   const [isDragging, setIsDragging] = useState(false);
 
   const startDragging = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "touch" || event.button !== 0) return;
+    if (
+      event.pointerType === "touch" ||
+      event.button !== 0 ||
+      event.target === event.currentTarget ||
+      event.currentTarget.scrollWidth <= event.currentTarget.clientWidth
+    ) return;
     dragStateRef.current = {
       pointerId: event.pointerId,
       startScrollLeft: event.currentTarget.scrollLeft,
@@ -35,8 +50,8 @@ export function HorizontalDragScroll({ children }: { children: ReactNode }) {
     const dragState = dragStateRef.current;
     if (!dragState || dragState.pointerId !== event.pointerId) return;
     const movement = event.clientX - dragState.startX;
-    if (Math.abs(movement) < dragThreshold) return;
     if (!dragState.hasMoved) {
+      if (Math.abs(movement) < dragThreshold) return;
       dragState.hasMoved = true;
       event.currentTarget.setPointerCapture(event.pointerId);
       setIsDragging(true);
@@ -61,9 +76,8 @@ export function HorizontalDragScroll({ children }: { children: ReactNode }) {
 
   return (
     <div
-      className={`season-table-scroll season-table-drag-scroll${
-        isDragging ? " is-dragging" : ""
-      }`}
+      {...props}
+      className={isDragging ? `${className} is-dragging` : className}
       onPointerDown={startDragging}
       onPointerMove={continueDragging}
       onPointerUp={stopDragging}

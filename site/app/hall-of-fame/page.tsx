@@ -24,7 +24,7 @@ export default async function HallOfFamePage() {
         </p>
       </section>
 
-      <section className="hall-content">
+      <section className="hall-content hall-of-fame-content">
         <HallOfFameTable
           players={hallOfFame.players}
           tournaments={hallOfFame.tournaments}

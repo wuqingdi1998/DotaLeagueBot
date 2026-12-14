@@ -82,10 +82,9 @@ describe("hall of fame and participant directory", () => {
 
   it("keeps names and medal totals fixed around one shared tournament scroller", () => {
     expect(hallTable).toContain('className="hall-player-panel"');
-    expect(hallTable).toContain('className="hall-season-panel"');
     expect(hallTable).toContain('className="hall-totals-panel"');
     expect(hallTable.match(/className="hall-medal-scroll"/g)).toHaveLength(1);
-    expect(hallTable).not.toContain("onScroll=");
+    expect(hallTable).toContain("onScroll={syncTournamentHeading}");
     expect(hallTable).toContain('className="hall-table hall-medal-table"');
     expect(seasonalHallStyles).toMatch(
       /\.hall-medal-grid\s*\{[^}]*display:\s*grid;/,
@@ -97,8 +96,9 @@ describe("hall of fame and participant directory", () => {
     expect(hallStyles).toContain(".hall-season-tournament");
     expect(hallStyles).toContain(".hall-season-medal");
     expect(hallTable).toMatch(
-      /className="hall-medal-grid"[\s\S]*?className="hall-player-panel"[\s\S]*?className="hall-medal-scroll"[\s\S]*?className="hall-season-panel"[\s\S]*?className="hall-totals-panel"/,
+      /className="hall-medal-grid"[\s\S]*?className="hall-player-panel"[\s\S]*?className="hall-medal-scroll"[\s\S]*?className="hall-season-track hall-season-panel"[\s\S]*?className="hall-totals-panel"/,
     );
+    expect(hallStyles).toMatch(/\.hall-sticky-head\s*\{[^}]*position:\s*sticky;/);
   });
 
   it("adds the participant directory after the hall of fame in both menus", () => {
