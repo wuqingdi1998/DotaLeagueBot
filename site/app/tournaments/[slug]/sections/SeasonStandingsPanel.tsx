@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AvatarImage } from "@/app/components/AvatarImage";
+import { HorizontalDragScroll } from "@/app/components/HorizontalDragScroll";
 import { PlayerProfileLink } from "@/app/components/PlayerProfileLink";
 import type { SeasonStanding } from "@/lib/season";
 import { seasonCoolingRoundLimit } from "@/lib/season-cooling";
@@ -17,7 +18,6 @@ import type {
   SeasonPenaltyEvent,
   SeasonRound,
 } from "../model/season-types";
-import { HorizontalDragScroll } from "../components/HorizontalDragScroll";
 import { SeasonCoolingCell, SeasonCoolingHeader } from "../components/SeasonCoolingColumn";
 import { SeasonStandingsInfo } from "../components/SeasonStandingsInfo";
 
@@ -122,7 +122,7 @@ function StandingsTable({
   const { season } = useTournament();
   const showsActivityPoints = rows.some((row) => row.hasActivityPoints);
   return (
-    <HorizontalDragScroll>
+    <HorizontalDragScroll className="season-table-scroll season-table-drag-scroll">
       <table className="season-standings-table">
         <thead>
           <tr>
