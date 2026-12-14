@@ -2,6 +2,8 @@
 
 import { useMemo } from "react";
 import dynamic from "next/dynamic";
+import { SEASON_FINALS_LOBBY_COUNT } from "@/lib/season-finals";
+import { SeasonFinalistList } from "./SeasonFinalistList";
 import { useTournament } from "../hooks/TournamentContext";
 import { formatDayMonth, formatTime } from "../model/formatters";
 import {
@@ -67,8 +69,18 @@ export function SeasonRoundPanel() {
 
   const isRegularRound = round.round_kind === "regular";
   const isOrganizer = season.data.isOrganizer;
-  const showPublicLobbies =
-    !isRegularRound || round.lobby_configuration_status === "published";
+  const showPublicLobbies = round.lobby_configuration_status === "published";
+  const finalsWithPublishedLobbies = {
+    ...round,
+    lobbies: round.lobbies.flatMap((lobby) => {
+      const matches = lobby.matches.filter((match) =>
+        match.status === "published" || match.status === "completed");
+      return matches.length ? [{ ...lobby, matches }] : [];
+    }),
+  };
+  const hasFinalResults = round.played_match_count >= SEASON_FINALS_LOBBY_COUNT;
+  const canBuildFinalLobbies = !hasFinalResults && round.status !== "cancelled" &&
+    (round.lobby_configuration_status !== "none" || !round.lobbies.length);
 
   return (
     <div className="tab-panel season-round-panel">
@@ -111,17 +123,20 @@ export function SeasonRoundPanel() {
 
       {!isRegularRound && (
         <>
-          <SeasonFinalistsSummary round={round} />
+          {hasFinalResults ? (
+            <SeasonFinalistsSummary round={round} />
+          ) : (
+            <SeasonFinalistList
+              finalists={season.data.finalists}
+              standings={season.data.standings}
+            />
+          )}
           <SeasonLobbyList
-            round={round}
+            round={finalsWithPublishedLobbies}
             isArchived={data.tournament.status === "archived"}
             viewerPlayerId={data.user?.discordId ?? null}
             lobbyFooter={(lobby) =>
-              lobby.matches.some((match) =>
-                ["published", "completed"].includes(match.status),
-              ) ? (
-                isOrganizer ? <SeasonPublishedLobbyTools lobby={lobby} /> : null
-              ) : null
+              isOrganizer ? <SeasonPublishedLobbyTools lobby={lobby} /> : null
             }
             participantAction={(match, player) => (
               isOrganizer ? (
@@ -129,6 +144,7 @@ export function SeasonRoundPanel() {
               ) : null
             )}
           />
+          {isOrganizer && canBuildFinalLobbies && <SeasonLobbyBuilder round={round} />}
         </>
       )}
     </div>

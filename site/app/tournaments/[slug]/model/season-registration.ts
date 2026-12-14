@@ -19,8 +19,10 @@ const nicknameCollator = new Intl.Collator("ru", {
   sensitivity: "base",
 });
 
-export function sortSeasonRegistrations(
-  registrations: SeasonRoundRegistration[],
+export function sortSeasonRegistrations<
+  Player extends Pick<SeasonRoundRegistration, "nickname" | "tier_snapshot" | "created_at">,
+>(
+  registrations: Player[],
   sort: SeasonRegistrationSort,
   direction: SeasonRegistrationDirection,
 ) {

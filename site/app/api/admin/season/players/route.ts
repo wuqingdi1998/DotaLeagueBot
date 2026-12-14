@@ -1,5 +1,6 @@
 import { requireAdmin, responseFromAuthError } from "@/lib/auth";
 import { query } from "@/lib/db";
+import { seasonPlayerTierSql } from "@/lib/season-player-tier-sql";
 
 export async function GET(request: Request) {
   try {
@@ -15,15 +16,8 @@ export async function GET(request: Request) {
     }>(
       `SELECT discord_id::text, steam_id32::text AS dota_id,
          ingame_name AS nickname,
-         COALESCE(
-           NULLIF(internal_rating, 0),
-           CASE
-             WHEN rank_tier >= 10 THEN rank_tier / 10
-             WHEN rank_tier > 0 THEN rank_tier
-             ELSE NULL
-           END
-         )::int AS tier
-       FROM players
+         ${seasonPlayerTierSql} AS tier
+       FROM players player
        WHERE is_archived = FALSE
          AND (
            ingame_name ILIKE '%' || $1 || '%'

@@ -59,7 +59,12 @@ export async function GET(request: Request) {
   const visibility = isOrganizer ? "" : "AND round.is_visible = TRUE";
   const lobbyVisibility = isOrganizer
     ? ""
-    : "AND (round.round_kind = 'finals' OR round.lobby_configuration_status = 'published')";
+    : `AND (round.lobby_configuration_status = 'published' OR
+        (round.round_kind = 'finals' AND EXISTS (
+          SELECT 1 FROM season_matches published_match
+          WHERE published_match.lobby_id = lobby.id
+            AND published_match.status IN ('published', 'completed')
+        )))`;
   const matchVisibility = isOrganizer
     ? ""
     : `AND (

@@ -424,3 +424,61 @@
     grid-column: auto;
   }
 }
+
+.season-finalist-table {
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.season-finalist-table :is(th, td) {
+  overflow-wrap: anywhere;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.season-finalist-table :is(th, td):first-child {
+  padding-left: 12px;
+  text-align: left;
+  width: 42%;
+}
+
+.season-finalist-table th:nth-child(2) {
+  width: 16%;
+}
+
+.season-finalist-table th:nth-child(3) {
+  width: 19%;
+}
+
+.season-finalist-table th {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.season-finalist-table .season-registration-player a {
+  white-space: normal;
+}
+
+.season-finalist-table .season-registration-tier {
+  display: inline-flex;
+}
+
+.season-finalist-table td {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.season-finalist-table td:first-child {
+  border-radius: var(--site-corner) 0 0 var(--site-corner);
+}
+
+.season-finalist-table td:last-child {
+  border-radius: 0 var(--site-corner) var(--site-corner) 0;
+}
+
+@media (max-width: 380px) {
+  .season-finalist-table .season-registration-player-avatar {
+    display: none;
+  }
+}

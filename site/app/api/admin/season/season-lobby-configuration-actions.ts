@@ -1,6 +1,9 @@
 import type { PoolClient } from "pg";
 import { transaction } from "@/lib/db";
 import { removeUnstartedSeasonLobbyPlayer } from "@/lib/season-lobby-registration-cleanup";
+import { SEASON_FINALS_LOBBY_COUNT } from "@/lib/season-finals";
+import { seasonPlayerTierSql } from "@/lib/season-player-tier-sql";
+import { setFinalsLobbyPublication } from "./season-finals-lobby-publication";
 import { isSeasonPlayerDatabaseId } from "@/lib/season";
 import {
   planSeasonLobbySlotDrop,
@@ -50,6 +53,7 @@ type RoundConfiguration = {
   lobby_configuration_status: ConfigurationStatus;
   is_close: boolean;
   best_of: number;
+  status: string;
 };
 
 type ParticipantAssignment = {
@@ -62,10 +66,11 @@ type ParticipantAssignment = {
 
 async function lockRoundConfiguration(client: PoolClient, roundId: number) {
   const result = await client.query<RoundConfiguration>(
-    `SELECT round.id::int, round.tournament_id::int, round.round_kind,
+    `SELECT round.id::int, round.tournament_id::int, round.round_kind, round.status,
        round.lobby_configuration_status,
        (event.id IS NOT NULL) AS is_close,
-       CASE WHEN event.series IN ('1', '2', '3') THEN event.series::int ELSE 2 END AS best_of
+       CASE WHEN round.round_kind = 'finals' THEN 1
+         WHEN event.series IN ('1', '2', '3') THEN event.series::int ELSE 2 END AS best_of
      FROM season_rounds round
      JOIN tournaments tournament ON tournament.id = round.tournament_id
      LEFT JOIN close_events event ON event.tournament_id = tournament.id
@@ -75,10 +80,8 @@ async function lockRoundConfiguration(client: PoolClient, roundId: number) {
   );
   const round = result.rows[0];
   if (!round) throw new Response("Тур не найден", { status: 404 });
-  if (round.round_kind !== "regular") {
-    throw new Response("Конструктор доступен только в обычном туре сезона", {
-      status: 400,
-    });
+  if (round.round_kind === "finals" && ["completed", "cancelled"].includes(round.status)) {
+    throw new Response("Финальный этап закрыт для изменений", { status: 409 });
   }
   return round;
 }
@@ -88,10 +91,10 @@ async function createConfiguration(client: PoolClient, round: RoundConfiguration
   if (existing.length) {
     throw new Response("В этом туре уже есть лобби", { status: 409 });
   }
-  const names = seasonLobbyNames(round.is_close ? 1 : 2);
-  await insertSeasonLobby(client, round.id, names[0], 1, round.best_of);
-  if (!round.is_close) {
-    await insertSeasonLobby(client, round.id, names[1], 2, round.best_of);
+  const lobbyCount = round.round_kind === "finals" ? SEASON_FINALS_LOBBY_COUNT :
+    round.is_close ? 1 : 2;
+  for (const [index, name] of seasonLobbyNames(lobbyCount).entries()) {
+    await insertSeasonLobby(client, round.id, name, index + 1, round.best_of);
   }
   await client.query(
     `UPDATE season_rounds
@@ -137,25 +140,37 @@ async function removeLobby(client: PoolClient, roundId: number) {
 
 async function assignPlayer(
   client: PoolClient,
-  roundId: number,
+  round: RoundConfiguration,
   body: Record<string, unknown>,
 ) {
+  const roundId = round.id;
+  const isFinals = round.round_kind === "finals";
   const playerId = String(body.playerId ?? "").trim();
   if (!isSeasonPlayerDatabaseId(playerId)) {
     throw new Response("Некорректно выбран игрок", { status: 400 });
   }
   if (body.matchId === null || body.matchId === undefined) {
-    await removeUnstartedSeasonLobbyPlayer(client, roundId, playerId);
+    if (isFinals) {
+      await deletePlayerAssignment(client, roundId, playerId);
+      await clearUnassignedFinalsHosts(client, roundId);
+    } else {
+      await removeUnstartedSeasonLobbyPlayer(client, roundId, playerId);
+    }
     return;
   }
-  const registration = await client.query<{ tier_snapshot: number }>(
-    `SELECT tier_snapshot::int
-     FROM season_round_registrations
-     WHERE round_id = $1 AND player_id = $2`,
-    [roundId, playerId],
+  const registration = await client.query<{ tier_snapshot: number | null }>(
+    isFinals
+      ? `SELECT ${seasonPlayerTierSql} AS tier_snapshot
+         FROM season_finalists finalist
+         JOIN players player ON player.discord_id = finalist.player_id
+         WHERE finalist.tournament_id = $1 AND finalist.player_id = $2`
+      : `SELECT tier_snapshot::int FROM season_round_registrations
+         WHERE round_id = $1 AND player_id = $2`,
+    [isFinals ? round.tournament_id : roundId, playerId],
   );
-  if (!registration.rowCount || registration.rows[0].tier_snapshot === null) {
-    throw new Response("Игрок не зарегистрирован на этот тур", { status: 400 });
+  if (!registration.rowCount || (!isFinals && registration.rows[0].tier_snapshot === null)) {
+    throw new Response(isFinals ? "Игрок не подтверждён для финалов" :
+      "Игрок не зарегистрирован на этот тур", { status: 400 });
   }
 
   const sourceResult = await client.query<ParticipantAssignment>(
@@ -244,6 +259,20 @@ async function assignPlayer(
       ],
     );
   }
+  if (isFinals) await clearUnassignedFinalsHosts(client, roundId);
+}
+
+async function clearUnassignedFinalsHosts(client: PoolClient, roundId: number) {
+  await client.query(
+    `UPDATE season_matches match SET host_player_id = NULL
+     FROM season_lobbies lobby
+     WHERE lobby.id = match.lobby_id AND lobby.round_id = $1
+       AND match.host_player_id IS NOT NULL AND NOT EXISTS (
+         SELECT 1 FROM season_match_participants participant
+         WHERE participant.match_id = match.id AND participant.player_id = match.host_player_id
+       )`,
+    [roundId],
+  );
 }
 
 async function deletePlayerAssignment(
@@ -338,6 +367,10 @@ export async function updateSeasonLobbyConfiguration(
     const round = await lockRoundConfiguration(client, roundId);
     const status = round.lobby_configuration_status;
 
+    if (round.round_kind === "finals" && ["add", "remove", "optimize"].includes(action)) {
+      throw new Response("В финалах два лобби с ручным распределением игроков", { status: 409 });
+    }
+
     if (action === "create") {
       if (status !== "none") {
         throw new Response("Конструктор лобби уже создан", { status: 409 });
@@ -358,7 +391,7 @@ export async function updateSeasonLobbyConfiguration(
       }
       if (action === "add") await addLobby(client, roundId);
       if (action === "remove") await removeLobby(client, roundId);
-      if (action === "assign") await assignPlayer(client, roundId, body);
+      if (action === "assign") await assignPlayer(client, round, body);
       if (action === "optimize" && optimizationVariant) {
         await optimizeSeasonLobbyConfiguration(
           client,
@@ -399,6 +432,7 @@ export async function updateSeasonLobbyConfiguration(
           status: 409,
         });
       }
+      if (round.round_kind === "finals") await setFinalsLobbyPublication(client, roundId, true);
       await setConfigurationStatus(client, roundId, "published");
       await queueSeasonLobbyPublishedAnnouncement(client, roundId);
       await syncSeasonRoundLobbyNotifications(client, roundId);
@@ -406,6 +440,7 @@ export async function updateSeasonLobbyConfiguration(
       if (status !== "published") {
         throw new Response("Лобби сейчас не опубликованы", { status: 409 });
       }
+      if (round.round_kind === "finals") await setFinalsLobbyPublication(client, roundId, false);
       await setConfigurationStatus(client, roundId, "locked");
       await syncSeasonRoundLobbyNotifications(client, roundId);
     }

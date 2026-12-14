@@ -31,7 +31,7 @@ export async function setSeasonLobbyHost(
              AND round.lobby_configuration_status IN ('locked', 'published'))
            OR
            (round.round_kind = 'finals'
-             AND match.status = 'published')
+             AND (round.lobby_configuration_status = 'locked' OR match.status = 'published'))
          )
        FOR UPDATE OF match`,
       [matchId],

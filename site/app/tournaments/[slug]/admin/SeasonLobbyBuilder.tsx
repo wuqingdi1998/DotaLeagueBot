@@ -39,6 +39,7 @@ export function SeasonLobbyBuilder({
   const { season } = useTournament();
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
   const [busyAction, setBusyAction] = useState("");
+  const isFinals = round.round_kind === "finals";
   const assignedPlayerIds = useMemo(
     () =>
       new Set(
@@ -50,7 +51,8 @@ export function SeasonLobbyBuilder({
       ),
     [round.lobbies],
   );
-  const unassignedRegistrations = round.registrations.filter(
+  const eligiblePlayers = isFinals ? season.data?.finalists ?? [] : round.registrations;
+  const unassignedRegistrations = eligiblePlayers.filter(
     (registration) => !assignedPlayerIds.has(registration.player_id),
   );
   const standingsByPlayerId = useMemo(
@@ -64,8 +66,8 @@ export function SeasonLobbyBuilder({
   );
   const editorTitle = singleLobby
     ? "Редактор лобби клоза"
-    : "Редактор лобби этого тура";
-  if (!season.data?.isOrganizer || round.round_kind !== "regular") return null;
+    : isFinals ? "Редактор лобби финалов" : "Редактор лобби этого тура";
+  if (!season.data?.isOrganizer) return null;
 
   async function mutate(action: string, extra: Record<string, unknown> = {}) {
     if (busyAction) return;
@@ -164,15 +166,18 @@ export function SeasonLobbyBuilder({
       {isEditing && (
         <div className="season-builder-optimization">
           <span>
-            Нажмите для обычного оптимального состава или наведите, чтобы
-            выбрать другой вариант. Позиции 1–5 показаны сверху вниз.
+            {isFinals
+              ? "Перетащите финалиста или выберите игрока, затем его слот."
+              : "Нажмите для обычного оптимального состава или наведите, чтобы выбрать другой вариант. Позиции 1–5 показаны сверху вниз."}
           </span>
           <div className="season-builder-optimization-actions">
-            <SeasonLobbyOptimizationMenu
-              busy={Boolean(busyAction)}
-              disabled={round.registrations.length < SEASON_LOBBY_SIZE}
-              onOptimize={requestOptimization}
-            />
+            {!isFinals && (
+              <SeasonLobbyOptimizationMenu
+                busy={Boolean(busyAction)}
+                disabled={round.registrations.length < SEASON_LOBBY_SIZE}
+                onOptimize={requestOptimization}
+              />
+            )}
             <button
               className="secondary-button compact"
               type="button"
@@ -208,6 +213,7 @@ export function SeasonLobbyBuilder({
       <SeasonLobbyReserve
         busy={Boolean(busyAction)}
         isEditing={isEditing}
+        isFinals={isFinals}
         onSelect={setSelectedPlayerId}
         registrations={unassignedRegistrations}
         selectedPlayerId={selectedPlayerId}
@@ -216,7 +222,7 @@ export function SeasonLobbyBuilder({
       <div className="season-builder-actions">
         {isEditing && (
           <>
-            {!singleLobby && (
+            {!singleLobby && !isFinals && (
               <>
                 <button
                   className="secondary-button"
