@@ -5,9 +5,30 @@
   --hall-gold-column: 88px;
   --hall-silver-column: 88px;
   --hall-bronze-column: 96px;
+  --hall-totals-width: 320px;
+  --hall-player-width: max(300px, (100cqw - var(--hall-totals-width)) / 3);
+  --hall-season-viewport: calc(100cqw - var(--hall-player-width) - var(--hall-totals-width));
+  container-type: inline-size;
+}
+
+.hall-medal-scroll {
+  /* Start at the latest tournament and keep the native scrollbar above the table. */
+  direction: rtl;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  transform: scaleY(-1);
+}
+
+.hall-medal-grid {
+  direction: ltr;
   display: grid;
-  grid-template-columns: minmax(300px, 1fr) minmax(260px, 2fr) 320px;
-  overflow: hidden;
+  grid-template-columns:
+    var(--hall-player-width)
+    max(var(--hall-season-viewport), var(--hall-season-count) * var(--hall-season-column))
+    var(--hall-totals-width);
+  width: max-content;
+  transform: scaleY(-1);
 }
 
 .hall-player-panel,
@@ -17,6 +38,8 @@
 }
 
 .hall-player-panel {
+  position: sticky;
+  left: 0;
   z-index: 1;
   border-right: 1px solid var(--line);
   background: var(--surface);
@@ -24,6 +47,8 @@
 }
 
 .hall-totals-panel {
+  position: sticky;
+  right: 0;
   z-index: 1;
   border-left: 1px solid var(--line);
   background: var(--surface);
@@ -64,10 +89,6 @@
   text-align: left;
 }
 
-.hall-player-row.hall-panel-head {
-  padding-bottom: 10px;
-}
-
 .hall-player-row .hall-player {
   min-width: 0;
 }
@@ -82,37 +103,11 @@
   background: var(--surface);
 }
 
-.hall-season-header-scroll,
-.hall-season-body-scroll {
-  min-width: 0;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-}
-
-.hall-season-header-scroll {
-  height: var(--hall-head-height);
-  overflow-x: scroll;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface-soft);
-}
-
-.hall-season-body-scroll {
-  overflow-x: auto;
-}
-
 .hall-season-row {
-  width: max-content;
-  min-width: 100%;
   grid-template-columns: repeat(
     var(--hall-season-count),
     var(--hall-season-column)
   );
-}
-
-.hall-season-header-scroll .hall-panel-head {
-  height: 100%;
-  min-height: 0;
-  border-bottom: 0;
 }
 
 .hall-season-tournament {
@@ -164,14 +159,6 @@
   padding: 0 16px;
 }
 
-.hall-totals-row.hall-panel-head {
-  padding-bottom: 10px;
-}
-
-.hall-empty {
-  grid-column: 1 / -1;
-}
-
 @media (max-width: 900px) {
   .hall-medal-table {
     --hall-head-height: 78px;
@@ -180,7 +167,8 @@
     --hall-gold-column: 44px;
     --hall-silver-column: 44px;
     --hall-bronze-column: 44px;
-    grid-template-columns: 252px minmax(120px, 1fr) 146px;
+    --hall-player-width: 252px;
+    --hall-totals-width: 146px;
   }
 
   .hall-player-row {
@@ -189,28 +177,21 @@
     padding: 0 18px;
   }
 
-  .hall-player-row.hall-panel-head {
-    padding-bottom: 10px;
-  }
-
   .hall-totals-row {
     gap: 4px;
     padding: 0 3px;
-  }
-
-  .hall-totals-row.hall-panel-head {
-    padding-bottom: 10px;
   }
 }
 
 @media (max-width: 760px) {
   .hall-medal-table {
     --hall-row-height: 62px;
-    --hall-season-column: 124px;
+    --hall-season-column: min(124px, var(--hall-season-viewport));
     --hall-gold-column: 28px;
     --hall-silver-column: 28px;
     --hall-bronze-column: 28px;
-    grid-template-columns: minmax(126px, 44%) minmax(64px, 1fr) 92px;
+    --hall-player-width: max(126px, 44cqw);
+    --hall-totals-width: 92px;
   }
 
   .hall-player-row {
@@ -219,16 +200,18 @@
     padding: 0 6px;
   }
 
-  .hall-player-row.hall-panel-head {
-    padding-bottom: 10px;
-  }
-
   .hall-totals-row {
     gap: 4px;
     padding: 0;
   }
+}
 
-  .hall-totals-row.hall-panel-head {
-    padding-bottom: 10px;
+@media (max-width: 440px) {
+  .hall-medal-table {
+    --hall-head-height: 106px;
+  }
+
+  .hall-season-tournament {
+    padding-inline: 4px;
   }
 }
