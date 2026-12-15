@@ -11,6 +11,11 @@
   overflow-y: visible;
 }
 
+.season-tournament-tabs button:where([role="tab"]) {
+  padding-block-start: 5px;
+  line-height: 1.35;
+}
+
 .season-navigation-primary {
   width: auto;
   min-width: max-content;
@@ -57,7 +62,6 @@
   align-items: center;
   gap: 6px;
   white-space: nowrap;
-  padding-bottom: 12px;
 }
 
 .season-round-tabs button svg {
@@ -329,7 +333,7 @@
     flex-wrap: wrap;
   }
 
-  .season-navigation-admin {
+  .season-tournament-tabs .season-navigation-admin {
     width: 100%;
     flex-basis: 100%;
     border-top: 1px solid var(--line);
@@ -369,9 +373,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 9px;
+  padding-inline: 9px;
   border-radius: var(--site-corner);
-  line-height: 1.35;
 }
 .season-round-tabs button.is-next-round .season-round-tab-label::after {
   position: absolute;

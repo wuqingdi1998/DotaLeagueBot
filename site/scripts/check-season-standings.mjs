@@ -55,6 +55,28 @@ try {
       await page.locator(".season-standings-panel").evaluate(async (node) => {
         await Promise.all(node.getAnimations().map((animation) => animation.finished));
       });
+      const navigation = page.getByRole("tablist", { name: "Разделы сезонного турнира" });
+      const labelTops = await navigation.getByRole("tab").evaluateAll((tabs) => {
+        const labels = ["Обзор", "Таблица", "Тур 1", "Тур 2", "Управление"];
+        return Object.fromEntries(tabs.flatMap((tab) => {
+          const label = tab.textContent.trim();
+          if (!labels.includes(label)) return [];
+          const text = tab.querySelector(".season-round-tab-label")?.firstChild ?? tab.firstChild;
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          return [[label, range.getBoundingClientRect().top]];
+        }));
+      });
+      const assertAligned = (labels) => {
+        const tops = labels.map((label) => labelTops[label]);
+        assert.ok(Math.max(...tops) - Math.min(...tops) < 1,
+          `League navigation labels at ${width}px must align: ${JSON.stringify(labelTops)}`);
+      };
+      if (width > 600) assertAligned(["Обзор", "Таблица", "Тур 1", "Тур 2", "Управление"]);
+      else {
+        assertAligned(["Обзор", "Таблица"]);
+        assertAligned(["Тур 1", "Тур 2"]);
+      }
       const table = page.locator(".season-standings-table").first();
       const badges = page.locator(badgeSelector);
       assert.deepEqual(await badges.allTextContents(), ["F", "F"]);

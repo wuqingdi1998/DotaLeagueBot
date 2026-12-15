@@ -22,8 +22,10 @@ const rows: SeasonStanding[] = Array.from({ length: 13 }, (_, index) => ({
 export function useTournament() {
   return {
     activeTab: "standings",
+    adminMode: isOrganizer,
     data: { tournament: { slug: isHistorical ? "league-season-8" : seasonNineSlug, tournament_type: "seasonal", season_activity_points_note: "Базовые очки за активность этого сезона." } },
     season: {
+      activeRoundNumber: null,
       data: {
         isOrganizer, standings: rows, previewStandings: rows,
         finalists: [{ player_id: "1" }, { player_id: "13" }],
