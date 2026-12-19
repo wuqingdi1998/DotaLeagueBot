@@ -27,7 +27,7 @@ const standings = source(
 const overview = source(
   "../app/tournaments/[slug]/sections/SeasonOverviewPanel.tsx",
 );
-const seasonRoute = source("../app/api/season/route.ts");
+const seasonPlayerQuery = source("../app/api/season/season-player-query.ts");
 
 describe("historical seasonal leagues", () => {
   it("imports all four seasons as seasonal archives", () => {
@@ -53,7 +53,7 @@ describe("historical seasonal leagues", () => {
     expect(historicalMigration).toContain(
       "rank_snapshot = EXCLUDED.rank_snapshot",
     );
-    expect(seasonRoute).toContain(
+    expect(seasonPlayerQuery).toContain(
       "participant.standings_snapshot IS NOT NULL",
     );
     expect(overview).toContain(
