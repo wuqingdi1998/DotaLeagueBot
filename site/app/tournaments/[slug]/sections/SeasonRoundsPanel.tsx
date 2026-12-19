@@ -123,14 +123,6 @@ export function SeasonRoundPanel() {
 
       {!isRegularRound && (
         <>
-          {hasFinalResults ? (
-            <SeasonFinalistsSummary round={round} />
-          ) : (
-            <SeasonFinalistList
-              finalists={season.data.finalists}
-              standings={season.data.standings}
-            />
-          )}
           <SeasonLobbyList
             round={finalsWithPublishedLobbies}
             isArchived={data.tournament.status === "archived"}
@@ -144,6 +136,14 @@ export function SeasonRoundPanel() {
               ) : null
             )}
           />
+          {hasFinalResults ? (
+            <SeasonFinalistsSummary round={round} />
+          ) : (
+            <SeasonFinalistList
+              finalists={season.data.finalists}
+              standings={season.data.standings}
+            />
+          )}
           {isOrganizer && canBuildFinalLobbies && <SeasonLobbyBuilder round={round} />}
         </>
       )}
