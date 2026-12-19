@@ -59,14 +59,17 @@ export type FinalistRow = {
   positions: string | null;
 };
 
+export const publicSeasonSubstitutionVisibility = `
+  AND round.is_visible = TRUE
+  AND match.status IN ('published', 'completed')
+  AND (substitution.game_id IS NULL OR game.status IN ('published', 'completed'))
+`;
+
 export async function loadSeasonExtras(
   tournamentId: number,
   isOrganizer: boolean,
 ) {
   const roundVisibility = isOrganizer ? "" : "AND round.is_visible = TRUE";
-  const matchVisibility = isOrganizer
-    ? ""
-    : "AND match.status IN ('published', 'completed')";
   const finalsVisibility = isOrganizer
     ? ""
     : `AND EXISTS (
@@ -202,8 +205,7 @@ export async function loadSeasonExtras(
          ON current_incoming.discord_id = incoming_identity.registered_player_id
         AND current_incoming.is_archived = FALSE
        LEFT JOIN season_match_games game ON game.id = substitution.game_id
-       WHERE round.tournament_id = $1 ${roundVisibility} ${matchVisibility}
-         ${isOrganizer ? "" : "AND (substitution.game_id IS NULL OR game.status IN ('published', 'completed'))"}
+       WHERE round.tournament_id = $1 ${isOrganizer ? "" : publicSeasonSubstitutionVisibility}
        ORDER BY substitution.match_id, game.game_number, substitution.id`,
       [tournamentId],
     ),
