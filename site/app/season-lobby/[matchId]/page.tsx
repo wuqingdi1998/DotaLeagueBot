@@ -1,3 +1,5 @@
+import { isDraftSpectator } from "@/app/fearless-draft/server/spectator-access";
+import { DraftBroadcast } from "./components/DraftBroadcast";
 import { notFound, redirect } from "next/navigation";
 import { PlatformShell } from "@/app/tournaments/TournamentsHub";
 import { getSession } from "@/lib/auth";
@@ -40,6 +42,12 @@ export default async function SeasonLobbyRoomPage({
     redirect(
       `/api/auth/discord?returnTo=${encodeURIComponent(`/season-lobby/${matchId}`)}`,
     );
+  }
+  if (isDraftSpectator(user.discordId, matchId)) {
+    const draft = await loadFearlessDraftSnapshot(user, { seasonMatchId: matchId });
+    return <PlatformShell user={user}>
+      <DraftBroadcast initialDraft={draft} matchId={matchId} />
+    </PlatformShell>;
   }
   const { room, draft } = await loadRoomPage(user, matchId);
   return (

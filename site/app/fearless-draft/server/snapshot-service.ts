@@ -1,3 +1,4 @@
+import { isDraftSpectator } from "./spectator-access";
 import type { AuthUser } from "@/lib/auth";
 import type { PoolClient } from "pg";
 import { transaction } from "@/lib/db";
@@ -88,8 +89,8 @@ async function loadSeries(
        )
        OR ($3::bigint IS NOT NULL AND season_match_id = $3
          AND status = ANY($4::text[])
-         AND EXISTS (SELECT 1 FROM season_match_room_players participant
-           WHERE participant.match_id = season_match_id AND participant.player_id = $1))
+         AND ($5::boolean OR EXISTS (SELECT 1 FROM season_match_room_players participant
+           WHERE participant.match_id = season_match_id AND participant.player_id = $1)))
      )
      ORDER BY CASE WHEN status = 'COMPLETE' THEN 1 ELSE 0 END, updated_at DESC
      LIMIT 1`,
@@ -98,6 +99,7 @@ async function loadSeries(
       ["CHOOSING", "DRAFTING", "MAP_COMPLETE"],
       seasonMatchId ?? null,
       ["CHOOSING", "DRAFTING", "MAP_COMPLETE", "COMPLETE"],
+      isDraftSpectator(playerId, seasonMatchId),
     ],
   );
   const series = seriesResult.rows[0];

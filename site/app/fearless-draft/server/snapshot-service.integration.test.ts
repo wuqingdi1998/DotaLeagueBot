@@ -1,3 +1,4 @@
+import { finalsBroadcast } from "./spectator-access";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -71,6 +72,23 @@ beforeEach(async () => {
 });
 
 describe("real SQL snapshots keep official lobbies and training separate", () => {
+  it("limits the broadcast to one account and match without team previews or presence", async () => {
+    const { matchId, discordId } = finalsBroadcast;
+    await database.exec(`INSERT INTO season_matches(id) VALUES (${matchId});
+      INSERT INTO season_match_rooms(match_id, team_a_captain_id, team_b_captain_id)
+        VALUES (${matchId}, 10001, 10006);
+      INSERT INTO season_match_room_players(match_id, player_id, team_side, slot_number)
+        SELECT ${matchId}, player_id, team_side, slot_number FROM season_match_room_players WHERE match_id = 10;
+      UPDATE draft_series SET season_match_id = ${matchId} WHERE id = 1;`);
+    const options = { seasonMatchId: matchId };
+    const stream = await loadFearlessDraftSnapshot(viewer(discordId), options);
+    expect(stream.series).toMatchObject({ id: 1, map: { previewHeroId: null, heroSuggestions: [] } });
+    expect(stream.lobbyPlayers).toHaveLength(10);
+    expect((await loadFearlessDraftSnapshot(viewer("10012"), options)).series).toBeNull();
+    expect((await loadFearlessDraftSnapshot(viewer(discordId), { seasonMatchId: 11 })).series).toBeNull();
+    expect((await database.query("SELECT * FROM draft_presence")).rows).toEqual([]);
+  });
+
   it("opens the requested official lobby even when a bot training and another official lobby are newer", async () => {
     const official = await loadFearlessDraftSnapshot(captain, { seasonMatchId: 10 });
     expect(official.series?.id).toBe(1);
