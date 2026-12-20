@@ -27,6 +27,7 @@ import {
   organizerLoginContext,
   organizerSessionLoginContext,
 } from "@/lib/organizer-login-context";
+import { isDevelopmentSite } from "@/lib/development/environment";
 import { participantViewCookie, sessionForParticipantView } from "@/lib/participant-view";
 
 const oauthStateCookie = "ls_oauth_state";
@@ -249,7 +250,10 @@ export async function getSession(): Promise<AuthUser | null> {
     [sessionTokenHash(organizerToken)],
   );
   if (!standaloneSession) return null;
-  return standaloneOrganizerUser();
+  const organizer = standaloneOrganizerUser();
+  return isDevelopmentSite()
+    ? sessionForParticipantView(organizer, cookieStore.get(participantViewCookie)?.value)
+    : organizer;
 }
 
 export async function requireSession(): Promise<AuthUser> {

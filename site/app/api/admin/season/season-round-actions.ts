@@ -6,8 +6,10 @@ import {
   seasonRoundCount,
   textValue,
 } from "./season-admin-model";
-import { syncSeasonLobbyGroupNotifications } from
-  "./season-lobby-notification-actions";
+import {
+  syncSeasonLobbyGroupNotifications,
+  syncSeasonRoundLobbyNotifications,
+} from "./season-lobby-notification-actions";
 
 const roundStatuses = ["planned", "active", "completed", "cancelled"] as const;
 const lobbyStatuses = [
@@ -239,12 +241,15 @@ export async function updateSeasonLobby(body: Record<string, unknown>) {
 
 export async function deleteSeasonLobby(body: Record<string, unknown>) {
   const id = requiredId(body.id, "лобби");
-  const removed = await query<{ id: number }>(
-    "DELETE FROM season_lobbies WHERE id = $1 RETURNING id::int",
-    [id],
-  );
-  if (!removed.length) {
-    throw new Response("Лобби не найдено", { status: 404 });
-  }
-  return { ok: true };
+  return transaction(async (client) => {
+    const removed = await client.query<{ round_id: number }>(
+      "DELETE FROM season_lobbies WHERE id = $1 RETURNING round_id::int",
+      [id],
+    );
+    if (!removed.rows[0]) {
+      throw new Response("Лобби не найдено", { status: 404 });
+    }
+    await syncSeasonRoundLobbyNotifications(client, removed.rows[0].round_id);
+    return { ok: true };
+  });
 }

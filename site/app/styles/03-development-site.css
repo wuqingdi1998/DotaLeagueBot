@@ -9,7 +9,7 @@
   min-height: 44px;
   padding: 10px 14px;
   border: 1px solid var(--blue-soft);
-  border-radius: 24px;
+  border-radius: var(--site-corner);
   background: var(--blue-night);
   color: #fff;
   cursor: pointer;
@@ -18,13 +18,17 @@
   box-shadow: 0 3px 18px #0004;
 }
 
+body:has(.community-shell) .development-info-button {
+  bottom: calc(clamp(45px, 8dvh, 74px) + 16px);
+}
+
 .development-info-dialog {
   width: min(560px, calc(100vw - 32px));
   max-height: calc(100dvh - 48px);
   margin: auto;
   padding: 24px;
   border: 1px solid var(--blue-soft);
-  border-radius: 16px;
+  border-radius: var(--site-corner);
   background: #102335;
   color: #fff;
   font-size: 14px;
@@ -55,7 +59,7 @@
   width: 44px;
   height: 44px;
   border: 1px solid var(--blue-soft);
-  border-radius: 8px;
+  border-radius: var(--site-corner);
   background: transparent;
   color: inherit;
   cursor: pointer;

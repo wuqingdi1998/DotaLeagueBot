@@ -66,7 +66,10 @@ def test_main_release_refresh_is_gated_by_successful_production_and_preserves_ne
     assert "--force" not in development_job
     deployment = (ROOT / "scripts/deploy-development.sh").read_text(encoding="utf-8")
     assert 'test "$production_revision" = "$revision"' in deployment
-    assert 'if [ "$refresh_mode" = --refresh-from-production ] || [ ! -f development/initialized ]' in deployment
+    assert 'if [ "$refresh_mode" != preserve ] || [ ! -f development/initialized ]' in deployment
+    assert "Refresh-Development-Data: true" in development_job
+    assert 'git merge-base --is-ancestor "$production_revision" "$revision"' in deployment
+    assert "refresh_options+=(--keep-autobattler)" in deployment
 
 
 def test_development_checkout_reads_public_https_without_a_server_github_key():
@@ -196,6 +199,37 @@ def test_refresh_copies_main_values_files_and_schema_without_importing_test_data
     MODULE.refresh(source.root, target.root, "verified-release")
     assert target.sql("SELECT tier FROM players") == "8", "Every completed publication must refresh trials again"
     assert source.fingerprint(source.name) == main_before
+
+
+def test_preserving_refresh_keeps_autobattler_progress_and_test_uploads(isolated_databases):
+    source, target = isolated_databases
+    target.sql("""
+        CREATE TABLE autobattler_profiles(user_id text PRIMARY KEY, tickets integer);
+        CREATE TABLE autobattler_operations(user_id text REFERENCES autobattler_profiles(user_id), action text);
+        INSERT INTO autobattler_profiles VALUES ('only-dev', 9);
+        INSERT INTO autobattler_operations VALUES ('only-dev', 'summon');
+    """)
+    source_before = source.fingerprint(source.name)
+    game_before = [row for row in target.fingerprint(target.name) if row["table"] in MODULE.AUTOBATTLER_TABLES]
+    report = MODULE.refresh(source.root, target.root, "verified-release", keep_autobattler=True)
+    assert source.fingerprint(source.name) == source_before
+    assert report["retainedGameTables"] == game_before
+    copied = target.fingerprint(target.name)
+    assert [row for row in copied if row["table"] in MODULE.AUTOBATTLER_TABLES] == game_before
+    assert [row for row in copied if row["table"] not in MODULE.AUTOBATTLER_TABLES] == source_before
+    assert sorted(report["uploads"]) == ["main.txt", "trial.txt"]
+
+
+def test_preserving_refresh_uses_production_for_shared_uploads(tmp_path):
+    uploads, staged = tmp_path / "uploads", tmp_path / "staged"
+    uploads.mkdir()
+    staged.mkdir()
+    (uploads / "shared").write_bytes(b"development")
+    (staged / "shared").write_bytes(b"production")
+    expected = MODULE.uploads_fingerprint(staged)
+    assert MODULE.preserve_development_uploads(uploads, staged, expected) == expected
+    assert (uploads / "shared").read_bytes() == b"development"
+    assert (staged / "shared").read_bytes() == b"production"
 
 
 def test_failed_file_activation_restores_the_old_development_copy(isolated_databases, monkeypatch):

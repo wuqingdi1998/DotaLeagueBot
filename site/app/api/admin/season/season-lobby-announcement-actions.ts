@@ -36,7 +36,7 @@ export async function queueSeasonLobbyPublishedAnnouncement(
            round.scheduled_at AT TIME ZONE settings.time_zone,
            'HH24:MI'
          )
-       ),
+       ) || E'\\n' || season_lobby_mode_label(),
        settings.attachment_prefix || round.round_number || '.png',
        settings.report_recipient_id,
        format(
