@@ -222,7 +222,7 @@ describe("season lobby room contract", () => {
   it("keeps team viewers read-only and supports captain transfer", () => {
     expect(fearlessSnapshot).toContain("season_match_id = $3");
     expect(fearlessSnapshot).toContain(
-      "loadSeries(client, user.discordId, options.seasonMatchId)",
+      "loadSeries(client, user.discordId, user.isAdmin, options.seasonMatchId)",
     );
     expect(fearlessSnapshot).not.toContain("import { one, query, transaction }");
     expect(roomScreen).toContain("FearlessDraftScreen");
