@@ -68,4 +68,4 @@ export const starter = [...activeHeroIds];
 const lineups = [starter,[...starter].reverse(),['orion','bastion','selena','iskra','ruta'],['bastion','orion','ruta','selena','iskra'],['orion','bastion','iskra','selena','ruta']];
 export const stages = Array.from({length:rules.stageCount},(_,i)=>({id:i+1,chapter:Math.floor(i/5)+1,
   name:['Лесная тропа','Сумрачная чаща','Заброшенная деревня'][Math.floor(i/5)],
-  team:lineups[Math.floor(i/3)], scale:.65+i*.025}));
+  team:lineups[Math.floor(i/3)], scale:i===0 ? .55 : .65+i*.025}));

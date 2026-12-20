@@ -41,7 +41,7 @@ export function createAuthoredSelenaRig(scene:Phaser.Scene,size:number,tone=0xff
   body.pelvis.setPosition(clip.pelvisX*reach,proportions.pelvisY+clip.pelvisY);body.chest.setPosition(clip.chestX*reach,-22);body.chest.rotation=clip.chest+step*.012-pose.hit*.065;body.neck.rotation=clip.head-clip.chest*.2+pose.hit*.08;
   body.main.shoulder.rotation=clip.mainShoulder+step*.05;body.main.elbow.rotation=clip.mainElbow;body.main.wrist.rotation=clip.mainWrist-step*.05;
   body.off.shoulder.rotation=clip.offShoulder-step*.04;body.off.elbow.rotation=clip.offElbow;body.off.wrist.rotation=clip.offWrist+step*.04;
-  body.off.shoulder.rotation+=(.3-clip.offShoulder)*closeGuard;body.off.elbow.rotation+=(-1-clip.offElbow)*closeGuard;body.off.wrist.rotation+=(.2-clip.offWrist)*closeGuard;
+  body.off.shoulder.rotation+=(.86-clip.offShoulder)*closeGuard;body.off.elbow.rotation+=(-.5-clip.offElbow)*closeGuard;body.off.wrist.rotation+=(.55-clip.offWrist)*closeGuard;
   if(contact&&motion.kind!=='skill'){
    const collected=smooth((95-Math.abs(contact.x))/45)*weight,arm=activeHand==='main'?body.main:body.off,angles=activeHand==='main'?[1.1,-.3,-.8]:[.3,-.6,.5];
    const contactClip=motion.kind==='attack'?selenaClip({...motion,age:0},pose.time,moving):undefined,keys=activeHand==='main'?['mainShoulder','mainElbow','mainWrist'] as const:['offShoulder','offElbow','offWrist'] as const;
@@ -65,10 +65,12 @@ export function createAuthoredSelenaRig(scene:Phaser.Scene,size:number,tone=0xff
    if(deathFrom)nodes.forEach((node,i)=>{const from=deathFrom![i];node.x=from.x+(node.x-from.x)*d;node.y=from.y+(node.y-from.y)*d;node.rotation=from.rotation+Math.atan2(Math.sin(node.rotation-from.rotation),Math.cos(node.rotation-from.rotation))*d;});planted=[false,false];
   }else alive=capture();
   const soles=body.artworkSoles();footError=Math.max(...soles.map((sole,i)=>Math.max(Math.abs(sole.heel.y-anchors[i].y),Math.abs(sole.toe.y-anchors[i].y))));
+  // The far arm must return behind the cuirass after a change of hand.
+  body.chest.sendToBack(activeHand==='main'?body.off.shoulder:body.main.shoulder);
   body.chest.bringToTop(activeHand==='main'?body.main.shoulder:body.off.shoulder);body.chest.bringToTop(body.neck);turning.apply(pose);wasDead=dead;wasTurning=!!pose.isTurning;action=dead?'death':motion.isStunned?'stun':motion.kind==='attack'?`attack-${motion.variant+1}`:motion.kind??(moving?'walk':'idle');
  }
  function saveState(){return structuredClone({gait,alive,blendFrom,deathFrom,key,blendStarted,blendDuration,wasDead,wasTurning,hasTurnExitSupport,turn:turning.saveState()});}
  function restoreState(saved:ReturnType<typeof saveState>|undefined){if(!saved)return;const state=structuredClone(saved);Object.assign(gait,state.gait);({alive,blendFrom,deathFrom,key,blendStarted,blendDuration,wasDead,wasTurning,hasTurnExitSupport}=state);turning.restoreState(state.turn);needsRemap=true;feet=undefined;}
- const walkDiagnostics=()=>({feet:body.artworkSoles().map(sole=>({x:(sole.heel.x+sole.toe.x)/2,y:sole.heel.y})),artworkSoles:body.artworkSoles(),planted:[...planted],anchors,footError,reachError});
+ const walkDiagnostics=()=>({feet:body.artworkSoles().map(sole=>({x:(sole.heel.x+sole.toe.x)/2,y:sole.heel.y})),artworkSoles:body.artworkSoles(),planted:planted.map(loaded=>loaded&&body.pelvis.alpha>0),anchors,footError,reachError});
  return {rig:body.rig,fallRotation:turning.fallRotation,fallSupport:()=>turning.supportBottom()??paintedRigBottom(body.rig),pose,saveState,restoreState,flash:body.flash,tip:body.tip,bladeSources:body.bladeSources,contactShape:body.contactShape,walkDiagnostics,gripDiagnostics:()=>({...body.artworkGrip(),hand:activeHand,variant:lastPose?.authoredMotion?.variant??0}),diagnostics:()=>({...walkDiagnostics(),turnFrame:turning.frame(),backDeathFrame:turning.deathFrame(),backDeathBounds:turning.deathBounds(),turnBottom:turning.supportBottom(),action,variant:lastPose?.authoredMotion?.variant??0,activeHand,idleWeight,armCorrection:body.correction(),artworkGrip:body.artworkGrip(),tip:body.tip(),bladeSources:body.bladeSources(),weaponCalibrationError:body.calibrationError(),blade:body.contactShape(),mainAngles:{shoulder:body.main.shoulder.rotation,elbow:body.main.elbow.rotation,wrist:body.main.wrist.rotation},offAngles:{shoulder:body.off.shoulder.rotation,elbow:body.off.elbow.rotation,wrist:body.off.wrist.rotation}})};
 }
