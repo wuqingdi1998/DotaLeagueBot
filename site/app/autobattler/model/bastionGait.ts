@@ -11,7 +11,7 @@ export function updateBastionGait(state:BastionGait,ground:GaitGround,time:numbe
  // A short double-support interval gives the free foot time to complete its arc.
  const stance=style.lockLanding ? .55 : .62,mid=stance/2;
  const dx=state.previous?ground.x-state.previous.x:0,dy=state.previous?ground.y-state.previous.y:0,distance=Math.hypot(dx,dy),dt=Math.max(0,Math.min(100,time-state.lastTime));
- const reset=!state.previous||time<state.lastTime||state.previous.facing!==ground.facing||distance>ground.scale*100;
+ const reset=!state.previous||time<state.lastTime||(state.previous.facing!==ground.facing&&distance>ground.scale*style.stride*.5)||distance>ground.scale*100;
  if(reset){
   // A seek or mirror replaces the coordinate frame. Never count that jump as a stride.
   state.wasWalking=false;state.stop=undefined;state.phaseOffset=0;state.startTravel=undefined;
