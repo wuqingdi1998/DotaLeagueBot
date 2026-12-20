@@ -6,6 +6,9 @@ import {standardDesktopViewports} from './desktop-viewports.mjs';
 import {installResourceProbe} from './browser-resource-probe.mjs';
 
 export async function checkPhaseControls(browser,url,directory){
+ // Every checkpoint starts at wave one. Software rendering caps replay progress
+ // at 80 ms per frame, so the final wave can take more wall time on CI.
+ const replayTimeout=90000;
  const results=[];
  for(const [width,height] of standardDesktopViewports){
   const page=await browser.newPage({viewport:{width,height}}),errors=[];await page.addInitScript(installResourceProbe);page.on('pageerror',error=>errors.push(error.message));
@@ -22,7 +25,7 @@ export async function checkPhaseControls(browser,url,directory){
     const rate=(after.presentation-before.presentation)/(after.at-before.at);assert.ok(rate>value*.7&&rate<value*1.3,`Actual presentation clock at ×${value}: ${rate}`);return rate;
    }
    for(const [wave,phase] of [[1,'entry'],[1,'fight'],[1,'march'],[2,'entry'],[2,'fight'],[2,'march'],[3,'boss'],[3,'fight']]){
-    await page.waitForFunction(({wave,phase})=>{const arena=document.querySelector('.ab-arena');return Number(arena?.dataset.battleWave)===wave&&arena?.dataset.battlePhase===phase&&arena.querySelector('canvas')?.dataset.presentationTime!==undefined;},{wave,phase},{timeout:45000});
+    await page.waitForFunction(({wave,phase})=>{const arena=document.querySelector('.ab-arena');return Number(arena?.dataset.battleWave)===wave&&arena?.dataset.battlePhase===phase&&arena.querySelector('canvas')?.dataset.presentationTime!==undefined;},{wave,phase},{timeout:replayTimeout});
     await pause();await speed(1);await page.waitForTimeout(70);const before=await snapshot(),image=await canvas.screenshot();await page.waitForTimeout(160);const frozen=await snapshot();
     for(const key of ['replay','entry','outro','presentation'])assert.equal(frozen[key],before[key],`${wave}/${phase}: frozen ${key}`);
     assert.equal((await canvas.screenshot()).equals(image),true,`${wave}/${phase}: paused geometry and particles`);
@@ -36,7 +39,7 @@ export async function checkPhaseControls(browser,url,directory){
     results.push({width,height,wave,phase,pause:true,sound:true,normalRate:normal,twiceRate:twice,replay:true});
     await speed(2);
    }
-   await page.getByRole('heading',{name:'ПОБЕДА',exact:true}).waitFor({timeout:45000});const ended=await snapshot();await page.waitForTimeout(180);assert.equal((await snapshot()).presentation,ended.presentation);
+   await page.getByRole('heading',{name:'ПОБЕДА',exact:true}).waitFor({timeout:replayTimeout});const ended=await snapshot();await page.waitForTimeout(180);assert.equal((await snapshot()).presentation,ended.presentation);
    await page.getByRole('button',{name:'Повторить запись',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.ab-arena canvas')?.dataset.replayTime==='0');
    await openCampaign(page);await page.waitForFunction(()=>window.resourceProbe.contexts.size===0&&window.resourceProbe.frames.size===0);
    assert.deepEqual(errors,[]);console.log(`Phase controls passed ${width}×${height}: eight phase checkpoints, frozen geometry, actual ×1/×2 clock, mute and restart from every phase`);

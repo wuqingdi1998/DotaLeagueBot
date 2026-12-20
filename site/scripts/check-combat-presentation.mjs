@@ -47,13 +47,13 @@ export async function checkCombatPresentation(browser,url,directory){
    await page.getByRole('button',{name:'Скорость ×1',exact:true}).click();
    // At ×2 a narrow impact peak can fall between RAF samples. Full angle coverage is measured at ×1; phase tests measure both speeds.
    await page.getByRole('button',{name:'Скорость ×2',exact:true}).click();
-   await page.waitForFunction(()=>document.querySelector('.ab-arena')?.getAttribute('data-battle-phase')==='march',{},{timeout:25000});
+   await page.waitForFunction(()=>document.querySelector('.ab-arena')?.getAttribute('data-battle-phase')==='march',{},{timeout:60000});
    await page.screenshot({path:fileURLToPath(new URL(`combat-march-${width}.png`,directory))});
-   await page.waitForFunction(()=>document.querySelector('.ab-arena')?.getAttribute('data-battle-wave')==='3'&&document.querySelector('.ab-arena')?.getAttribute('data-battle-phase')==='boss',{},{timeout:30000});
+   await page.waitForFunction(()=>document.querySelector('.ab-arena')?.getAttribute('data-battle-wave')==='3'&&document.querySelector('.ab-arena')?.getAttribute('data-battle-phase')==='boss',{},{timeout:60000});
    await page.waitForTimeout(180);
    assert.equal(await page.getByText('Появление босса',{exact:false}).count(),0);
    await page.screenshot({path:fileURLToPath(new URL(`combat-boss-${width}.png`,directory))});
-   await page.getByRole('button',{name:'К кампании',exact:true}).waitFor({timeout:30000});
+   await page.getByRole('button',{name:'К кампании',exact:true}).waitFor({timeout:60000});
    assert.equal(await page.getByRole('heading',{name:'ПОБЕДА',exact:true}).count(),1);
    const contact=await arena.locator('canvas').evaluate(canvas=>({checks:canvas.dataset.contactChecks,miss:canvas.dataset.contactMiss,heroes:canvas.dataset.contactHeroes,directions:canvas.dataset.contactDirections,facings:canvas.dataset.contactFacings,worst:canvas.dataset.contactWorst,bastionActions:canvas.dataset.bastionActions}));console.log('Contact measurements',width,contact);
    for(const action of ['attack-1','attack-2','attack-3','attack-4','basic','ultimate'])assert.ok(contact.bastionActions.includes(action),`Bastion must perform ${action} in real battle`);assert.ok(Number(contact.checks)>50);assert.ok(Number(contact.miss)<.025,'Melee weapon must reach the target body throughout three waves');assert.equal(contact.heroes,'bastion,iskra,orion,selena');assert.equal(contact.directions,'down,level,up');assert.equal(contact.facings,'-1,1');
@@ -81,7 +81,7 @@ export async function checkCombatPresentation(browser,url,directory){
   await poison.getByRole('button',{name:'Бои',exact:true}).click();
   const balance=await poison.locator('.ab-tickets').innerText();
   await poison.getByRole('button',{name:'Яд Селены · тест без наград',exact:true}).click();
-  await poison.locator('.ab-member-statuses .is-debuff[title^="Яд"]').first().waitFor({timeout:25000});
+  await poison.locator('.ab-member-statuses .is-debuff[title^="Яд"]').first().waitFor({timeout:60000});
   assert.ok(Number(await poison.locator('.ab-arena canvas').getAttribute('data-poison-count'))>0);
   await poison.getByRole('button',{name:'Пауза',exact:true}).click();
   await poison.locator('.ab-member-statuses .is-debuff[title^="Яд"]').first().waitFor();
