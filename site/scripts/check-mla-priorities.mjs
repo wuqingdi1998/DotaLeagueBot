@@ -17,7 +17,13 @@ export async function checkMlaPriorities(browser,url,directory){
    let drift=0,contacts=0;for(let frame=1;frame<live.length;frame++)for(let actor=0;actor<live[frame].length;actor++){const a=live[frame-1][actor],b=live[frame][actor];if(b.isDead||!b.feet||a.facing!==b.facing)continue;assert.ok(b.footError<.5,`${b.hero}: live IK`);for(let foot=0;foot<2;foot++)if(a.planted[foot]&&b.planted[foot]){contacts++;drift=Math.max(drift,Math.hypot(a.feet[foot].x-b.feet[foot].x,a.feet[foot].y-b.feet[foot].y));}}
    assert.ok(contacts>20);assert.ok(drift<.5,`Live diagonal steps drift ${drift}`);
    await page.screenshot({path:fileURLToPath(new URL(`mla-ground-${chapter}-${width}.png`,directory))});await page.getByRole('button',{name:'Пауза',exact:true}).click();await page.waitForTimeout(100);const paused=await read();
-   await page.setViewportSize({width:width-100,height:height-50});await page.waitForTimeout(150);await page.setViewportSize({width,height});await page.waitForTimeout(180);const restored=await read();
+   // A slow renderer may still be showing the preceding viewport after a fixed delay.
+   const waitForScale=restored=>page.waitForFunction(({scale,restored})=>{
+    const data=document.querySelector('.ab-arena canvas')?.dataset.stageCamera;
+    return !!data&&(JSON.parse(data).scale===scale)===restored;
+   },{scale:paused.camera.scale,restored},{timeout:10000});
+   await page.setViewportSize({width:width-100,height:height-50});await waitForScale(false);
+   await page.setViewportSize({width,height});await waitForScale(true);const restored=await read();
    assert.equal(restored.time,paused.time);assert.equal(restored.camera.scale,paused.camera.scale);assert.deepEqual(restored.camera.ground,paused.camera.ground);
    for(let i=0;i<paused.walkers.length;i++)assert.ok(Math.hypot(paused.walkers[i].root.x-restored.walkers[i].root.x,paused.walkers[i].root.y-restored.walkers[i].root.y)<1,'Resize must restore the same pose origin');
    results.push({chapter,width,height,ground:true,resize:true,liveDrift:drift,liveContacts:contacts,scale:restored.camera.scale});
