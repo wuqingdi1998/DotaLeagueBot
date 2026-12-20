@@ -16,7 +16,7 @@ export function DraftBroadcast({ initialDraft, matchId }: {
           <FearlessDraftScreen initialSnapshot={initialDraft} controller={controller}
             canAdvanceToNextMap={false} />
         ) : (
-          <p role="status">{controller.error || "Ожидаем начала драфта…"}</p>
+          <p role="status">{controller.error || "РћР¶РёРґР°РµРј РЅР°С‡Р°Р»Р° РґСЂР°С„С‚Р°вЂ¦"}</p>
         )}
       </section>
     </main>
