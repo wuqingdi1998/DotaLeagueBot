@@ -236,7 +236,7 @@ export function SiteHeader({
         >
           {theme === "light" ? <FiMoon /> : <FiSun />}
         </button>
-        {user ? (
+        {user && !(user.isStandaloneOrganizer && user.isParticipantView) ? (
           <div className="player-profile-control">
             <button
               className={

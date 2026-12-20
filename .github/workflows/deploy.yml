@@ -927,6 +927,8 @@ jobs:
             fi
             if [ '${{ github.ref }}' = refs/heads/main ]; then
               bash scripts/deploy-development.sh --refresh-from-production
+            elif git log -1 --format=%B | git interpret-trailers --parse | grep -Fxq 'Refresh-Development-Data: true'; then
+              bash scripts/deploy-development.sh --refresh-preserving-autobattler
             else
               bash scripts/deploy-development.sh
             fi

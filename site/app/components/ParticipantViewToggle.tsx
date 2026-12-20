@@ -2,7 +2,13 @@
 
 import { setParticipantViewCookie } from "@/lib/participant-view-browser";
 
-export function ParticipantViewToggle({ isEnabled }: { isEnabled: boolean }) {
+export function ParticipantViewToggle({
+  isEnabled,
+  staysOnPage = false,
+}: {
+  isEnabled: boolean;
+  staysOnPage?: boolean;
+}) {
   return (
     <label className="participant-view-toggle">
       <input
@@ -11,7 +17,7 @@ export function ParticipantViewToggle({ isEnabled }: { isEnabled: boolean }) {
         onChange={(event) => {
           const nextIsEnabled = event.target.checked;
           setParticipantViewCookie(nextIsEnabled);
-          if (nextIsEnabled) {
+          if (nextIsEnabled && !staysOnPage) {
             window.location.assign("/");
           } else {
             window.location.reload();

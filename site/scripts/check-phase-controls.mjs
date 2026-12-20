@@ -1,0 +1,49 @@
+import {openCampaign} from './battle-navigation.mjs';
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {standardDesktopViewports} from './desktop-viewports.mjs';
+import {installResourceProbe} from './browser-resource-probe.mjs';
+
+export async function checkPhaseControls(browser,url,directory){
+ // Every checkpoint starts at wave one. Software rendering caps replay progress
+ // at 80 ms per frame, so the final wave can take more wall time on CI.
+ const replayTimeout=90000;
+ const results=[];
+ for(const [width,height] of standardDesktopViewports){
+  const page=await browser.newPage({viewport:{width,height}}),errors=[];await page.addInitScript(installResourceProbe);page.on('pageerror',error=>errors.push(error.message));
+  try{
+   await page.goto(url);await page.getByRole('button',{name:'Разработчик',exact:true}).click();await page.getByRole('button',{name:'Бои',exact:true}).click();
+   const profile=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('heroes-summon-fixture')).profile),balance=await page.locator('.ab-tickets').innerText();await page.getByRole('button',{name:'Образец анимаций · 3 волны',exact:true}).click();
+   const canvas=page.locator('.ab-arena canvas');
+   const snapshot=()=>canvas.evaluate(canvas=>({replay:canvas.dataset.replayTime,entry:canvas.dataset.entryTime,outro:canvas.dataset.outroTime,presentation:Number(canvas.dataset.presentationTime),paused:canvas.dataset.paused,at:performance.now()}));
+   async function pause(){await page.getByRole('button',{name:'Пауза',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.ab-arena canvas')?.dataset.paused==='true');}
+   async function speed(value){const other=value===1?2:1;if(await page.getByRole('button',{name:`Скорость ×${other}`,exact:true}).count())await page.getByRole('button',{name:`Скорость ×${other}`,exact:true}).click();}
+   async function measure(value){
+    await speed(value);await page.getByRole('button',{name:'Продолжить',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.ab-arena canvas')?.dataset.paused==='false');
+    const before=await snapshot();await page.waitForTimeout(350);const after=await snapshot();await pause();
+    const rate=(after.presentation-before.presentation)/(after.at-before.at);assert.ok(rate>value*.7&&rate<value*1.3,`Actual presentation clock at ×${value}: ${rate}`);return rate;
+   }
+   for(const [wave,phase] of [[1,'entry'],[1,'fight'],[1,'march'],[2,'entry'],[2,'fight'],[2,'march'],[3,'boss'],[3,'fight']]){
+    await page.waitForFunction(({wave,phase})=>{const arena=document.querySelector('.ab-arena');return Number(arena?.dataset.battleWave)===wave&&arena?.dataset.battlePhase===phase&&arena.querySelector('canvas')?.dataset.presentationTime!==undefined;},{wave,phase},{timeout:replayTimeout});
+    await pause();await speed(1);await page.waitForTimeout(70);const before=await snapshot(),image=await canvas.screenshot();await page.waitForTimeout(160);const frozen=await snapshot();
+    for(const key of ['replay','entry','outro','presentation'])assert.equal(frozen[key],before[key],`${wave}/${phase}: frozen ${key}`);
+    assert.equal((await canvas.screenshot()).equals(image),true,`${wave}/${phase}: paused geometry and particles`);
+    await page.getByRole('button',{name:'Звук включён',exact:true}).click();assert.equal(await page.getByRole('button',{name:'Звук выключен',exact:true}).getAttribute('aria-pressed'),'false');
+    await page.getByRole('button',{name:'Звук выключен',exact:true}).click();const scheduled=await page.evaluate(()=>window.resourceProbe.scheduledSounds);await page.waitForTimeout(80);assert.equal(await page.evaluate(()=>window.resourceProbe.scheduledSounds),scheduled,'Unmuting while paused must not schedule sound');
+    const twice=await measure(2),normal=await measure(1);assert.ok(twice/normal>1.4);await page.screenshot({path:fileURLToPath(new URL(`phase-${wave}-${phase}-${width}.png`,directory))});
+    const previous=await canvas.elementHandle();await page.getByRole('button',{name:'Начать запись заново',exact:true}).click();
+    await page.waitForFunction(element=>!element.isConnected,previous);await page.waitForFunction(()=>{const arena=document.querySelector('.ab-arena');return arena?.dataset.battleWave==='1'&&arena.querySelector('canvas')?.dataset.replayTime==='0';});
+    assert.equal(await page.locator('.ab-arena canvas').count(),1);assert.equal(await page.locator('.ab-tickets').innerText(),balance);assert.deepEqual(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('heroes-summon-fixture')).profile),profile);
+    await page.waitForTimeout(40);assert.ok(await page.evaluate(()=>window.resourceProbe.contexts.size<=1));
+    results.push({width,height,wave,phase,pause:true,sound:true,normalRate:normal,twiceRate:twice,replay:true});
+    await speed(2);
+   }
+   await page.getByRole('heading',{name:'ПОБЕДА',exact:true}).waitFor({timeout:replayTimeout});const ended=await snapshot();await page.waitForTimeout(180);assert.equal((await snapshot()).presentation,ended.presentation);
+   await page.getByRole('button',{name:'Повторить запись',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.ab-arena canvas')?.dataset.replayTime==='0');
+   await openCampaign(page);await page.waitForFunction(()=>window.resourceProbe.contexts.size===0&&window.resourceProbe.frames.size===0);
+   assert.deepEqual(errors,[]);console.log(`Phase controls passed ${width}×${height}: eight phase checkpoints, frozen geometry, actual ×1/×2 clock, mute and restart from every phase`);
+  }catch(error){await page.screenshot({path:fileURLToPath(new URL(`phase-controls-failure-${width}.png`,directory))});throw error;}finally{await page.close();}
+ }
+ writeFileSync(new URL('phase-controls.json',directory),JSON.stringify(results,null,2));
+}

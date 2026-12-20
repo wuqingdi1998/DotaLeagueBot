@@ -11,6 +11,8 @@ import {
   textValue,
 } from "./season-admin-model";
 import { validateSeasonMatchParticipantEligibility } from "./season-match-participant-validation";
+import { syncSeasonLobbyGroupNotifications } from
+  "./season-lobby-notification-actions";
 import { applyConfiguredSeasonLobbyTeamNames } from
   "./season-lobby-team-name-settings";
 
@@ -281,6 +283,7 @@ export async function createSeasonMatch(
       parent.rows[0].tournament_id,
       actorDiscordId,
     );
+    await syncSeasonLobbyGroupNotifications(client, lobbyId);
     return { ok: true, id: created.rows[0].id };
   });
 }
@@ -370,6 +373,7 @@ export async function updateSeasonMatch(
       updated.rows[0].tournament_id,
       actorDiscordId,
     );
+    await syncSeasonLobbyGroupNotifications(client, updated.rows[0].lobby_id);
     return { ok: true };
   });
 }
@@ -383,13 +387,14 @@ export async function deleteSeasonMatch(
     const removed = await client.query<{
       id: number;
       tournament_id: number;
+      lobby_id: number;
     }>(
       `DELETE FROM season_matches match
        USING season_lobbies lobby, season_rounds round
        WHERE match.id = $1
          AND lobby.id = match.lobby_id
          AND round.id = lobby.round_id
-       RETURNING match.id::int, round.tournament_id::int`,
+       RETURNING match.id::int, round.tournament_id::int, lobby.id::int AS lobby_id`,
       [id],
     );
     if (!removed.rowCount) {
@@ -400,6 +405,7 @@ export async function deleteSeasonMatch(
       removed.rows[0].tournament_id,
       actorDiscordId,
     );
+    await syncSeasonLobbyGroupNotifications(client, removed.rows[0].lobby_id);
     return { ok: true };
   });
 }
