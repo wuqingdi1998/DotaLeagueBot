@@ -16,7 +16,7 @@ describe('authoritative autobattler',()=>{
     expect(first.frames.at(-1)?.units).toEqual(first.units);
     expect(first.events.some(event=>event.kind==='heal')).toBe(true);
     expect(first.events.some(event=>event.kind==='skill')).toBe(true);
-    expect(first.frames[30].units[0].x).not.toBe(first.frames[0].units[0].x);
+    expect(Math.hypot(first.frames[30].units[0].x-first.frames[0].units[0].x,first.frames[30].units[0].y-first.frames[0].units[0].y)).toBeGreaterThan(0);
     expect(first.frames.some(frame=>frame.units.some(unit=>unit.shield>0))).toBe(true);
     expect(first.frames.some(frame=>frame.units.some(unit=>unit.stunnedUntil>frame.time))).toBe(true);
   });
@@ -24,13 +24,11 @@ describe('authoritative autobattler',()=>{
     expect(simulate(starter,starter,1,.4).winner).toBe(0);
     expect(simulate(starter,starter,1,3).winner).toBe(1);
   });
-  it('runs balance compositions without invalid positions, resurrection or endless battles',()=>{
-    const teams=[starter,['veya','ruta','astra','flor','bastion'],['granit','bor','mirra','morok','echo'],['orion','selena','astra','flor','taiga'],['ten','zefir','nox','lira','sokol']];
-    for(const left of teams)for(const right of teams){
+  const teams=[starter,['veya','ruta','astra','flor','bastion'],['granit','bor','mirra','morok','echo'],['orion','selena','astra','flor','taiga'],['ten','zefir','nox','lira','sokol']];
+  it.each(teams.flatMap(left=>teams.map(right=>({left,right}))))('runs balance composition $left vs $right without invalid positions, resurrection or endless battles',({left,right})=>{
       const battle=simulate(left,right,21);expect(battle.duration).toBeLessThanOrEqual(90000);
       for(const unit of battle.units){expect(Number.isFinite(unit.hp)).toBe(true);expect(unit.x).toBeGreaterThanOrEqual(40);expect(unit.x).toBeLessThanOrEqual(960);}
       for(const unit of battle.units){const death=battle.frames.find(frame=>frame.units.find(other=>other.id===unit.id)!.hp===0);if(death){expect(battle.frames.filter(frame=>frame.time>=death.time).every(frame=>frame.units.find(other=>other.id===unit.id)!.hp===0)).toBe(true);expect(battle.events.filter(event=>event.actor===unit.id&&event.kind==='skill'&&event.time>death.time)).toHaveLength(0);}}
-    }
   });
   it('charges independent shards and uses exact rarity boundaries without hidden guarantees',()=>{
     const profile=newProfile();profile.goldenShards=2;profile.epic=99;profile.legendary=99;
@@ -53,7 +51,7 @@ describe('authoritative autobattler',()=>{
   it('awards a stage once and validates ownership and duplicate slots',()=>{
     const profile=newProfile();expect(rewardStage(profile,1,false)).toBe(0);expect(rewardStage(profile,1,true)).toBe(2);expect(rewardStage(profile,1,true)).toBe(0);expect(profile.unlocked).toBe(2);
     expect(()=>validateTeam(profile,starter)).not.toThrow();expect(()=>validateTeam(profile,Array(5).fill('bastion'))).toThrow();expect(()=>validateTeam(profile,['veya',...starter.slice(1)])).toThrow();
-    adminChange(profile,{command:'remove',hero:'iskra'});expect(profile.team).toEqual(['bastion',null,'ruta','orion','selena']);
+    adminChange(profile,{command:'remove',hero:'iskra'});expect(profile.team).toEqual(['bastion',null,null,null,null,null,'ruta','orion','selena']);
     adminChange(profile,{command:'campaign'});expect(profile.cleared).toEqual([]);expect(profile.unlocked).toBe(1);
     expect(()=>adminChange(profile,{command:'reset'})).toThrow();
   });

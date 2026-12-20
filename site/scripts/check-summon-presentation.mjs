@@ -1,8 +1,9 @@
+import {standardDesktopViewports} from './desktop-viewports.mjs';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 
 export async function checkSummonPresentation(browser,url,directory){
- for(const [width,height] of [[1920,1080],[390,844]]){
+ for(const [width,height] of standardDesktopViewports){
   const page=await browser.newPage({viewport:{width,height}});
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
@@ -73,6 +74,42 @@ export async function checkSummonPresentation(browser,url,directory){
   assert.equal(await automatic.locator('.ab-summon-card').count(),10);
   assert.equal(await automatic.evaluate(()=>JSON.parse(sessionStorage.getItem('heroes-summon-fixture')).history.length),1);
  }finally{await automatic.close();}
+ for(const scenario of ['pending-request','lost-response']){
+  const page=await browser.newPage({viewport:{width:1366,height:768}}),ids=[];
+  await page.addInitScript(mode=>{
+   if(mode==='pending-request')localStorage.setItem('lse-autobattler-summon',JSON.stringify({id:'12345678-1234-1234-1234-123456789abc',started:Date.now(),shard:'blue',count:10,owner:'fixture',revealed:0}));
+  },scenario);
+  try{
+   await page.goto(url+(scenario==='lost-response'?'/?fail-once=1':''));
+   if(scenario==='lost-response'){
+    await page.getByRole('button',{name:'Призыв',exact:true}).click();
+    await page.getByRole('button',{name:'Призвать 10 · 10 оск.',exact:true}).click();
+    await page.getByRole('button',{name:'Проверить результат',exact:true}).waitFor();
+    const pending=await page.evaluate(()=>JSON.parse(localStorage.getItem('lse-autobattler-summon')));ids.push(pending.id);
+    await page.getByRole('button',{name:'Проверить результат',exact:true}).click();
+   }
+   await page.getByRole('button',{name:'Пропустить и открыть все',exact:true}).waitFor({state:'visible'});
+   await page.getByRole('button',{name:'Пропустить и открыть все',exact:true}).waitFor({state:'visible'});
+   await page.waitForFunction(()=>!document.querySelector('.ab-summon-controls button:disabled'));
+   await page.getByRole('button',{name:'Пропустить и открыть все',exact:true}).click();
+   await page.getByRole('button',{name:'Продолжить',exact:true}).waitFor();
+   const saved=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('heroes-summon-fixture')));
+   assert.equal(saved.history.length,1);assert.equal(saved.profile.tickets,0);
+   assert.equal(saved.history[0].operation_id,ids[0]??'12345678-1234-1234-1234-123456789abc');
+   assert.equal(await page.locator('.ab-summon-card').count(),10);
+  }finally{await page.close();}
+ }
+
+ const reduced=await browser.newPage({viewport:{width:1366,height:768},reducedMotion:'reduce'});
+ try{
+  await reduced.goto(url);await reduced.getByRole('button',{name:'Призыв',exact:true}).click();
+  await reduced.getByRole('button',{name:'Призвать 1 · 1 оск.',exact:true}).click();
+  await reduced.getByRole('button',{name:'Пропустить',exact:true}).waitFor();
+  await reduced.getByRole('button',{name:'Пропустить',exact:true}).click();
+  await reduced.getByRole('button',{name:'Продолжить',exact:true}).waitFor();
+  await reduced.screenshot({path:fileURLToPath(new URL('summon-reduced-motion-1366.png',directory))});
+  assert.equal(await reduced.locator('.ab-summoned-hero').count(),1);
+ }finally{await reduced.close();}
  const motion=await browser.newPage({viewport:{width:1366,height:768},recordVideo:{dir:fileURLToPath(directory),size:{width:1366,height:768}}});
  try{
   await motion.goto(url);

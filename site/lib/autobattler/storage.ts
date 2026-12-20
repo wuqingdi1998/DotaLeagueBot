@@ -1,3 +1,4 @@
+import {GameRuleError} from './errors';
 import { transaction } from '@/lib/db';
 import { query } from '@/lib/db';
 import { newProfile, normalizeProfile, type Profile } from './progression';
@@ -21,7 +22,7 @@ export async function mutateProfile<T>(userId:string,operationId:string,action:s
     const locked=await client.query<{state:Profile}>('SELECT state FROM autobattler_profiles WHERE user_id=$1 FOR UPDATE',[userId]);
     const previous=await client.query<{action:string;result:T}>('SELECT action,result FROM autobattler_operations WHERE user_id=$1 AND operation_id=$2',[userId,operationId]);
     if(previous.rows[0]){
-      if(previous.rows[0].action!==action)throw new Error('Этот номер операции уже использован');
+      if(previous.rows[0].action!==action)throw new GameRuleError('Этот номер операции уже использован');
       return previous.rows[0].result;
     }
     const profile=normalizeProfile(locked.rows[0].state);const result=change(profile);

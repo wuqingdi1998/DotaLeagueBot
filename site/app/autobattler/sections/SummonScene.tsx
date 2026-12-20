@@ -1,4 +1,5 @@
 'use client';
+import {useSummonAudio} from '../hooks/useSummonAudio';
 import {useState,type CSSProperties} from 'react';
 import {shardDescription} from '@/lib/autobattler/shards';
 import {heroById} from '@/lib/autobattler/catalog';
@@ -13,7 +14,8 @@ export {pendingKey} from '../model/summonSequence';
 const rarityNames={Rare:'Редкий',Epic:'Эпический',Legendary:'Легендарный'};
 
 export default function SummonScene({data,onSummon,onLockChange}:{data:GameResponse;onLockChange:(value:boolean)=>void;onSummon:(input:Record<string,unknown>)=>Promise<GameResponse|undefined>}){
- const {phase,shard,setShard,results,revealed,rarity,isBatch,start,skip,finish}=useSummonSequence(data,onSummon,onLockChange);
+ const {phase,shard,setShard,results,revealed,rarity,isBatch,start,skip,finish,retry,isRejected}=useSummonSequence(data,onSummon,onLockChange);
+ const sound=useSummonAudio(phase,rarity,revealed);
  const [inspected,setInspected]=useState<number|null>(null);
  const isComplete=phase==='results';
  const showBoard=isBatch&&(phase==='opening'||isComplete)&&inspected===null;
@@ -23,7 +25,7 @@ export default function SummonScene({data,onSummon,onLockChange}:{data:GameRespo
  const displayRarity=hero?.rarity??(phase==='opening'?rarity:undefined);
  const heading=hero?.name??(showBoard?'Ваши новые союзники':phase==='idle'?'Портал призыва':'Астральный призыв');
  return <section className={`ab-summon-scene ab-summon-${phase} ab-shard-${shard} ${displayRarity?`ab-reveal-${displayRarity}`:''}`} aria-label="Астральный призыв">
-  <header className="ab-summon-heading">
+  <header className="ab-summon-heading"><button className="ab-summon-sound" aria-label={sound.isMuted?'Включить звук призыва':'Выключить звук призыва'} onClick={sound.toggle}>{sound.isMuted?'♪ ×':'♪'}</button>
    <small key={`${phase}-${revealed}-${inspected}`}>{displayRarity?rarityNames[displayRarity]:'СВЯТИЛИЩЕ ОСКОЛКОВ'}</small>
    <h2>{heading}</h2>
    {showBoard&&<span role="status">Открыто {revealed} из {results.length}</span>}
@@ -42,13 +44,13 @@ export default function SummonScene({data,onSummon,onLockChange}:{data:GameRespo
     </div>
     <p>{shardDescription(shard)}</p>
     {shard==='gold'&&<p>Золотой осколок — за первое завершение главы</p>}
-    <div>{[1,10].map(count=><button key={count} disabled={balance<count} onClick={()=>void start(count)} className="ab-primary">Призвать {count} · {count} оск.</button>)}</div>
+    <div>{[1,10].map(count=><button key={count} disabled={balance<count} onClick={()=>{void sound.unlock();void start(count);}} className="ab-primary">Призвать {count} · {count} оск.</button>)}</div>
    </>:isComplete?<>
     {hero&&<p>{roleNames[hero.role]} · Копий в коллекции: {data.profile.collection[hero.id]?.count??1}</p>}
     <div><button className="ab-primary" onClick={inspected!==null?()=>setInspected(null):finish}>{inspected!==null?'К результатам':'Продолжить'}</button></div>
    </>:phase==='error'?<>
-    <p>Не удалось получить результат. Если призыв состоялся, герои уже в коллекции.</p>
-    <div><button onClick={finish}>Закрыть</button></div>
+    <p>Нет подтверждения призыва. Повторная проверка использует тот же номер операции и не спишет осколки второй раз.</p>
+    <div>{isRejected?<button onClick={finish}>Закрыть</button>:<button onClick={()=>void retry()}>Проверить результат</button>}</div>
    </>:<>
     <p>{phase==='request'?'Связь со святилищем…':isBatch?'Карточки открываются по очереди':'Осколок пробуждается'}</p>
     <div><button disabled={!canSkip} onClick={skip}>{isBatch?'Пропустить и открыть все':'Пропустить'}</button></div>

@@ -17,11 +17,12 @@ export function SummonShrine({phase,shard,rarity,compact=false}:{phase:string;sh
    const width=Math.max(1,Math.round(bounds.width*density)),height=Math.max(1,Math.round(bounds.height*density));
    if(surface!.width!==width||surface!.height!==height){surface!.width=width;surface!.height=height;}
    const duration=phase==='opening'&&rarity?summonTiming[rarity]:2200;
-   drawSummonCrystal(ctx!,width,height,reduced?0:time,reduced?0:Math.min(1,(time-started)/duration),shard,phase,rarity,environment.complete&&environment.naturalWidth?environment:undefined);
+   drawSummonCrystal(ctx!,width,height,reduced?0:time,reduced?(phase==='opening'?.56:phase==='charge'?.5:0):Math.min(1,(time-started)/duration),shard,phase,rarity,environment.complete&&environment.naturalWidth?environment:undefined);
    if(!reduced)frame=requestAnimationFrame(draw);
   }
+  environment.onload=()=>{if(reduced)draw(performance.now());};
   frame=requestAnimationFrame(draw);
-  return ()=>cancelAnimationFrame(frame);
+  return ()=>{cancelAnimationFrame(frame);environment.onload=null;};
  },[phase,shard,rarity]);
  return <div className={`ab-shrine-stage ab-shrine-${phase} ${compact?'is-compact':''}`} aria-hidden="true"><canvas ref={canvas}/></div>;
 }

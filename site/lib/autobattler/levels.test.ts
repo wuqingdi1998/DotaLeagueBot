@@ -28,9 +28,9 @@ describe('hero levels and three abilities',()=>{
  it('runs basics, ultimates and role passives as separate combat mechanics',()=>{
   for(const hero of heroes)expect(heroAbilities(hero).map(item=>item.type)).toEqual(['Базовый навык','Ультимейт',hero.rarity==='Legendary'?'Лидерская пассивка':'Пассивка']);
   const battle=simulate(['bastion','iskra','veya','sokol','mirra'],['bastion','iskra','veya','sokol','mirra'],42);
-  expect(battle.events.some(event=>event.kind==='basic')).toBe(true);expect(battle.events.some(event=>event.kind==='skill')).toBe(true);expect(battle.events.some(event=>event.kind==='passive'&&event.actor==='0-3')).toBe(true);
+  expect(battle.events.some(event=>event.kind==='basic')).toBe(true);expect(battle.events.some(event=>event.kind==='skill')).toBe(true);expect(battle.events.some(event=>event.kind==='passive'&&event.actor===battle.units.find(unit=>unit.side===0&&unit.hero==='sokol')?.id)).toBe(true);
   expect(battle.units[0].defense).toBe(Math.round(heroById.bastion.defense*1.15));
   expect(battle.frames[0].units[4].energy).toBe(20);
-  const firstHeal=battle.events.find(event=>event.kind==='heal'&&event.actor==='0-2');expect(firstHeal?.time).toBe(3000);expect(firstHeal?.amount).toBeGreaterThan(0);
+  const firstHeal=battle.events.find(event=>event.kind==='heal'&&event.actor===battle.units.find(unit=>unit.side===0&&unit.hero==='veya')?.id);expect(firstHeal?.time).toBeGreaterThanOrEqual(3400);expect(battle.events.some(event=>event.actor===firstHeal?.actor&&event.kind==='prepare'&&event.action==='basic'&&event.time+(event.duration??0)===firstHeal?.time)).toBe(true);expect(firstHeal?.amount).toBeGreaterThan(0);
  });
 });

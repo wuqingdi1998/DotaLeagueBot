@@ -20,7 +20,7 @@ it('plays three waves with deterministic survivors and a walking interval',()=>{
  expect(simulateCampaign(starter,starter,42,5).waves).toHaveLength(1);
 });
 it('does not apply unconditional legendary stat bonuses',()=>{
- const team=['orion','selena',...starter.slice(2)];
+ const team=['orion','selena',...starter.filter(id=>id!=='orion'&&id!=='selena')];
  const battle=simulate(team,starter,42);
  for(const unit of battle.frames[0].units){
   const base=heroStats(heroById[unit.hero]);

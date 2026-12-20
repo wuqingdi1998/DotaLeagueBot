@@ -1,12 +1,14 @@
+import {heroCombatProfiles,type WeaponProfileId,type ActionProfile} from './weaponProfiles';
 export type Rarity = 'Rare' | 'Epic' | 'Legendary';
 export type Role = 'Tank' | 'Fighter' | 'Assassin' | 'Mage' | 'Marksman' | 'Support';
 export type Effect = 'damage' | 'heal' | 'shield' | 'stun' | 'poison' | 'haste' | 'drain' | 'weaken';
 export interface Hero {
+  weaponProfileId?:WeaponProfileId;actionProfiles?:Record<'attack'|'basic'|'skill',ActionProfile>;
   id: string; name: string; rarity: Rarity; role: Role; color: number;
   hp: number; attack: number; defense: number; interval: number; range: number; movement: number;
-  skill: { name: string; description: string; effect: Effect; power: number; targets: number; duration: number };
+  skill: { name: string; description: string; effect: Effect; power: number; targets: number; duration: number; poison?:{power:number;duration:number;interval:number} };
 }
-export const rules = { version: 6, step: 100, limit: 90000, initialTickets: 10, reward: 2,
+export const rules = { version: 17, step: 100, limit: 90000, initialTickets: 10, reward: 2,
   stageCount: 15 };
 const roles: Record<Role, [number, number, number, number, number, number, number]> = {
   Tank: [2200, 90, 65, 1400, 65, 85, 0x59d2c5],
@@ -53,9 +55,11 @@ const descriptions: Record<Effect,string> = {
 };
 const historicalHeroes: Hero[] = entries.map(([id,name,role,skill,effect,power,targets,duration,rarity='Rare']) => {
   const [hp,attack,defense,interval,range,movement,color] = roles[role];
-  return {id,name,role,rarity,hp,attack,defense,interval,range,movement,color,
+  return {...heroCombatProfiles[id],id,name,role,rarity,hp,attack,defense,interval,range,movement,color,
     skill:{name:skill,description:effect==='haste'?`Ускоряет атаки союзников на ${Math.round((power-1)*100)}%.`:descriptions[effect],effect,power,targets,duration}};
 });
+const selena=historicalHeroes.find(hero=>hero.id==='selena')!;
+selena.skill={...selena.skill,poison:{power:.1,duration:3000,interval:1000},description:'Наносит урон и поглощает 45% прямого урона. Выжившие поражённые враги получают яд: первый тик через секунду, повторное наложение обновляет срок без накопления.'};
 // Historical definitions only decode old saved replays; playable content is restricted below.
 export const activeHeroIds=['bastion','iskra','ruta','orion','selena'] as const;
 export const heroes=historicalHeroes.filter(hero=>activeHeroIds.some(id=>id===hero.id));

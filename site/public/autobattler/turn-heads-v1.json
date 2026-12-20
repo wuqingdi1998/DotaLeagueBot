@@ -1,0 +1,112 @@
+{
+  "frames": {
+    "selena": {
+      "frame": {
+        "x": 34,
+        "y": 200,
+        "w": 388,
+        "h": 341
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 388,
+        "h": 341
+      },
+      "sourceSize": {
+        "w": 388,
+        "h": 341
+      }
+    },
+    "bastion": {
+      "frame": {
+        "x": 474,
+        "y": 130,
+        "w": 369,
+        "h": 428
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 369,
+        "h": 428
+      },
+      "sourceSize": {
+        "w": 369,
+        "h": 428
+      }
+    },
+    "iskra": {
+      "frame": {
+        "x": 881,
+        "y": 121,
+        "w": 400,
+        "h": 422
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 422
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 422
+      }
+    },
+    "orion": {
+      "frame": {
+        "x": 1321,
+        "y": 104,
+        "w": 360,
+        "h": 449
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 449
+      },
+      "sourceSize": {
+        "w": 360,
+        "h": 449
+      }
+    },
+    "ruta": {
+      "frame": {
+        "x": 1771,
+        "y": 145,
+        "w": 365,
+        "h": 438
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 365,
+        "h": 438
+      },
+      "sourceSize": {
+        "w": 365,
+        "h": 438
+      }
+    }
+  },
+  "meta": {
+    "image": "turn-heads-v1.png",
+    "size": {
+      "w": 2172,
+      "h": 724
+    },
+    "scale": "1"
+  }
+}
