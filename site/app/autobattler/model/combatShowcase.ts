@@ -3,7 +3,7 @@ import {starter} from '@/lib/autobattler/catalog';
 import {simulateCampaign} from '@/lib/autobattler/campaign';
 
 /** Owner's animation preview uses real combat rules without touching an account or rewards. */
-export function combatShowcase(){return simulateCampaign(starter,starter,42,.2);}
+export function combatShowcase(){return simulateCampaign(starter,starter,42,.3);}
 
 export function balancedShowcase(){return simulateCampaign(starter,starter,71,.9);}
 export function crowdedShowcase(){return simulate(['bastion','iskra','orion','selena','ruta'],['orion','bastion','selena','iskra','ruta'],2026);}
