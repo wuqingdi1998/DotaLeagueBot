@@ -34,7 +34,7 @@ export function createMotionReview(Phaser:typeof PhaserType,control:{current:Mot
       const attack=current.phase==='Базовая атака'?attackPose(time,600):0,cast=current.phase==='Ультимейт'?attackPose(time,800,true):0;
       const turning=current.phase==='Разворот',turnProgress=clamp((time-300)/300),facing=turning&&turnProgress>=.5?-current.facing:current.facing;
       const hit=current.phase==='Попадание'?Math.sin(clamp((time-300)/220)*Math.PI):0,stride=Math.sin(time/130+index*1.7);
-      const scale=nativeSize/actor.size;actor.root.setPosition(width*(index+.5)/5+(current.phase==='Ходьба'?time/3000*100-50:0),ground+(death?dying.vertical:0)).setScale(facing*scale,scale).setRotation(death?dying.fall*1.48*current.facing:0).setAlpha(current.phase==='Смерть'?dying.alpha:1);
+      const scale=nativeSize/actor.size;actor.root.setPosition(width*(index+.5)/5+(current.phase==='Ходьба'?(time/3000*100-50)*current.facing:0),ground+(death?dying.vertical:0)).setScale(facing*scale,scale).setRotation(death?dying.fall*1.48*current.facing:0).setAlpha(current.phase==='Смерть'?dying.alpha:1);
       const bastion=hero==='bastion'?{...bastionMotion([],units[index].id,time),attackAge:current.phase==='Базовая атака'?time-600:undefined,ultimateAge:current.phase==='Ультимейт'?time-800:undefined}:undefined;
       const authored:AuthoredMotion={kind:current.phase==='Базовая атака'?'attack':current.phase==='Ультимейт'?'skill':undefined,age:current.phase==='Базовая атака'?time-600:current.phase==='Ультимейт'?time-800:undefined,windup:400,recovery:current.phase==='Ультимейт'?650:380,variant:0,key:current.phase,seed:17+index*143,isStunned:false};if(authored.age!==undefined&&(authored.age< -400||authored.age>authored.recovery)){authored.age=undefined;authored.kind=undefined;}
       actor.body.setRotation(0);actor.pose({isDead:current.phase==='Смерть',isTurning:turning&&turnProgress<1,turnProgress,bastion,authoredMotion:hero!=='bastion'?authored:undefined,ground:{x:actor.root.x,y:actor.root.y,facing,scale:nativeSize/150},stride,isWalking:current.phase==='Ходьба',attack,cast,hit,death,fallAngle:Math.abs(actor.root.rotation),time:death?dying.poseAge:time});
@@ -51,3 +51,4 @@ export function createMotionReview(Phaser:typeof PhaserType,control:{current:Mot
    }
 
 }
+
