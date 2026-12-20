@@ -43,16 +43,21 @@ export default async function SeasonLobbyRoomPage({
       `/api/auth/discord?returnTo=${encodeURIComponent(`/season-lobby/${matchId}`)}`,
     );
   }
-  if (isDraftSpectator(user.discordId, matchId)) {
+  if (!user.isAdmin && isDraftSpectator(user.discordId, matchId)) {
     const draft = await loadFearlessDraftSnapshot(user, { seasonMatchId: matchId });
     return <PlatformShell user={user}>
       <DraftBroadcast initialDraft={draft} matchId={matchId} />
     </PlatformShell>;
   }
   const { room, draft } = await loadRoomPage(user, matchId);
+  const broadcast = room.usesFearlessDraft && !room.currentUserTeamSide &&
+    isDraftSpectator(user.discordId, matchId, user.isAdmin)
+    ? await loadFearlessDraftSnapshot(user, { seasonMatchId: matchId })
+    : null;
   return (
     <PlatformShell user={user}>
       <SeasonLobbyRoomScreen initialRoom={room} initialDraft={draft} />
+      {broadcast && <DraftBroadcast initialDraft={broadcast} matchId={matchId} />}
     </PlatformShell>
   );
 }

@@ -4,6 +4,6 @@ export const finalsBroadcast = {
   discordId: "387968063993282580",
 } as const;
 
-export function isDraftSpectator(discordId: string, matchId?: number) {
-  return matchId === finalsBroadcast.matchId && discordId === finalsBroadcast.discordId;
+export function isDraftSpectator(discordId: string, matchId?: number, isAdmin = false) {
+  return matchId === finalsBroadcast.matchId && (isAdmin || discordId === finalsBroadcast.discordId);
 }

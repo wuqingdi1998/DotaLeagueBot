@@ -10,7 +10,7 @@ export function DraftBroadcast({ initialDraft, matchId }: {
 }) {
   const controller = useFearlessDraft(initialDraft, matchId);
   return (
-    <main className="season-room-page">
+    <div className="season-room-page">
       <section className="season-room-draft">
         {controller.snapshot.series ? (
           <FearlessDraftScreen initialSnapshot={initialDraft} controller={controller}
@@ -19,6 +19,6 @@ export function DraftBroadcast({ initialDraft, matchId }: {
           <p role="status">{controller.error || "Ожидаем начала драфта…"}</p>
         )}
       </section>
-    </main>
+    </div>
   );
 }

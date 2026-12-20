@@ -72,7 +72,7 @@ beforeEach(async () => {
 });
 
 describe("real SQL snapshots keep official lobbies and training separate", () => {
-  it("limits the broadcast to one account and match without team previews or presence", async () => {
+  it("limits the broadcast to the streamer and organizers of this final without team previews or presence", async () => {
     const { matchId, discordId } = finalsBroadcast;
     await database.exec(`INSERT INTO season_matches(id) VALUES (${matchId});
       INSERT INTO season_match_rooms(match_id, team_a_captain_id, team_b_captain_id)
@@ -84,6 +84,10 @@ describe("real SQL snapshots keep official lobbies and training separate", () =>
     const stream = await loadFearlessDraftSnapshot(viewer(discordId), options);
     expect(stream.series).toMatchObject({ id: 1, map: { previewHeroId: null, heroSuggestions: [] } });
     expect(stream.lobbyPlayers).toHaveLength(10);
+    const admin = { ...viewer("0"), isAdmin: true };
+    const broadcast = await loadFearlessDraftSnapshot(admin, options);
+    expect(broadcast.series).toMatchObject({ id: 1, map: { previewHeroId: null, heroSuggestions: [] } });
+    expect((await loadFearlessDraftSnapshot(admin, { seasonMatchId: 11 })).series).toBeNull();
     expect((await loadFearlessDraftSnapshot(viewer("10012"), options)).series).toBeNull();
     expect((await loadFearlessDraftSnapshot(viewer(discordId), { seasonMatchId: 11 })).series).toBeNull();
     expect((await database.query("SELECT * FROM draft_presence")).rows).toEqual([]);

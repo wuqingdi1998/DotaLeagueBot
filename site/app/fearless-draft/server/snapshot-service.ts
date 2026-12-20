@@ -69,6 +69,7 @@ type MapRow = {
 async function loadSeries(
   client: PoolClient,
   playerId: string,
+  isAdmin: boolean,
   seasonMatchId?: number,
 ): Promise<DraftSeriesSnapshot | null> {
   const seriesResult = await client.query<SeriesRow>(
@@ -99,7 +100,7 @@ async function loadSeries(
       ["CHOOSING", "DRAFTING", "MAP_COMPLETE"],
       seasonMatchId ?? null,
       ["CHOOSING", "DRAFTING", "MAP_COMPLETE", "COMPLETE"],
-      isDraftSpectator(playerId, seasonMatchId),
+      isDraftSpectator(playerId, seasonMatchId, isAdmin),
     ],
   );
   const series = seriesResult.rows[0];
@@ -244,7 +245,7 @@ export async function loadFearlessDraftSnapshot(
   options: { seasonMatchId?: number } = {},
 ): Promise<FearlessDraftSnapshot> {
   return transaction(async (client) => {
-    const series = await loadSeries(client, user.discordId, options.seasonMatchId);
+    const series = await loadSeries(client, user.discordId, user.isAdmin, options.seasonMatchId);
     const { isWaiting, invitations, waitingPlayers } = series || options.seasonMatchId
       ? { isWaiting: false, invitations: [], waitingPlayers: [] }
       : await loadDraftQueueSnapshot(client, user.discordId);
