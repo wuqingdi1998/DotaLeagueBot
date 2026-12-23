@@ -46,14 +46,14 @@
 }
 
 .season-placement p a {
-  color: var(--blue-deep);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
 }
 
 .season-placement p a:hover,
 .season-placement p a:focus-visible {
-  color: var(--text);
+  color: var(--blue-strong);
 }
 
 .season-fast-cup-results {
