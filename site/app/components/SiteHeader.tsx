@@ -132,7 +132,7 @@ export function SiteHeader({
         aria-label={isLinka ? "LinkA" : "Linken's Sphere Esports"}
       >
         <Image
-          src={isLinka ? "/linka-logo.png" : "/linkens-sphere-logo.png"}
+          src={isLinka ? "/linka-site-logo.png" : "/linkens-sphere-logo.png"}
           alt=""
           width={48}
           height={48}

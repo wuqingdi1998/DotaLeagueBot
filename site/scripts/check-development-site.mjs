@@ -98,7 +98,9 @@ try {
     await wordmark.waitFor();
     assert.ok(await page.evaluate(async () => (await document.fonts.load('800 18px Unbounded', 'LinkA')).length > 0));
     assert.ok(await wordmark.evaluate(node => node.scrollWidth <= node.clientWidth));
-    assert.ok(await page.locator(".brand-linka img").evaluate(node => node.complete && node.naturalWidth > 0));
+    const logo = page.locator(".brand-linka img");
+    assert.equal(await logo.getAttribute("src"), "/linka-site-logo.png");
+    assert.ok(await logo.evaluate(node => node.complete && node.naturalWidth > 0));
     assert.equal(await page.getByRole("link", { name: "Открыть кубок" }).getAttribute("href"), "/tournaments/league-cup-season-9");
     assert.equal(await page.locator(".season-primary-grid .season-placement.is-winner").count(), 3);
     const leaguePlacements = page.locator(".season-league-card .season-placement");
@@ -114,6 +116,16 @@ try {
       assert.equal(await placement.locator('a[href^="/players/"]').count(), 6);
     }
     assert.equal(await cupPlacements.getByRole("link", { name: "Открыть профиль игрока DiroJu" }).getAttribute("href"), "/players/922814738");
+    const profileLinks = page.locator('.season-primary-grid .season-placement a[href^="/players/"]');
+    assert.equal(await profileLinks.count(), 38);
+    assert.ok(await profileLinks.evaluateAll(links => links.every(link => {
+      const style = getComputedStyle(link);
+      const rosterStyle = getComputedStyle(link.parentElement);
+      const teamStyle = getComputedStyle(link.closest(".season-placement").querySelector(".season-placement-heading strong"));
+      return style.textDecorationLine === "none"
+        && style.color === rosterStyle.color
+        && parseFloat(style.fontSize) <= parseFloat(teamStyle.fontSize);
+    })));
     const fastCups = page.locator(".season-fast-cup-results article");
     assert.equal(await fastCups.count(), 3);
     for (const card of await fastCups.all()) {
