@@ -10,8 +10,11 @@ async function observeReplay(page, checkpoint, previousCanvas) {
   // Record the first tick and pause at the checkpoint before the runner polls.
   const observation=window.replayObservation={startsAtZero:false,pausedAt:null};
   const observer=new MutationObserver(records=>{
-   const arena=document.querySelector('.ab-arena'),canvas=arena?.querySelector('canvas');
-   if(!canvas||previousCanvas?.isConnected||canvas.dataset.replayTime===undefined) return;
+   // Phaser can briefly keep the old canvas connected while the next one starts.
+   const canvas=Array.from(document.querySelectorAll('.ab-arena canvas'))
+    .find(candidate=>candidate!==previousCanvas&&candidate.dataset.replayTime!==undefined);
+   if(!canvas) return;
+   const arena=canvas.closest('.ab-arena');
    if(canvas.dataset.replayTime==='0'||records.some(record=>
     record.target===canvas&&record.attributeName==='data-replay-time'&&record.oldValue==='0'
    )) observation.startsAtZero=true;
@@ -80,7 +83,18 @@ export async function checkPhaseControls(browser,url,directory){
     await observeReplay(page,nextCheckpoint?.join("/")??null,previous);
     await page.getByRole('button',{name:'Начать запись заново',exact:true}).click();
     await page.waitForFunction(element=>!element.isConnected,previous);
-    await page.waitForFunction(()=>window.replayObservation?.startsAtZero===true);
+    await page.waitForFunction(()=>window.replayObservation?.startsAtZero===true)
+     .catch(async error=>{
+      const state=await page.evaluate(()=>({
+       ...window.replayObservation,
+       canvases:Array.from(document.querySelectorAll('.ab-arena canvas'),canvas=>({
+        replayTime:canvas.dataset.replayTime,
+        presentationTime:canvas.dataset.presentationTime,
+        paused:canvas.dataset.paused,
+       })),
+      }));
+      throw new Error(`Restart after ${wave}/${phase} at ${width}×${height} missed the opening frame: ${JSON.stringify({state,errors})}`,{cause:error});
+     });
     await previous.dispose();
     assert.equal(await page.locator('.ab-arena canvas').count(),1);assert.equal(await page.locator('.ab-tickets').innerText(),balance);assert.deepEqual(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('heroes-summon-fixture')).profile),profile);
     await page.waitForTimeout(40);assert.ok(await page.evaluate(()=>window.resourceProbe.contexts.size<=1));
