@@ -19,7 +19,7 @@ function getLegacyBrand() {
   return window.localStorage.getItem(legacyBrandKey) === "true";
 }
 
-export function setLegacyBrand(isLegacy: boolean) {
+function setLegacyBrand(isLegacy: boolean) {
   window.localStorage.setItem(legacyBrandKey, String(isLegacy));
   window.dispatchEvent(new Event(brandChangeEvent));
 }
@@ -38,4 +38,13 @@ export function DevelopmentBrandProvider({ isEnabled, children }: {
 
 export function useLinkaBrand() {
   return useContext(DevelopmentBrandContext);
+}
+
+export function BrandToggle({ className }: { className: string }) {
+  const isLinka = useLinkaBrand();
+  return (
+    <button type="button" className={className} onClick={() => setLegacyBrand(isLinka)}>
+      {isLinka ? "Вернуть прежний логотип и название" : "Показать Linka"}
+    </button>
+  );
 }

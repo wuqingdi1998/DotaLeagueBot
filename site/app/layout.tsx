@@ -63,7 +63,7 @@ export default function RootLayout({
         <LocalTimeHints />
         <PreventSpaceScroll />
         <SiteBreakWatcher />
-        <DevelopmentBrandProvider isEnabled={isDevelopmentSite()}>
+        <DevelopmentBrandProvider isEnabled>
           <DevelopmentTools />
           <CompendiumAvailabilityProvider isEnabled={!isDevelopmentSite()}>
             <OctoberClanBadgesProvider>

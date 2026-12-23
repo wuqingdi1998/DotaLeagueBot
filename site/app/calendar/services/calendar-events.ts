@@ -1,14 +1,12 @@
-import { isDevelopmentSite } from "@/lib/development/environment";
 import { one, query } from "@/lib/db";
 import {
-  seasonCalendar,
   winterCalendar,
   type SeasonCalendarEvent,
   type SeasonCalendarEventInput,
 } from "@/lib/season-calendar";
 
 export function getCalendarSchedule() {
-  return isDevelopmentSite() ? winterCalendar : seasonCalendar;
+  return winterCalendar;
 }
 
 type CalendarEventRow = {
