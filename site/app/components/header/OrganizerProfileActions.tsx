@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FiArchive, FiCrosshair, FiGrid } from "react-icons/fi";
 import { CUP_CONSTRUCTOR_HREF } from "@/app/organizer/cup/model/cup-board";
 import { OrganizerAccess } from "@/app/tournaments/OrganizerAccess";
+import { BrandToggle } from "../development/DevelopmentBrand";
 import type { SessionUser } from "../SiteHeader";
 
 export function OrganizerProfileActions({
@@ -24,6 +25,7 @@ export function OrganizerProfileActions({
       <Link className="profile-popover-link" href="/fearless-draft" onClick={closeMenu}>
         Fearless Draft <FiCrosshair aria-hidden="true" />
       </Link>
+      <BrandToggle className="profile-popover-link" />
       <OrganizerAccess user={user} manageHref={manageHref} />
     </div>
   );
