@@ -16,6 +16,8 @@ export async function checkPhaseControls(browser,url,directory){
    await page.goto(url);await page.getByRole('button',{name:'Разработчик',exact:true}).click();await page.getByRole('button',{name:'Бои',exact:true}).click();
    const profile=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('heroes-summon-fixture')).profile),balance=await page.locator('.ab-tickets').innerText();await page.getByRole('button',{name:'Образец анимаций · 3 волны',exact:true}).click();
    const canvas=page.locator('.ab-arena canvas');
+   // A screen capture of the canvas bounds also captures the pause menu and its backdrop blur.
+   const arenaFrame=()=>canvas.evaluate(canvas=>canvas.toDataURL('image/png'));
    const snapshot=()=>canvas.evaluate(canvas=>({replay:canvas.dataset.replayTime,entry:canvas.dataset.entryTime,outro:canvas.dataset.outroTime,presentation:Number(canvas.dataset.presentationTime),paused:canvas.dataset.paused,at:performance.now()}));
    async function pause(){await page.getByRole('button',{name:'Пауза',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.ab-arena canvas')?.dataset.paused==='true');}
    async function speed(value){const other=value===1?2:1;if(await page.getByRole('button',{name:`Скорость ×${other}`,exact:true}).count())await page.getByRole('button',{name:`Скорость ×${other}`,exact:true}).click();}
@@ -26,12 +28,14 @@ export async function checkPhaseControls(browser,url,directory){
    }
    for(const [wave,phase] of [[1,'entry'],[1,'fight'],[1,'march'],[2,'entry'],[2,'fight'],[2,'march'],[3,'boss'],[3,'fight']]){
     await page.waitForFunction(({wave,phase})=>{const arena=document.querySelector('.ab-arena');return Number(arena?.dataset.battleWave)===wave&&arena?.dataset.battlePhase===phase&&arena.querySelector('canvas')?.dataset.presentationTime!==undefined;},{wave,phase},{timeout:replayTimeout});
-    await pause();await speed(1);await page.waitForTimeout(70);const before=await snapshot(),image=await canvas.screenshot();await page.waitForTimeout(160);const frozen=await snapshot();
+    await pause();await speed(1);await page.waitForTimeout(70);const before=await snapshot(),image=await arenaFrame();await page.waitForTimeout(160);const frozen=await snapshot();
     for(const key of ['replay','entry','outro','presentation'])assert.equal(frozen[key],before[key],`${wave}/${phase}: frozen ${key}`);
-    assert.equal((await canvas.screenshot()).equals(image),true,`${wave}/${phase}: paused geometry and particles`);
+    assert.equal(await arenaFrame()===image,true,`${wave}/${phase}: paused geometry and particles`);
     await page.getByRole('button',{name:'Звук включён',exact:true}).click();assert.equal(await page.getByRole('button',{name:'Звук выключен',exact:true}).getAttribute('aria-pressed'),'false');
     await page.getByRole('button',{name:'Звук выключен',exact:true}).click();const scheduled=await page.evaluate(()=>window.resourceProbe.scheduledSounds);await page.waitForTimeout(80);assert.equal(await page.evaluate(()=>window.resourceProbe.scheduledSounds),scheduled,'Unmuting while paused must not schedule sound');
-    const twice=await measure(2),normal=await measure(1);assert.ok(twice/normal>1.4);await page.screenshot({path:fileURLToPath(new URL(`phase-${wave}-${phase}-${width}.png`,directory))});
+    const twice=await measure(2),normal=await measure(1);assert.ok(twice/normal>1.4);
+    if(wave===1&&phase==='entry')assert.ok(await arenaFrame()!==image,'Arena pixels change when playback resumes');
+    await page.screenshot({path:fileURLToPath(new URL(`phase-${wave}-${phase}-${width}.png`,directory))});
     const previous=await canvas.elementHandle();await page.getByRole('button',{name:'Начать запись заново',exact:true}).click();
     await page.waitForFunction(element=>!element.isConnected,previous);await page.waitForFunction(()=>{const arena=document.querySelector('.ab-arena');return arena?.dataset.battleWave==='1'&&arena.querySelector('canvas')?.dataset.replayTime==='0';});
     assert.equal(await page.locator('.ab-arena canvas').count(),1);assert.equal(await page.locator('.ab-tickets').innerText(),balance);assert.deepEqual(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('heroes-summon-fixture')).profile),profile);
