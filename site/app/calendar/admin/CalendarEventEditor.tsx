@@ -7,7 +7,7 @@ import {
   calendarEventTitleMaxLength,
   calendarEventUrlMaxLength,
   parseSeasonCalendarEventInput,
-  seasonCalendar,
+  type CalendarSchedule,
   SeasonCalendarValidationError,
   type SeasonCalendarEvent,
   type SeasonCalendarEventInput,
@@ -15,6 +15,7 @@ import {
 
 type CalendarEventEditorProps = {
   events: SeasonCalendarEvent[];
+  schedule: CalendarSchedule;
   onSave: (
     input: SeasonCalendarEventInput,
     existingId: number | null,
@@ -32,11 +33,12 @@ function eventDateLabel(date: string) {
 
 export function CalendarEventEditor({
   events,
+  schedule,
   onSave,
   onDelete,
 }: CalendarEventEditorProps) {
   const [editingId, setEditingId] = useState<number | null>(null);
-  const [date, setDate] = useState<string>(seasonCalendar.firstDate);
+  const [date, setDate] = useState<string>(schedule.firstDate);
   const [title, setTitle] = useState("");
   const [url, setUrl] = useState("");
   const [color, setColor] = useState<string>(calendarEventColors[0]);
@@ -45,7 +47,7 @@ export function CalendarEventEditor({
 
   function resetForm() {
     setEditingId(null);
-    setDate(seasonCalendar.firstDate);
+    setDate(schedule.firstDate);
     setTitle("");
     setUrl("");
     setColor(calendarEventColors[0]);
@@ -65,7 +67,7 @@ export function CalendarEventEditor({
     setIsSaving(true);
     setMessage("");
     try {
-      const input = parseSeasonCalendarEventInput({ date, title, color, url });
+      const input = parseSeasonCalendarEventInput({ date, title, color, url }, schedule);
       await onSave(input, editingId);
       setMessage(editingId ? "Событие обновлено" : "Событие добавлено");
       resetForm();
@@ -114,8 +116,8 @@ export function CalendarEventEditor({
           <input
             type="date"
             value={date}
-            min={seasonCalendar.firstDate}
-            max={seasonCalendar.lastDate}
+            min={schedule.firstDate}
+            max={schedule.lastDate}
             onChange={(event) => setDate(event.target.value)}
             required
           />

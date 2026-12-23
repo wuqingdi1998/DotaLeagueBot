@@ -10,29 +10,35 @@ import {
   seasonPeriod,
   type SeasonTournamentLinks,
 } from "../model/season-overview-model";
+import { SeasonPlacements } from "../components/SeasonPlacements";
+import { LeagueWinners } from "../components/LeagueWinners";
+import { leagueCupPlacements } from "../model/season-nine-results";
+import { FastCupResults } from "./FastCupResults";
 import { FastCupsOverview } from "./FastCupsOverview";
 
 type SeasonOverviewPageProps = {
   currentMoscowDate: string;
+  isSeasonComplete: boolean;
   isOrganizer: boolean;
   tournamentLinks: SeasonTournamentLinks;
 };
 
 export function SeasonOverviewPage({
   currentMoscowDate,
+  isSeasonComplete,
   isOrganizer,
   tournamentLinks,
 }: SeasonOverviewPageProps) {
   const leagueCupHref =
     tournamentLinks[leagueCupOverview.linkId] ??
-    leagueCupOverview.tournamentHref;
+    (isSeasonComplete ? `/tournaments/${leagueCupOverview.linkId}` : leagueCupOverview.tournamentHref);
 
   return (
     <section className="season-overview" aria-labelledby="season-title">
       <header className="season-overview-heading">
         <div className="season-overview-copy">
           <div className="season-overview-title-row">
-            <h1 id="season-title">Сезон</h1>
+            <h1 id="season-title">{isSeasonComplete ? "9-й сезон завершён" : "Сезон"}</h1>
             <span>{seasonPeriod}</span>
             <Link
               className="season-title-calendar-link"
@@ -43,14 +49,15 @@ export function SeasonOverviewPage({
               <FiArrowRight aria-hidden="true" />
             </Link>
           </div>
-          <p>{seasonIntroduction}</p>
+          {!isSeasonComplete && <p>{seasonIntroduction}</p>}
         </div>
       </header>
 
       <div className="season-primary-grid">
-        <LeagueOverviewCard />
+        <LeagueOverviewCard results={isSeasonComplete ? <LeagueWinners /> : undefined} />
         <LeagueCupOverviewCard
           tournamentHref={leagueCupHref}
+          results={isSeasonComplete ? <SeasonPlacements placements={leagueCupPlacements} winnerPrize={leagueCupOverview.prize} /> : undefined}
           linkEditor={
             isOrganizer && !leagueCupHref ? (
               <SeasonTournamentLinkEditor
@@ -61,11 +68,15 @@ export function SeasonOverviewPage({
           }
         />
       </div>
-      <FastCupsOverview
-        currentMoscowDate={currentMoscowDate}
-        isOrganizer={isOrganizer}
-        tournamentLinks={tournamentLinks}
-      />
+      {isSeasonComplete ? (
+        <FastCupResults tournamentLinks={tournamentLinks} />
+      ) : (
+        <FastCupsOverview
+          currentMoscowDate={currentMoscowDate}
+          isOrganizer={isOrganizer}
+          tournamentLinks={tournamentLinks}
+        />
+      )}
     </section>
   );
 }

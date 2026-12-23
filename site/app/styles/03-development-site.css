@@ -106,3 +106,13 @@ body:has(.community-shell) .development-info-button {
     font-size: 18px;
   }
 }
+
+.development-brand-toggle {
+  justify-self: start;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--site-corner);
+  background: var(--surface-blue);
+  color: var(--text);
+  cursor: pointer;
+}

@@ -6,6 +6,7 @@ import { PreventSpaceScroll } from "./components/PreventSpaceScroll";
 import { SiteBreakWatcher } from "./components/SiteBreakWatcher";
 import { HeaderNavigationAnimation } from "./components/header/HeaderNavigationAnimation";
 import { OctoberClanBadgesProvider } from "./components/october-clan-badges/OctoberClanBadgesProvider";
+import { DevelopmentBrandProvider } from "./components/development/DevelopmentBrand";
 import { DevelopmentTools } from "./components/development/DevelopmentTools";
 import { isDevelopmentSite } from "@/lib/development/environment";
 import { CompendiumAvailabilityProvider } from "./components/compendium-access/CompendiumAvailability";
@@ -62,12 +63,14 @@ export default function RootLayout({
         <LocalTimeHints />
         <PreventSpaceScroll />
         <SiteBreakWatcher />
-        <DevelopmentTools />
-        <CompendiumAvailabilityProvider isEnabled={!isDevelopmentSite()}>
-          <OctoberClanBadgesProvider>
-            <HeaderNavigationAnimation>{children}</HeaderNavigationAnimation>
-          </OctoberClanBadgesProvider>
-        </CompendiumAvailabilityProvider>
+        <DevelopmentBrandProvider isEnabled={isDevelopmentSite()}>
+          <DevelopmentTools />
+          <CompendiumAvailabilityProvider isEnabled={!isDevelopmentSite()}>
+            <OctoberClanBadgesProvider>
+              <HeaderNavigationAnimation>{children}</HeaderNavigationAnimation>
+            </OctoberClanBadgesProvider>
+          </CompendiumAvailabilityProvider>
+        </DevelopmentBrandProvider>
       </body>
     </html>
   );

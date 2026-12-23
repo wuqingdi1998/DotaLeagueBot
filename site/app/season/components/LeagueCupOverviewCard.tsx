@@ -6,11 +6,13 @@ import { leagueCupOverview } from "../model/season-overview-model";
 type LeagueCupOverviewCardProps = {
   tournamentHref: string | null;
   linkEditor?: ReactNode;
+  results?: ReactNode;
 };
 
 export function LeagueCupOverviewCard({
   tournamentHref,
   linkEditor,
+  results,
 }: LeagueCupOverviewCardProps) {
   return (
     <article id="league-cup" className="season-feature-card season-cup-card">
@@ -27,32 +29,36 @@ export function LeagueCupOverviewCard({
         {leagueCupOverview.period}
       </p>
 
-      <p className="season-card-summary">{leagueCupOverview.summary}</p>
+      {results ?? (
+        <>
+          <p className="season-card-summary">{leagueCupOverview.summary}</p>
 
-      <div className="season-registration-callout">
-        <FiUserCheck aria-hidden="true" />
-        <strong>{leagueCupOverview.roster}</strong>
-      </div>
+          <div className="season-registration-callout">
+            <FiUserCheck aria-hidden="true" />
+            <strong>{leagueCupOverview.roster}</strong>
+          </div>
 
-      <div className="season-scoring-line">
-        <FiStar aria-hidden="true" />
-        <div>
-          <strong>{leagueCupOverview.groupStage}</strong>
-          <span>{leagueCupOverview.playoffs}</span>
-        </div>
-      </div>
+          <div className="season-scoring-line">
+            <FiStar aria-hidden="true" />
+            <div>
+              <strong>{leagueCupOverview.groupStage}</strong>
+              <span>{leagueCupOverview.playoffs}</span>
+            </div>
+          </div>
 
-      <div className="season-league-outcome">
-        <div className="season-final-callout">
-          <strong>{leagueCupOverview.stageTimelineLabel}</strong>
-          <span>{leagueCupOverview.stageTimelineExplanation}</span>
-        </div>
-        <div className="season-prize">
-          <FiAward aria-hidden="true" />
-          <span>Призовой фонд</span>
-          <strong>{leagueCupOverview.prize}</strong>
-        </div>
-      </div>
+          <div className="season-league-outcome">
+            <div className="season-final-callout">
+              <strong>{leagueCupOverview.stageTimelineLabel}</strong>
+              <span>{leagueCupOverview.stageTimelineExplanation}</span>
+            </div>
+            <div className="season-prize">
+              <FiAward aria-hidden="true" />
+              <span>Призовой фонд</span>
+              <strong>{leagueCupOverview.prize}</strong>
+            </div>
+          </div>
+        </>
+      )}
 
       <div className="season-card-action">
         {tournamentHref ? (

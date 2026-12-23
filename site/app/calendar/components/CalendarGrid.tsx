@@ -2,7 +2,7 @@ import {
   buildCalendarPeriodSegments,
   buildSeasonCalendarMonths,
   calendarWeekdayLabels,
-  seasonCalendar,
+  type CalendarSchedule,
   type SeasonCalendarEvent,
 } from "@/lib/season-calendar";
 import { CalendarPeriodOutline } from "./CalendarPeriodOutline";
@@ -27,11 +27,13 @@ function calendarDayClassName(
 export function CalendarGrid({
   currentMoscowDate,
   events,
+  schedule,
 }: {
   currentMoscowDate: string;
   events: SeasonCalendarEvent[];
+  schedule: CalendarSchedule;
 }) {
-  const months = buildSeasonCalendarMonths(events);
+  const months = buildSeasonCalendarMonths(events, schedule);
 
   return (
     <div className="season-calendar-grid">
@@ -39,7 +41,7 @@ export function CalendarGrid({
         <article className="season-calendar-month" key={month.monthIndex}>
           <header>
             <h2>{month.name}</h2>
-            <span>{seasonCalendar.year}</span>
+            <span>{month.year}</span>
           </header>
           <div className="calendar-weekdays" aria-hidden="true">
             {calendarWeekdayLabels.map((weekday) => (
@@ -49,7 +51,7 @@ export function CalendarGrid({
           <div
             className="calendar-days"
             role="grid"
-            aria-label={`${month.name} ${seasonCalendar.year}`}
+            aria-label={`${month.name} ${month.year}`}
           >
             {month.days.map((day, cellIndex) => (
               <div
@@ -88,7 +90,7 @@ export function CalendarGrid({
                 )}
               </div>
             ))}
-            {buildCalendarPeriodSegments(month).map((period) => (
+            {buildCalendarPeriodSegments(month, schedule.periods).map((period) => (
               <CalendarPeriodOutline key={period.id} period={period} />
             ))}
           </div>

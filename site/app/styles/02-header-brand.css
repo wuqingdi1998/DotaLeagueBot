@@ -1,0 +1,19 @@
+@font-face {
+  font-family: "Unbounded";
+  src: url("/fonts/unbounded-extrabold-linka.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+.brand-linka strong {
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(18px, 2.4vw, 29px);
+  font-weight: 800;
+}
+
+@container site-brand (max-width: 205px) {
+  .site-header .brand-linka > span {
+    display: flex;
+  }
+}

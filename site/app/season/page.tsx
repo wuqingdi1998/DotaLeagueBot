@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PlatformShell } from "@/app/tournaments/TournamentsHub";
+import { isDevelopmentSite } from "@/lib/development/environment";
 import { getSession } from "@/lib/auth";
 import { moscowDateKey } from "@/lib/moscow-date-time";
 import { getSeasonTournamentLinks } from "./services/season-tournament-links";
@@ -22,6 +23,7 @@ export default async function SeasonPage() {
     <PlatformShell user={user}>
       <SeasonOverviewPage
         currentMoscowDate={currentMoscowDate}
+        isSeasonComplete={isDevelopmentSite()}
         isOrganizer={Boolean(user?.isAdmin)}
         tournamentLinks={tournamentLinks}
       />

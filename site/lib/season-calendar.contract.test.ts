@@ -96,7 +96,7 @@ describe("season nine calendar contract", () => {
   });
 
   it("shows the league cup as a hoverable period outline", () => {
-    expect(grid).toContain("buildCalendarPeriodSegments(month)");
+    expect(grid).toContain("buildCalendarPeriodSegments(month, schedule.periods)");
     expect(periodOutline).toContain('className="calendar-period-outline"');
     expect(periodOutline).toContain("data-tooltip={period.title}");
     expect(periodOutline).toContain("aria-label={period.title}");

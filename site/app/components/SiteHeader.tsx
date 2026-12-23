@@ -11,6 +11,7 @@ import { SiBoosty } from "react-icons/si";
 import { getAuthErrorMessage } from "@/lib/auth-error";
 import { useHeaderNavigation } from "./header/useHeaderNavigation";
 import { HeaderNavigationLink } from "./header/HeaderNavigationLink";
+import { useLinkaBrand } from "./development/DevelopmentBrand";
 import { AvatarImage } from "./AvatarImage";
 import { useHeaderActionCompaction } from "./header/useHeaderActionCompaction";
 import { PlayerActionNotificationBadge } from "./header/PlayerActionNotificationBadge";
@@ -111,6 +112,7 @@ export function SiteHeader({
     window.localStorage.setItem("ls-theme", next);
   }
 
+  const isLinka = useLinkaBrand();
   const homeActive = pathname === "/";
   const seasonActive = pathname === "/season" || pathname.startsWith("/season/");
   const tournamentsActive =
@@ -124,18 +126,22 @@ export function SiteHeader({
 
   return (
     <header ref={headerRef} className="site-header platform-header">
-      <Link className="brand" href="/" aria-label="Linken's Sphere Esports">
+      <Link
+        className={isLinka ? "brand brand-linka" : "brand"}
+        href="/"
+        aria-label={isLinka ? "LinkA" : "Linken's Sphere Esports"}
+      >
         <Image
-          src="/linkens-sphere-logo.png"
-          alt="Логотип Linken's Sphere Esports"
+          src={isLinka ? "/linka-logo.png" : "/linkens-sphere-logo.png"}
+          alt=""
           width={48}
           height={48}
           priority
           unoptimized
         />
         <span>
-          <strong>Linken&apos;s Sphere</strong>
-          <small>Esports community</small>
+          <strong>{isLinka ? "LinkA" : "Linken's Sphere"}</strong>
+          {!isLinka && <small>Esports community</small>}
         </span>
       </Link>
 
