@@ -101,15 +101,42 @@ try {
     assert.ok(await page.locator(".brand-linka img").evaluate(node => node.complete && node.naturalWidth > 0));
     assert.equal(await page.getByRole("link", { name: "Открыть кубок" }).getAttribute("href"), "/tournaments/league-cup-season-9");
     assert.equal(await page.locator(".season-primary-grid .season-placement.is-winner").count(), 3);
+    const leaguePlacements = page.locator(".season-league-card .season-placement");
+    assert.deepEqual(await leaguePlacements.locator(".season-placement-heading > span:first-child").allTextContents(), [
+      "1-е место · Верхний финал", "2-е место · Верхний финал",
+      "1-е место · Нижний финал", "2-е место · Нижний финал",
+    ]);
+    for (const placement of await leaguePlacements.all()) {
+      assert.equal(await placement.locator('a[href^="/players/"]').count(), 5);
+    }
+    const cupPlacements = page.locator(".season-cup-card .season-placement");
+    for (const placement of await cupPlacements.all()) {
+      assert.equal(await placement.locator('a[href^="/players/"]').count(), 6);
+    }
+    assert.equal(await cupPlacements.getByRole("link", { name: "Открыть профиль игрока DiroJu" }).getAttribute("href"), "/players/922814738");
     const fastCups = page.locator(".season-fast-cup-results article");
     assert.equal(await fastCups.count(), 3);
     for (const card of await fastCups.all()) {
       assert.equal(await card.locator(".season-placement").count(), 3);
       assert.equal(await card.locator(".season-placement-prize").count(), 1);
-      assert.ok(await card.evaluate(node => Math.abs(node.offsetWidth - node.parentElement.clientWidth) <= 1));
     }
+    const cardsFit = await fastCups.evaluateAll((cards, isSingleRow) => {
+      const row = cards[0].parentElement.getBoundingClientRect();
+      const bounds = cards.map(card => card.getBoundingClientRect());
+      return isSingleRow
+        ? bounds.every(card => card.top === bounds[0].top)
+          && Math.abs(bounds[0].left - row.left) <= 1
+          && Math.abs(bounds.at(-1).right - row.right) <= 1
+          && bounds.every((card, index) => !index || card.left >= bounds[index - 1].right)
+        : bounds.every((card, index) => Math.abs(card.width - row.width) <= 1
+          && (!index || card.top >= bounds[index - 1].bottom));
+    }, width > 760);
+    assert.ok(cardsFit);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     await page.screenshot({ fullPage: true, path: fileURLToPath(new URL(`season-${width}.png`, directory)) });
+    await leaguePlacements.getByRole("link", { name: "Открыть профиль игрока Fayde" }).click();
+    await page.waitForURL(`${origin}/players/1072025211`);
+    await page.goBack();
 
     const changes = page.getByRole("button", { name: "Отличия тестового сайта от основного" });
     await changes.click();
