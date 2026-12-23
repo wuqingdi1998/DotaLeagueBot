@@ -37,7 +37,7 @@
 
 .fearless-draft-hero h1 {
   margin: 6px 0 12px;
-  font-family: "5ka Sans Design", sans-serif;
+  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
   font-size: clamp(48px, 7vw, 92px);
   font-weight: 600;
   line-height: 0.9;
@@ -106,7 +106,7 @@
 
 .fearless-section-heading h2 {
   margin: 7px 0 8px;
-  font-family: "5ka Sans Design", sans-serif;
+  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
   font-size: 36px;
   font-weight: 600;
 }
@@ -265,7 +265,7 @@
   background: radial-gradient(circle at 35% 30%, #fff2ac, #d99d2f 75%);
   color: #523413;
   box-shadow: 0 14px 42px rgba(218, 160, 46, 0.28);
-  font-family: "5ka Sans Design", sans-serif;
+  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
   font-size: 29px;
 }
 

@@ -47,7 +47,7 @@
 
 .boosty-hero h1 {
   margin: 0 0 20px;
-  font-family: "5ka Sans Design", sans-serif;
+  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
   font-size: clamp(46px, 4.7vw, 72px);
   font-weight: 600;
   line-height: 0.98;
@@ -84,7 +84,7 @@
 
 .boosty-section-heading h2 {
   margin: 8px 0 9px;
-  font-family: "5ka Sans Design", sans-serif;
+  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
   font-size: clamp(36px, 4vw, 58px);
   font-weight: 600;
   line-height: 1;

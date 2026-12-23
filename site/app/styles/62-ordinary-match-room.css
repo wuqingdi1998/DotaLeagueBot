@@ -56,7 +56,7 @@
 }
 
 .ordinary-room-team > b {
-  font-family: "5ka Sans Design", sans-serif;
+  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
   font-size: 58px;
   line-height: 1;
 }

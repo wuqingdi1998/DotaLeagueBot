@@ -287,7 +287,7 @@
 
 .profile-background-crop-modal h2 {
   margin: 5px 0 0;
-  font-family: "5ka Sans Design", sans-serif;
+  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
   font-size: clamp(30px, 4vw, 46px);
   font-weight: 600;
   line-height: 1;

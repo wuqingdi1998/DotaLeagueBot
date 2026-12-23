@@ -68,7 +68,7 @@
 
 .tournament-card h2 {
   margin: 0;
-  font-family: "5ka Sans Design", sans-serif;
+  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
   font-size: clamp(21px, 2vw, 26px);
   font-weight: 600;
   line-height: 1.08;
@@ -256,7 +256,7 @@
 .directory-empty h2 {
   margin: 22px 0 6px;
   color: var(--text);
-  font-family: "5ka Sans Design", sans-serif;
+  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
   font-size: 34px;
   font-weight: 600;
 }
@@ -270,7 +270,7 @@
 
 .tournament-create-modal > h2 {
   margin: 8px 0;
-  font-family: "5ka Sans Design", sans-serif;
+  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
   font-size: clamp(34px, 5vw, 52px);
   font-weight: 600;
 }

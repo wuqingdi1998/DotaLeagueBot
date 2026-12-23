@@ -192,7 +192,7 @@
 }
 
 .directory-hero h1 {
-  font-family: "5ka Sans Design", sans-serif;
+  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
   font-weight: 600;
   margin: 0;
   font-size: clamp(52px, 6vw, 88px);

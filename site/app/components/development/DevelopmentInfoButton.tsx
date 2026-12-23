@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { FiInfo, FiX } from "react-icons/fi";
+import { DevelopmentTypographyToggle } from "./DevelopmentTypographyToggle";
 import { BrandToggle } from "./DevelopmentBrand";
 import { ParticipantViewToggle } from "../ParticipantViewToggle";
 import type { ReleaseComparison } from "@/lib/development/releases";
@@ -41,6 +42,7 @@ export function DevelopmentInfoButton({ participantView }: { participantView?: b
         <p>Это тестовый сайт. Обновления попадают на основной только после вашей команды на публикацию.</p>
         <p>Пробные результаты, настройки и файлы остаются здесь. На основной сайт переносится программа.</p>
         <BrandToggle className="development-brand-toggle" />
+        <DevelopmentTypographyToggle />
         {participantView !== undefined && (
           <ParticipantViewToggle isEnabled={participantView} staysOnPage />
         )}

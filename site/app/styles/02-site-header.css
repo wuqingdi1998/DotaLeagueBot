@@ -59,7 +59,7 @@
 }
 
 .brand strong {
-  font-family: "5ka Sans Design", sans-serif;
+  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
   font-size: 19px;
   font-weight: 600;
   line-height: 1;
