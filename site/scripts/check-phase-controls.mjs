@@ -5,33 +5,23 @@ import {fileURLToPath} from 'node:url';
 import {standardDesktopViewports} from './desktop-viewports.mjs';
 import {installResourceProbe} from './browser-resource-probe.mjs';
 
-async function observeReplay(page, checkpoint, previousCanvas) {
- await page.evaluate(({checkpoint,previousCanvas})=>{
-  // Record the first tick and pause at the checkpoint before the runner polls.
-  const observation=window.replayObservation={startsAtZero:false,pausedAt:null};
-  const observer=new MutationObserver(records=>{
-   // Phaser can briefly keep the old canvas connected while the next one starts.
-   const canvas=Array.from(document.querySelectorAll('.ab-arena canvas'))
-    .find(candidate=>candidate!==previousCanvas&&candidate.dataset.replayTime!==undefined);
-   if(!canvas) return;
-   const arena=canvas.closest('.ab-arena');
-   if(canvas.dataset.replayTime==='0'||records.some(record=>
-    record.target===canvas&&record.attributeName==='data-replay-time'&&record.oldValue==='0'
-   )) observation.startsAtZero=true;
-   if(!checkpoint){
-    if(observation.startsAtZero)observer.disconnect();
-    return;
-   }
-   const current=`${arena.dataset.battleWave}/${arena.dataset.battlePhase}`;
-   if(current!==checkpoint||canvas.dataset.presentationTime===undefined) return;
+async function armPhasePause(page, wave, phase, previousCanvas) {
+ await page.evaluate(({wave,phase,previousCanvas})=>{
+  // Observe the next replay before it starts so a short phase stays available
+  // even when the runner is late reading the page.
+  window.pausedAtCheckpoint=undefined;
+  const observer=new MutationObserver(()=>{
+   const arena=document.querySelector('.ab-arena'),canvas=arena?.querySelector('canvas');
+   if(!canvas||canvas===previousCanvas||canvas.dataset.presentationTime===undefined) return;
+   if(Number(arena.dataset.battleWave)!==wave||arena.dataset.battlePhase!==phase) return;
    const pauseButton=document.querySelector('.ab-battle-actions button[aria-label="Пауза"]');
    if(!pauseButton) return;
    observer.disconnect();
    pauseButton.click();
-   observation.pausedAt=current;
+   window.pausedAtCheckpoint=`${wave}/${phase}`;
   });
-  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeOldValue:true,attributeFilter:['data-battle-wave','data-battle-phase','data-replay-time']});
- },{checkpoint,previousCanvas});
+  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-battle-wave','data-battle-phase','data-presentation-time']});
+ },{wave,phase,previousCanvas});
 }
 
 export async function checkPhaseControls(browser,url,directory){
@@ -45,7 +35,7 @@ export async function checkPhaseControls(browser,url,directory){
    await page.goto(url);await page.getByRole('button',{name:'Разработчик',exact:true}).click();await page.getByRole('button',{name:'Бои',exact:true}).click();
    const profile=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('heroes-summon-fixture')).profile),balance=await page.locator('.ab-tickets').innerText();
    const checkpoints=[[1,'entry'],[1,'fight'],[1,'march'],[2,'entry'],[2,'fight'],[2,'march'],[3,'boss'],[3,'fight']];
-   await observeReplay(page,checkpoints[0].join("/"),null);
+   await armPhasePause(page,...checkpoints[0],null);
    await page.getByRole('button',{name:'Образец анимаций · 3 волны',exact:true}).click();
    const canvas=page.locator('.ab-arena canvas');
    // A screen capture of the canvas bounds also captures the pause menu and its backdrop blur.
@@ -59,17 +49,8 @@ export async function checkPhaseControls(browser,url,directory){
     const rate=(after.presentation-before.presentation)/(after.at-before.at);assert.ok(rate>value*.7&&rate<value*1.3,`Actual presentation clock at ×${value}: ${rate}`);return rate;
    }
    for(const [index,[wave,phase]] of checkpoints.entries()){
-    await page.waitForFunction(checkpoint=>window.replayObservation?.pausedAt===checkpoint&&document.querySelector('.ab-arena canvas')?.dataset.paused==='true',`${wave}/${phase}`,{timeout:replayTimeout})
-     .catch(async error=>{
-      const state=await page.evaluate(()=>({
-       ...window.replayObservation,
-       arena:{...document.querySelector('.ab-arena')?.dataset},
-       canvasPaused:document.querySelector('.ab-arena canvas')?.dataset.paused,
-       replayTime:document.querySelector('.ab-arena canvas')?.dataset.replayTime,
-       hasResult:!!document.querySelector('.ab-battle-result'),
-      }));
-      throw new Error(`Checkpoint ${wave}/${phase} at ${width}×${height} did not pause: ${JSON.stringify({state,errors})}`,{cause:error});
-     });
+    await page.waitForFunction(checkpoint=>window.pausedAtCheckpoint===checkpoint&&document.querySelector('.ab-arena canvas')?.dataset.paused==='true',`${wave}/${phase}`,{timeout:replayTimeout})
+     .catch(error=>{throw new Error(`Checkpoint ${wave}/${phase} at ${width}×${height} did not pause`,{cause:error});});
     await speed(1);await page.waitForTimeout(70);const before=await snapshot(),image=await arenaFrame();await page.waitForTimeout(160);const frozen=await snapshot();
     for(const key of ['replay','entry','outro','presentation'])assert.equal(frozen[key],before[key],`${wave}/${phase}: frozen ${key}`);
     assert.equal(await arenaFrame()===image,true,`${wave}/${phase}: paused geometry and particles`);
@@ -80,21 +61,9 @@ export async function checkPhaseControls(browser,url,directory){
     await page.screenshot({path:fileURLToPath(new URL(`phase-${wave}-${phase}-${width}.png`,directory))});
     const previous=await canvas.elementHandle();
     const nextCheckpoint=checkpoints[index+1];
-    await observeReplay(page,nextCheckpoint?.join("/")??null,previous);
+    if(nextCheckpoint)await armPhasePause(page,...nextCheckpoint,previous);
     await page.getByRole('button',{name:'Начать запись заново',exact:true}).click();
-    await page.waitForFunction(element=>!element.isConnected,previous);
-    await page.waitForFunction(()=>window.replayObservation?.startsAtZero===true)
-     .catch(async error=>{
-      const state=await page.evaluate(()=>({
-       ...window.replayObservation,
-       canvases:Array.from(document.querySelectorAll('.ab-arena canvas'),canvas=>({
-        replayTime:canvas.dataset.replayTime,
-        presentationTime:canvas.dataset.presentationTime,
-        paused:canvas.dataset.paused,
-       })),
-      }));
-      throw new Error(`Restart after ${wave}/${phase} at ${width}×${height} missed the opening frame: ${JSON.stringify({state,errors})}`,{cause:error});
-     });
+    await page.waitForFunction(element=>!element.isConnected,previous);await page.waitForFunction(()=>{const arena=document.querySelector('.ab-arena');return arena?.dataset.battleWave==='1'&&arena.querySelector('canvas')?.dataset.replayTime==='0';});
     await previous.dispose();
     assert.equal(await page.locator('.ab-arena canvas').count(),1);assert.equal(await page.locator('.ab-tickets').innerText(),balance);assert.deepEqual(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('heroes-summon-fixture')).profile),profile);
     await page.waitForTimeout(40);assert.ok(await page.evaluate(()=>window.resourceProbe.contexts.size<=1));
@@ -102,11 +71,7 @@ export async function checkPhaseControls(browser,url,directory){
     await speed(2);
    }
    await page.getByRole('heading',{name:'ПОБЕДА',exact:true}).waitFor({timeout:replayTimeout});const ended=await snapshot();await page.waitForTimeout(180);assert.equal((await snapshot()).presentation,ended.presentation);
-   const finishedCanvas=await canvas.elementHandle();
-   await observeReplay(page,null,finishedCanvas);
-   await page.getByRole('button',{name:'Повторить запись',exact:true}).click();
-   await page.waitForFunction(()=>window.replayObservation?.startsAtZero===true);
-   await finishedCanvas.dispose();
+   await page.getByRole('button',{name:'Повторить запись',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.ab-arena canvas')?.dataset.replayTime==='0');
    await openCampaign(page);await page.waitForFunction(()=>window.resourceProbe.contexts.size===0&&window.resourceProbe.frames.size===0);
    assert.deepEqual(errors,[]);console.log(`Phase controls passed ${width}×${height}: eight phase checkpoints, frozen geometry, actual ×1/×2 clock, mute and restart from every phase`);
   }catch(error){await page.screenshot({path:fileURLToPath(new URL(`phase-controls-failure-${width}.png`,directory))});throw error;}finally{await page.close();}
