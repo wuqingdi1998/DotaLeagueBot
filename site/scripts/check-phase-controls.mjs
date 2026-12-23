@@ -5,16 +5,38 @@ import {fileURLToPath} from 'node:url';
 import {standardDesktopViewports} from './desktop-viewports.mjs';
 import {installResourceProbe} from './browser-resource-probe.mjs';
 
+async function armPhasePause(page, wave, phase, previousCanvas) {
+ await page.evaluate(({wave,phase,previousCanvas})=>{
+  // Observe the next replay before it starts so a short phase stays available
+  // even when the runner is late reading the page.
+  window.pausedAtCheckpoint=undefined;
+  const observer=new MutationObserver(()=>{
+   const arena=document.querySelector('.ab-arena'),canvas=arena?.querySelector('canvas');
+   if(!canvas||canvas===previousCanvas||canvas.dataset.presentationTime===undefined) return;
+   if(Number(arena.dataset.battleWave)!==wave||arena.dataset.battlePhase!==phase) return;
+   const pauseButton=document.querySelector('.ab-battle-actions button[aria-label="Пауза"]');
+   if(!pauseButton) return;
+   observer.disconnect();
+   pauseButton.click();
+   window.pausedAtCheckpoint=`${wave}/${phase}`;
+  });
+  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-battle-wave','data-battle-phase','data-presentation-time']});
+ },{wave,phase,previousCanvas});
+}
+
 export async function checkPhaseControls(browser,url,directory){
  // Every checkpoint starts at wave one. Software rendering caps replay progress
  // at 80 ms per frame, so the final wave can take more wall time on CI.
- const replayTimeout=90000;
+ const replayTimeout=150000;
  const results=[];
  for(const [width,height] of standardDesktopViewports){
   const page=await browser.newPage({viewport:{width,height}}),errors=[];await page.addInitScript(installResourceProbe);page.on('pageerror',error=>errors.push(error.message));
   try{
    await page.goto(url);await page.getByRole('button',{name:'Разработчик',exact:true}).click();await page.getByRole('button',{name:'Бои',exact:true}).click();
-   const profile=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('heroes-summon-fixture')).profile),balance=await page.locator('.ab-tickets').innerText();await page.getByRole('button',{name:'Образец анимаций · 3 волны',exact:true}).click();
+   const profile=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('heroes-summon-fixture')).profile),balance=await page.locator('.ab-tickets').innerText();
+   const checkpoints=[[1,'entry'],[1,'fight'],[1,'march'],[2,'entry'],[2,'fight'],[2,'march'],[3,'boss'],[3,'fight']];
+   await armPhasePause(page,...checkpoints[0],null);
+   await page.getByRole('button',{name:'Образец анимаций · 3 волны',exact:true}).click();
    const canvas=page.locator('.ab-arena canvas');
    // A screen capture of the canvas bounds also captures the pause menu and its backdrop blur.
    const arenaFrame=()=>canvas.evaluate(canvas=>canvas.toDataURL('image/png'));
@@ -26,9 +48,10 @@ export async function checkPhaseControls(browser,url,directory){
     const before=await snapshot();await page.waitForTimeout(350);const after=await snapshot();await pause();
     const rate=(after.presentation-before.presentation)/(after.at-before.at);assert.ok(rate>value*.7&&rate<value*1.3,`Actual presentation clock at ×${value}: ${rate}`);return rate;
    }
-   for(const [wave,phase] of [[1,'entry'],[1,'fight'],[1,'march'],[2,'entry'],[2,'fight'],[2,'march'],[3,'boss'],[3,'fight']]){
-    await page.waitForFunction(({wave,phase})=>{const arena=document.querySelector('.ab-arena');return Number(arena?.dataset.battleWave)===wave&&arena?.dataset.battlePhase===phase&&arena.querySelector('canvas')?.dataset.presentationTime!==undefined;},{wave,phase},{timeout:replayTimeout});
-    await pause();await speed(1);await page.waitForTimeout(70);const before=await snapshot(),image=await arenaFrame();await page.waitForTimeout(160);const frozen=await snapshot();
+   for(const [index,[wave,phase]] of checkpoints.entries()){
+    await page.waitForFunction(checkpoint=>window.pausedAtCheckpoint===checkpoint&&document.querySelector('.ab-arena canvas')?.dataset.paused==='true',`${wave}/${phase}`,{timeout:replayTimeout})
+     .catch(error=>{throw new Error(`Checkpoint ${wave}/${phase} at ${width}×${height} did not pause`,{cause:error});});
+    await speed(1);await page.waitForTimeout(70);const before=await snapshot(),image=await arenaFrame();await page.waitForTimeout(160);const frozen=await snapshot();
     for(const key of ['replay','entry','outro','presentation'])assert.equal(frozen[key],before[key],`${wave}/${phase}: frozen ${key}`);
     assert.equal(await arenaFrame()===image,true,`${wave}/${phase}: paused geometry and particles`);
     await page.getByRole('button',{name:'Звук включён',exact:true}).click();assert.equal(await page.getByRole('button',{name:'Звук выключен',exact:true}).getAttribute('aria-pressed'),'false');
@@ -36,8 +59,12 @@ export async function checkPhaseControls(browser,url,directory){
     const twice=await measure(2),normal=await measure(1);assert.ok(twice/normal>1.4);
     if(wave===1&&phase==='entry')assert.ok(await arenaFrame()!==image,'Arena pixels change when playback resumes');
     await page.screenshot({path:fileURLToPath(new URL(`phase-${wave}-${phase}-${width}.png`,directory))});
-    const previous=await canvas.elementHandle();await page.getByRole('button',{name:'Начать запись заново',exact:true}).click();
+    const previous=await canvas.elementHandle();
+    const nextCheckpoint=checkpoints[index+1];
+    if(nextCheckpoint)await armPhasePause(page,...nextCheckpoint,previous);
+    await page.getByRole('button',{name:'Начать запись заново',exact:true}).click();
     await page.waitForFunction(element=>!element.isConnected,previous);await page.waitForFunction(()=>{const arena=document.querySelector('.ab-arena');return arena?.dataset.battleWave==='1'&&arena.querySelector('canvas')?.dataset.replayTime==='0';});
+    await previous.dispose();
     assert.equal(await page.locator('.ab-arena canvas').count(),1);assert.equal(await page.locator('.ab-tickets').innerText(),balance);assert.deepEqual(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('heroes-summon-fixture')).profile),profile);
     await page.waitForTimeout(40);assert.ok(await page.evaluate(()=>window.resourceProbe.contexts.size<=1));
     results.push({width,height,wave,phase,pause:true,sound:true,normalRate:normal,twiceRate:twice,replay:true});
