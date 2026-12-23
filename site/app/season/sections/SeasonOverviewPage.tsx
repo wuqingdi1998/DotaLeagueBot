@@ -11,8 +11,7 @@ import {
   type SeasonTournamentLinks,
 } from "../model/season-overview-model";
 import { SeasonPlacements } from "../components/SeasonPlacements";
-import { LeagueWinners } from "../components/LeagueWinners";
-import { leagueCupPlacements } from "../model/season-nine-results";
+import { leagueCupPlacements, leagueFinalPlacements, leagueFinalPrize } from "../model/season-nine-results";
 import { FastCupResults } from "./FastCupResults";
 import { FastCupsOverview } from "./FastCupsOverview";
 
@@ -54,7 +53,11 @@ export function SeasonOverviewPage({
       </header>
 
       <div className="season-primary-grid">
-        <LeagueOverviewCard results={isSeasonComplete ? <LeagueWinners /> : undefined} />
+        <LeagueOverviewCard
+          results={isSeasonComplete ? (
+            <SeasonPlacements placements={leagueFinalPlacements} winnerPrize={leagueFinalPrize} />
+          ) : undefined}
+        />
         <LeagueCupOverviewCard
           tournamentHref={leagueCupHref}
           results={isSeasonComplete ? <SeasonPlacements placements={leagueCupPlacements} winnerPrize={leagueCupOverview.prize} /> : undefined}
