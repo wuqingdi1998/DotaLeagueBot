@@ -42,7 +42,7 @@ export function DevelopmentInfoButton({ participantView }: { participantView?: b
         <p>Это тестовый сайт. Обновления попадают на основной только после вашей команды на публикацию.</p>
         <p>Пробные результаты, настройки и файлы остаются здесь. На основной сайт переносится программа.</p>
         <button type="button" className="development-brand-toggle" onClick={() => setLegacyBrand(isLinka)}>
-          {isLinka ? "Вернуть прежний логотип и название" : "Показать LinkA"}
+          {isLinka ? "Вернуть прежний логотип и название" : "Показать Linka"}
         </button>
         {participantView !== undefined && (
           <ParticipantViewToggle isEnabled={participantView} staysOnPage />
