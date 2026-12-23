@@ -1,4 +1,16 @@
-export const seasonCalendar = {
+export type CalendarSchedule = {
+  seasonNumber: number;
+  year: number;
+  firstMonthIndex: number;
+  lastMonthIndex: number;
+  firstDate: string;
+  lastDate: string;
+  title: string;
+  subtitle: string;
+  periods: readonly SeasonCalendarPeriod[];
+};
+
+const seasonNineDates = {
   seasonNumber: 9,
   year: 2026,
   firstMonthIndex: 8,
@@ -39,6 +51,25 @@ export const seasonCalendarPeriods = [
   },
 ] as const satisfies readonly SeasonCalendarPeriod[];
 
+export const seasonCalendar: CalendarSchedule = {
+  ...seasonNineDates,
+  title: "Календарь 9-го сезона",
+  subtitle: "Сентябрь – декабрь 2026",
+  periods: seasonCalendarPeriods,
+};
+
+export const winterCalendar: CalendarSchedule = {
+  seasonNumber: 10,
+  year: 2026,
+  firstMonthIndex: 11,
+  lastMonthIndex: 13,
+  firstDate: "2026-12-01",
+  lastDate: "2027-02-28",
+  title: "Календарь зимнего межсезонья",
+  subtitle: "Декабрь – февраль 2026",
+  periods: [],
+};
+
 export const calendarWeekdayLabels = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
 const calendarMonthNames = [
@@ -73,6 +104,7 @@ export type CalendarDay = {
 };
 
 export type CalendarMonth = {
+  year: number;
   monthIndex: number;
   name: string;
   days: CalendarDay[];
@@ -107,21 +139,24 @@ function eventsByDate(events: SeasonCalendarEvent[]) {
 
 export function buildSeasonCalendarMonths(
   events: SeasonCalendarEvent[],
+  schedule = seasonCalendar,
 ): CalendarMonth[] {
   const groupedEvents = eventsByDate(events);
   return Array.from(
     {
       length:
-        seasonCalendar.lastMonthIndex - seasonCalendar.firstMonthIndex + 1,
+        schedule.lastMonthIndex - schedule.firstMonthIndex + 1,
     },
     (_, monthOffset) => {
-      const monthIndex = seasonCalendar.firstMonthIndex + monthOffset;
+      const offset = schedule.firstMonthIndex + monthOffset;
+      const monthIndex = offset % 12;
+      const year = schedule.year + Math.floor(offset / 12);
       const firstWeekday = new Date(
-        Date.UTC(seasonCalendar.year, monthIndex, 1),
+        Date.UTC(year, monthIndex, 1),
       ).getUTCDay();
       const mondayOffset = (firstWeekday + 6) % 7;
       const daysInMonth = new Date(
-        Date.UTC(seasonCalendar.year, monthIndex + 1, 0),
+        Date.UTC(year, monthIndex + 1, 0),
       ).getUTCDate();
       const visibleWeekCount = Math.ceil((mondayOffset + daysInMonth) / 7);
       const days = Array.from(
@@ -131,7 +166,7 @@ export function buildSeasonCalendarMonths(
           if (dayNumber < 1 || dayNumber > daysInMonth) {
             return { date: null, dayNumber: null, events: [] };
           }
-          const date = dateKey(seasonCalendar.year, monthIndex, dayNumber);
+          const date = dateKey(year, monthIndex, dayNumber);
           return {
             date,
             dayNumber,
@@ -141,6 +176,7 @@ export function buildSeasonCalendarMonths(
       );
       return {
         monthIndex,
+        year,
         name: calendarMonthNames[monthIndex],
         days,
       };
@@ -189,6 +225,7 @@ export function buildCalendarPeriodSegments(
 
 export function parseSeasonCalendarEventInput(
   input: unknown,
+  schedule = seasonCalendar,
 ): SeasonCalendarEventInput {
   if (!input || typeof input !== "object") {
     throw new SeasonCalendarValidationError("Заполните данные события");
@@ -214,11 +251,11 @@ export function parseSeasonCalendarEventInput(
     parsedDate.toISOString().slice(0, 10) === date;
   if (
     !hasValidDateFormat ||
-    date < seasonCalendar.firstDate ||
-    date > seasonCalendar.lastDate
+    date < schedule.firstDate ||
+    date > schedule.lastDate
   ) {
     throw new SeasonCalendarValidationError(
-      "Выберите дату с сентября по декабрь 2026 года",
+      `Выберите дату в периоде «${schedule.subtitle}»`,
     );
   }
   if (!/^#[0-9A-F]{6}$/.test(color)) {

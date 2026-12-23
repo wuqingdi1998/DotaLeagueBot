@@ -2,9 +2,11 @@
 
 import { useRef, useState } from "react";
 import { FiInfo, FiX } from "react-icons/fi";
+import { setLegacyBrand, useLinkaBrand } from "./DevelopmentBrand";
 import type { ReleaseComparison } from "@/lib/development/releases";
 
 export function DevelopmentInfoButton() {
+  const isLinka = useLinkaBrand();
   const dialog = useRef<HTMLDialogElement>(null);
   const [comparison, setComparison] = useState<ReleaseComparison | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -38,6 +40,9 @@ export function DevelopmentInfoButton() {
         </header>
         <p>Это тестовый сайт. Обновления попадают на основной только после вашей команды на публикацию.</p>
         <p>Пробные результаты, настройки и файлы остаются здесь. На основной сайт переносится программа.</p>
+        <button type="button" className="development-brand-toggle" onClick={() => setLegacyBrand(isLinka)}>
+          {isLinka ? "Вернуть прежний логотип и название" : "Показать LinkA"}
+        </button>
         {isLoading && <p role="status">Сравниваем с работающим сайтом…</p>}
         {error && <p role="alert">{error}</p>}
         {comparison && (

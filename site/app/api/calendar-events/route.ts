@@ -6,6 +6,7 @@ import {
 import {
   createSeasonCalendarEvent,
   deleteSeasonCalendarEvent,
+  getCalendarSchedule,
   updateSeasonCalendarEvent,
 } from "@/app/calendar/services/calendar-events";
 
@@ -24,7 +25,7 @@ function calendarErrorResponse(error: unknown) {
 export async function POST(request: Request) {
   try {
     const organizer = await requireAdmin();
-    const input = parseSeasonCalendarEventInput(await request.json());
+    const input = parseSeasonCalendarEventInput(await request.json(), getCalendarSchedule());
     const event = await createSeasonCalendarEvent(input, organizer.actorDiscordId);
     return Response.json({ event }, { status: 201 });
   } catch (error) {
@@ -40,7 +41,7 @@ export async function PATCH(request: Request) {
     if (!id) {
       return Response.json({ error: "Не указано событие" }, { status: 400 });
     }
-    const input = parseSeasonCalendarEventInput(body);
+    const input = parseSeasonCalendarEventInput(body, getCalendarSchedule());
     const event = await updateSeasonCalendarEvent(
       id,
       input,

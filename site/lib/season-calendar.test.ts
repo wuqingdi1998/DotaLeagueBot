@@ -4,6 +4,7 @@ import {
   buildSeasonCalendarMonths,
   parseSeasonCalendarEventInput,
   SeasonCalendarValidationError,
+  winterCalendar,
 } from "./season-calendar";
 
 describe("season calendar", () => {
@@ -19,6 +20,20 @@ describe("season calendar", () => {
     expect(months[0].days.find((day) => day.dayNumber === 1)?.date).toBe(
       "2026-09-01",
     );
+  });
+
+  it("opens a separate winter calendar across New Year", () => {
+    const months = buildSeasonCalendarMonths([], winterCalendar);
+    expect(months.map(({ name, year }) => [name, year])).toEqual([
+      ["Декабрь", 2026],
+      ["Январь", 2027],
+      ["Февраль", 2027],
+    ]);
+    expect(months.flatMap(({ days }) => days).filter(({ date }) => date)).toHaveLength(90);
+    expect(months.map((month) => buildCalendarPeriodSegments(month, winterCalendar.periods))).toEqual([[], [], []]);
+    const event = { date: "2027-02-28", title: "Турнир", color: "#00C3FF" };
+    expect(parseSeasonCalendarEventInput(event, winterCalendar).date).toBe(event.date);
+    expect(() => parseSeasonCalendarEventInput({ ...event, date: "2027-03-01" }, winterCalendar)).toThrow(SeasonCalendarValidationError);
   });
 
   it("places every saved event on its calendar date", () => {

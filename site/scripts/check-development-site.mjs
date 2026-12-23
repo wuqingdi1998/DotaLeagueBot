@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
 import { build } from "vite";
@@ -8,21 +8,36 @@ import { chromium } from "playwright";
 const root = new URL("../", import.meta.url);
 const directory = new URL(".data/development-site/", root);
 mkdirSync(directory, { recursive: true });
+writeFileSync(new URL("link.js", directory), `import { createElement } from "react"; export default props => createElement("a", props);`);
+writeFileSync(new URL("image.js", directory), `import { createElement } from "react"; export default ({ priority, unoptimized, ...props }) => createElement("img", props);`);
 await build({
   configFile: false, root: fileURLToPath(root), logLevel: "error",
-  resolve: { alias: { "@": fileURLToPath(root) } },
-  define: { "process.env.NODE_ENV": JSON.stringify("production") },
+  resolve: { alias: {
+    "next/link": fileURLToPath(new URL("link.js", directory)),
+    "next/image": fileURLToPath(new URL("image.js", directory)),
+    "next/navigation": fileURLToPath(new URL("tests/development-browser-navigation.ts", root)),
+    "@": fileURLToPath(root),
+  } },
+  define: { "process.env.NODE_ENV": JSON.stringify("production"), "process.env": "{}" },
   build: {
     outDir: fileURLToPath(new URL("bundle/", directory)), emptyOutDir: true,
     lib: { entry: fileURLToPath(new URL("tests/development-browser.tsx", root)), formats: ["iife"], name: "DevelopmentCheck", fileName: () => "preview.js" },
   },
 });
-const css = ["01-foundation.css", "07-tournament-dialogs.css", "07-organizer-password.css", "08-auth-page.css", "03-development-site.css"]
+const css = [
+  "01-foundation.css", "02-site-header.css", "02-site-header-responsive.css",
+  "02-header-navigation.css", "10-community-home.css", "11-tournament-directory.css", "10-public-mobile-density.css", "02-header-brand.css", "07-tournament-dialogs.css", "07-organizer-password.css",
+  "08-auth-page.css", "03-development-site.css", "64-season-overview.css",
+  "65-season-secondary-overview.css", "season-results.css", "62-season-calendar.css",
+  "62-season-calendar-today.css",
+]
   .map(name => readFileSync(new URL(`app/styles/${name}`, root), "utf8")).join("\n");
 const server = createServer((request, response) => {
   if (request.url === "/preview.js") {
     response.setHeader("content-type", "text/javascript");
     response.end(readFileSync(new URL("bundle/preview.js", directory)));
+  } else if (request.url.startsWith("/fonts/") || request.url.endsWith("-logo.png")) {
+    response.end(readFileSync(new URL(`public${request.url}`, root)));
   } else {
     response.setHeader("content-type", "text/html; charset=utf-8");
     response.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><div id="root"></div><script src="/preview.js"></script>`);
@@ -33,6 +48,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXE
 try {
   for (const [width, height] of [[1366, 768], [393, 852]]) {
     const page = await browser.newPage({ viewport: { width, height } });
+    page.on("pageerror", error => console.error(error));
     let status = "ahead";
     await page.route("**/api/development/changes", route => status === "failure"
       ? route.fulfill({ status: 401, json: { error: "Войдите" } })
@@ -66,6 +82,54 @@ try {
     await page.screenshot({ path: fileURLToPath(new URL(`login-${width}.png`, directory)) });
     await page.close();
     console.log(`Development login and release comparison verified at ${width} × ${height}`);
+  }
+  for (const [width, height] of [[1900, 870], [1366, 768], [768, 1024], [393, 852]]) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    page.on("pageerror", error => console.error(error));
+    page.setDefaultTimeout(7500);
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    await page.route("**/api/development/changes", (route) => route.fulfill({ json: {
+      developmentRevision: "a".repeat(40), productionRevision: "b".repeat(40), status: "ahead", changes: [],
+    } }));
+    await page.goto(`${origin}/season`);
+    await page.getByRole("heading", { name: "9-й сезон завершён" }).waitFor();
+    await page.getByRole("link", { name: "LinkA", exact: true }).waitFor();
+    const wordmark = page.locator(".brand-linka strong");
+    await wordmark.waitFor();
+    assert.ok(await page.evaluate(async () => (await document.fonts.load('800 18px Unbounded', 'LinkA')).length > 0));
+    assert.ok(await wordmark.evaluate(node => node.scrollWidth <= node.clientWidth));
+    assert.ok(await page.locator(".brand-linka img").evaluate(node => node.complete && node.naturalWidth > 0));
+    assert.equal(await page.getByRole("link", { name: "Открыть кубок" }).getAttribute("href"), "/tournaments/league-cup-season-9");
+    assert.equal(await page.locator(".season-primary-grid .season-placement.is-winner").count(), 3);
+    const fastCups = page.locator(".season-fast-cup-results article");
+    assert.equal(await fastCups.count(), 3);
+    for (const card of await fastCups.all()) {
+      assert.equal(await card.locator(".season-placement").count(), 3);
+      assert.equal(await card.locator(".season-placement-prize").count(), 1);
+      assert.ok(await card.evaluate(node => Math.abs(node.offsetWidth - node.parentElement.clientWidth) <= 1));
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    await page.screenshot({ fullPage: true, path: fileURLToPath(new URL(`season-${width}.png`, directory)) });
+
+    const changes = page.getByRole("button", { name: "Отличия тестового сайта от основного" });
+    await changes.click();
+    await page.getByRole("button", { name: "Вернуть прежний логотип и название" }).click();
+    await page.keyboard.press("Escape");
+    await page.getByRole("link", { name: "Linken's Sphere Esports", exact: true }).waitFor();
+    await page.getByRole("link", { name: "Смотреть календарь" }).click();
+    await page.getByRole("heading", { name: "Календарь зимнего межсезонья" }).waitFor();
+    assert.deepEqual(await page.getByRole("grid").evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label"))),
+      ["Декабрь 2026", "Январь 2027", "Февраль 2027"]);
+    assert.equal(await page.locator(".calendar-event-fill, .calendar-period-outline").count(), 0);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    await page.screenshot({ fullPage: true, path: fileURLToPath(new URL(`winter-${width}.png`, directory)) });
+    await page.getByRole("link", { name: "Linken's Sphere Esports", exact: true }).waitFor();
+    await changes.click();
+    await page.getByRole("button", { name: "Показать LinkA" }).click();
+    await page.keyboard.press("Escape");
+    await page.getByRole("link", { name: "LinkA", exact: true }).waitFor();
+    await page.close();
+    console.log(`Season results, winter calendar and reversible branding verified at ${width} × ${height}`);
   }
 } finally {
   await browser.close();

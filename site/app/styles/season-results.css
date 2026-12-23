@@ -1,0 +1,80 @@
+.season-placements {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.season-placement {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--site-corner);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.season-placement.is-winner {
+  border-color: var(--blue-strong);
+  background: var(--surface-blue);
+}
+
+.season-placement-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.season-placement-heading > span {
+  color: var(--muted);
+}
+
+.season-placement-heading .season-placement-prize {
+  margin-inline-start: auto;
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.season-placement p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.season-fast-cup-results {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.season-fast-cup-results h2 {
+  margin: 0;
+  font-family: "5ka Sans Design", sans-serif;
+  font-size: clamp(26px, 2.5vw, 36px);
+}
+
+.season-fast-cup-results .fast-cup-card {
+  display: grid;
+  gap: 12px;
+  padding: clamp(14px, 2vw, 22px);
+}
+
+.season-fast-cup-result-header,
+.season-fast-cup-result-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: baseline;
+}
+
+.season-fast-cup-result-facts {
+  font-size: 14px;
+}
+
+.season-fast-cup-results .fast-cup-open-link {
+  justify-self: start;
+}
