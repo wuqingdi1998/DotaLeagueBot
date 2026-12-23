@@ -129,7 +129,7 @@ export function SiteHeader({
       <Link
         className={isLinka ? "brand brand-linka" : "brand"}
         href="/"
-        aria-label={isLinka ? "LinkA" : "Linken's Sphere Esports"}
+        aria-label={isLinka ? "Linka" : "Linken's Sphere Esports"}
       >
         <Image
           src={isLinka ? "/linka-site-logo.png" : "/linkens-sphere-logo.png"}
@@ -140,7 +140,7 @@ export function SiteHeader({
           unoptimized
         />
         <span>
-          <strong>{isLinka ? "LinkA" : "Linken's Sphere"}</strong>
+          <strong>{isLinka ? "Linka" : "Linken's Sphere"}</strong>
           {!isLinka && <small>Esports community</small>}
         </span>
       </Link>

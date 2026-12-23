@@ -93,10 +93,11 @@ try {
     } }));
     await page.goto(`${origin}/season`);
     await page.getByRole("heading", { name: "9-й сезон завершён" }).waitFor();
-    await page.getByRole("link", { name: "LinkA", exact: true }).waitFor();
+    await page.getByRole("link", { name: "Linka", exact: true }).waitFor();
     const wordmark = page.locator(".brand-linka strong");
     await wordmark.waitFor();
-    assert.ok(await page.evaluate(async () => (await document.fonts.load('800 18px Unbounded', 'LinkA')).length > 0));
+    assert.equal(await wordmark.textContent(), "Linka");
+    assert.ok(await page.evaluate(async () => (await document.fonts.load('800 18px Unbounded', 'Linka')).length > 0));
     assert.ok(await wordmark.evaluate(node => node.scrollWidth <= node.clientWidth));
     const logo = page.locator(".brand-linka img");
     assert.equal(await logo.getAttribute("src"), "/linka-site-logo.png");
@@ -164,9 +165,9 @@ try {
     await page.screenshot({ fullPage: true, path: fileURLToPath(new URL(`winter-${width}.png`, directory)) });
     await page.getByRole("link", { name: "Linken's Sphere Esports", exact: true }).waitFor();
     await changes.click();
-    await page.getByRole("button", { name: "Показать LinkA" }).click();
+    await page.getByRole("button", { name: "Показать Linka" }).click();
     await page.keyboard.press("Escape");
-    await page.getByRole("link", { name: "LinkA", exact: true }).waitFor();
+    await page.getByRole("link", { name: "Linka", exact: true }).waitFor();
     await page.close();
     console.log(`Season results, winter calendar and reversible branding verified at ${width} × ${height}`);
   }

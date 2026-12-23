@@ -41,7 +41,7 @@ export function DevelopmentInfoButton() {
         <p>Это тестовый сайт. Обновления попадают на основной только после вашей команды на публикацию.</p>
         <p>Пробные результаты, настройки и файлы остаются здесь. На основной сайт переносится программа.</p>
         <button type="button" className="development-brand-toggle" onClick={() => setLegacyBrand(isLinka)}>
-          {isLinka ? "Вернуть прежний логотип и название" : "Показать LinkA"}
+          {isLinka ? "Вернуть прежний логотип и название" : "Показать Linka"}
         </button>
         {isLoading && <p role="status">Сравниваем с работающим сайтом…</p>}
         {error && <p role="alert">{error}</p>}
