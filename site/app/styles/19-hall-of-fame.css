@@ -10,7 +10,7 @@
 
 .hall-hero h1 {
   margin: 0 0 10px;
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: clamp(54px, 7vw, 94px);
   font-weight: 600;
   line-height: 0.95;

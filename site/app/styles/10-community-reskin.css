@@ -45,7 +45,7 @@
 .community-intro h1,
 .community-schedule h2 {
   margin: 0;
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-weight: 600;
   letter-spacing: -0.035em;
 }
@@ -257,7 +257,7 @@
   justify-content: space-between;
   gap: 8px;
   padding-inline: var(--site-gutter);
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: clamp(16px, 2vw, 28px);
   font-weight: 600;
 }

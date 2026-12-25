@@ -180,7 +180,7 @@
 .season-round-list-panel h3,
 .season-round-panel h3 {
   margin: 0;
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: clamp(28px, 4vw, 46px);
   font-weight: 600;
 }
@@ -231,7 +231,7 @@
 
 .season-summary-grid strong {
   color: var(--blue-strong);
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: 34px;
   font-weight: 600;
 }

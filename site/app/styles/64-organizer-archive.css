@@ -21,7 +21,7 @@
 
 .organizer-archive-heading h1 {
   margin: 0;
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: clamp(32px, 4vw, 48px);
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -79,7 +79,7 @@
 }
 
 .organizer-archive-menu strong {
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: 22px;
   font-weight: 600;
 }

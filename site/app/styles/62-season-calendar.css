@@ -25,7 +25,7 @@
 
 .calendar-hero h1 {
   margin: 0;
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: clamp(38px, 5vw, 68px);
   font-weight: 600;
   line-height: 1;
@@ -87,7 +87,7 @@
 
 .season-calendar-month h2 {
   margin: 0;
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: 26px;
   font-weight: 600;
 }
@@ -154,7 +154,7 @@
   color: var(--surface);
   box-shadow: var(--shadow);
   content: attr(data-tooltip);
-  font-family: var(--site-body-font, "Montserrat", sans-serif);
+  font-family: "Montserrat", sans-serif;
   font-size: 12px;
   font-weight: 700;
   line-height: 1.35;
@@ -347,7 +347,7 @@
   color: var(--surface);
   box-shadow: var(--shadow);
   content: attr(data-tooltip);
-  font-family: var(--site-body-font, "Montserrat", sans-serif);
+  font-family: "Montserrat", sans-serif;
   font-size: 12px;
   font-weight: 700;
   line-height: 1.35;

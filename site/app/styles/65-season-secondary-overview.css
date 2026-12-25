@@ -30,7 +30,7 @@
 
 .fast-cups-heading h2 {
   margin: 4px 0 0;
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: clamp(28px, 2.5vw, 38px);
   font-weight: 600;
   line-height: 1;
@@ -108,7 +108,7 @@
 
 .fast-cup-card h3 {
   margin: 0;
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: clamp(16px, 1.25vw, 19px);
   font-weight: 600;
   line-height: 1.08;

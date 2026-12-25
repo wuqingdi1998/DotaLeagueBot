@@ -280,7 +280,7 @@
 
 .team-card h3 {
   margin: 0 0 23px;
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: 27px;
   font-weight: 600;
   text-transform: none;

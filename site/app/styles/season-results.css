@@ -66,7 +66,7 @@
 .season-fast-cup-results h2 {
   grid-column: 1 / -1;
   margin: 0;
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: clamp(26px, 2.5vw, 36px);
 }
 

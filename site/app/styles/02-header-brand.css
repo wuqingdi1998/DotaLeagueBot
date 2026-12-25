@@ -17,3 +17,9 @@
     display: flex;
   }
 }
+
+@media (max-width: 760px) {
+  [data-site-environment="development"] .site-header .brand > span {
+    display: none;
+  }
+}

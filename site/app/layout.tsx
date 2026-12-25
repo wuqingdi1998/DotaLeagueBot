@@ -59,7 +59,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body data-site-typography={isDevelopmentSite() ? "unbounded" : undefined}>
+      <body data-site-environment={isDevelopmentSite() ? "development" : undefined}>
         <LocalTimeHints />
         <PreventSpaceScroll />
         <SiteBreakWatcher />

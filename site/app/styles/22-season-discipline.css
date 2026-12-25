@@ -59,7 +59,7 @@
 .season-penalty-table-section h4,
 .season-finalists h4 {
   margin: 0;
-  font-family: var(--site-heading-font, "5ka Sans Design", sans-serif);
+  font-family: "5ka Sans Design", sans-serif;
   font-size: 24px;
   font-weight: 600;
 }
@@ -142,7 +142,7 @@
 .season-inactive-standings h4 small,
 .season-penalty-table-section > p {
   color: var(--muted);
-  font-family: var(--site-body-font, Montserrat, sans-serif);
+  font-family: Montserrat, sans-serif;
   font-size: 13px;
 }
 

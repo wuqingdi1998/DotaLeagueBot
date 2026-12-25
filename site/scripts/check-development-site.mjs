@@ -9,7 +9,7 @@ const root = new URL("../", import.meta.url);
 const directory = new URL(".data/development-site/", root);
 mkdirSync(directory, { recursive: true });
 writeFileSync(new URL("link.js", directory), `import { createElement } from "react"; export default props => createElement("a", props);`);
-writeFileSync(new URL("image.js", directory), `import { createElement } from "react"; export default ({ priority, unoptimized, fill, preload, ...props }) => createElement("img", props);`);
+writeFileSync(new URL("image.js", directory), `import { createElement } from "react"; export default ({ priority, unoptimized, ...props }) => createElement("img", props);`);
 await build({
   configFile: false, root: fileURLToPath(root), logLevel: "error",
   resolve: { alias: {
@@ -29,7 +29,7 @@ const css = [
   "02-header-navigation.css", "10-community-home.css", "11-tournament-directory.css", "10-public-mobile-density.css", "02-header-brand.css", "07-tournament-dialogs.css", "07-organizer-password.css",
   "08-auth-page.css", "03-development-site.css", "64-season-overview.css",
   "65-season-secondary-overview.css", "season-results.css", "62-season-calendar.css",
-  "62-season-calendar-today.css", "10-community-reskin.css", "dev-typography.css",
+  "62-season-calendar-today.css",
 ]
   .map(name => readFileSync(new URL(`app/styles/${name}`, root), "utf8")).join("\n");
 const server = createServer((request, response) => {
@@ -40,7 +40,7 @@ const server = createServer((request, response) => {
     response.end(readFileSync(new URL(`public${request.url}`, root)));
   } else {
     response.setHeader("content-type", "text/html; charset=utf-8");
-    response.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><div id="root"></div><script src="/preview.js"></script>`);
+    response.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><body data-site-environment="development"><div id="root"></div><script src="/preview.js"></script></body>`);
   }
 });
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
@@ -94,22 +94,22 @@ try {
     await page.goto(`${origin}/season`);
     await page.getByRole("heading", { name: "9-й сезон завершён" }).waitFor();
     await page.getByRole("link", { name: "Linka", exact: true }).waitFor();
-    const heading = page.getByRole("heading", { name: "9-й сезон завершён" });
-    await page.waitForFunction(() => document.body.dataset.siteTypography === "unbounded");
-    assert.ok(await page.evaluate(async () => (await document.fonts.load('600 18px "Unbounded Site"', "Сезон")).length > 0));
-    assert.deepEqual(await heading.evaluate(node => {
-      const style = getComputedStyle(node);
-      return [style.fontFamily.includes("Unbounded Site"), style.fontWeight];
-    }), [true, "600"]);
-    assert.equal(await page.locator(".season-placement p").first().evaluate(node => getComputedStyle(node).fontWeight), "400");
     const wordmark = page.locator(".brand-linka strong");
-    await wordmark.waitFor();
     assert.equal(await wordmark.textContent(), "Linka");
-    assert.ok(await page.evaluate(async () => (await document.fonts.load('800 18px Unbounded', 'Linka')).length > 0));
-    assert.ok(await wordmark.evaluate(node => node.scrollWidth <= node.clientWidth));
+    if (width > 760) {
+      await wordmark.waitFor();
+      assert.ok(await page.evaluate(async () => (await document.fonts.load('800 18px Unbounded', 'Linka')).length > 0));
+      assert.ok(await wordmark.evaluate(node => node.scrollWidth <= node.clientWidth));
+    } else {
+      await wordmark.waitFor({ state: "hidden" });
+    }
     const logo = page.locator(".brand-linka img");
+    await logo.waitFor();
     assert.equal(await logo.getAttribute("src"), "/linka-site-logo.png");
     assert.ok(await logo.evaluate(node => node.complete && node.naturalWidth > 0));
+    const heading = page.getByRole("heading", { name: "9-й сезон завершён" });
+    assert.ok(await heading.evaluate(node => getComputedStyle(node).fontFamily.includes("5ka Sans Design")));
+    assert.ok(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes("Montserrat")));
     assert.equal(await page.getByRole("link", { name: "Открыть кубок" }).getAttribute("href"), "/tournaments/league-cup-season-9");
     assert.equal(await page.locator(".season-primary-grid .season-placement.is-winner").count(), 3);
     const leaguePlacements = page.locator(".season-league-card .season-placement");
@@ -161,13 +161,6 @@ try {
 
     const changes = page.getByRole("button", { name: "Отличия тестового сайта от основного" });
     await changes.click();
-    await page.getByRole("button", { name: "Вернуть прежние шрифты" }).click();
-    await page.keyboard.press("Escape");
-    assert.ok(await heading.evaluate(node => getComputedStyle(node).fontFamily.includes("5ka Sans Design")));
-    await page.reload();
-    await page.waitForFunction(() => document.body.dataset.siteTypography === "legacy");
-    await changes.click();
-    await page.getByRole("button", { name: "Включить шрифт Unbounded" }).click();
     await page.getByRole("button", { name: "Вернуть прежний логотип и название" }).click();
     await page.keyboard.press("Escape");
     await page.getByRole("link", { name: "Linken's Sphere Esports", exact: true }).waitFor();
@@ -183,20 +176,8 @@ try {
     await page.getByRole("button", { name: "Показать Linka" }).click();
     await page.keyboard.press("Escape");
     await page.getByRole("link", { name: "Linka", exact: true }).waitFor();
-    await page.route("https://cdn.cloudflare.steamstatic.com/**", route => route.abort());
-    await page.goto(`${origin}/home`);
-    const homeTitle = page.getByRole("heading", { name: "Турниры по Dota 2" });
-    await homeTitle.waitFor();
-    await page.evaluate(() => document.fonts.ready);
-    assert.ok(await homeTitle.evaluate(node => {
-      const section = node.closest("section").getBoundingClientRect();
-      return node.getBoundingClientRect().right <= section.right
-        && Array.from(node.children).every(child => child.scrollWidth <= child.clientWidth);
-    }));
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-    await page.screenshot({ fullPage: true, path: fileURLToPath(new URL(`typography-home-${width}.png`, directory)) });
     await page.close();
-    console.log(`Season, calendar, home and typography rollback verified at ${width} × ${height}`);
+    console.log(`Season results, winter calendar and reversible branding verified at ${width} × ${height}`);
   }
 } finally {
   await browser.close();
