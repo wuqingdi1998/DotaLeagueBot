@@ -68,7 +68,7 @@ jobs:
         if: >-
           ${{ github.event_name != 'push' ||
               github.event.head_commit.message != 'Тайный Санта 2026: разовая публикация без проверки сайта' ||
-              !((github.ref == 'refs/heads/codex/dev' && github.event.before == '4fa59680e981250542c9e1b516abd37a4c4dcb4a') ||
+              !((github.ref == 'refs/heads/codex/dev' && (github.event.before == '4fa59680e981250542c9e1b516abd37a4c4dcb4a' || github.event.before == 'ee70c07db2d9c1961ad59bad89c8228196a33eb7')) ||
                 (github.ref == 'refs/heads/main' && github.event.before == '52f33d1dd00701fb0b6e0db6fd93e9e5792ff321')) }}
         working-directory: site
         run: |
