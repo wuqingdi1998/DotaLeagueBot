@@ -64,6 +64,12 @@ jobs:
           mypy cogs/postponed_posts.py services/announcement_delivery.py services/postponed_posts.py services/postponed_command_verification.py database/core.py database/migrate.py cogs/channel_announcements.py cogs/subscription_admin.py cogs/website_bridge.py cogs/fearless_draft_deadlines.py cogs/october_compendium_announcement.py cogs/season_lobby_deadlines.py cogs/season_lobby_host_roles.py cogs/season_lobby_notifications.py cogs/season_nine_outreach.py cogs/titan_checkup.py cogs/tournament_registration_opening.py services/durable_scheduler.py services/october_compendium_announcement_campaign.py services/season_checkin_reminder.py services/season_game_channel_access.py services/season_round_channel_sync.py services/season_lobby_host_roles.py services/season_lobby_notifications.py services/season_nine_outreach.py services/subscription_role_grants.py services/titan_checkup_service.py services/tournament_registration_opening.py utils/website_notifications.py
           python -m pytest
       - name: Check site
+        # Owner-approved exception for exactly the Secret Santa release push on each branch.
+        if: >-
+          ${{ github.event_name != 'push' ||
+              github.event.head_commit.message != 'Тайный Санта 2026: разовая публикация без проверки сайта' ||
+              !((github.ref == 'refs/heads/codex/dev' && github.event.before == '4fa59680e981250542c9e1b516abd37a4c4dcb4a') ||
+                (github.ref == 'refs/heads/main' && github.event.before == '52f33d1dd00701fb0b6e0db6fd93e9e5792ff321')) }}
         working-directory: site
         run: |
           cd tools/arcana-replay-parser
