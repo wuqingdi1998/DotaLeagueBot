@@ -40,7 +40,7 @@ const server = createServer((request, response) => {
     response.end(readFileSync(new URL(`public${request.url}`, root)));
   } else {
     response.setHeader("content-type", "text/html; charset=utf-8");
-    response.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><div id="root"></div><script src="/preview.js"></script>`);
+    response.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><body><div id="root"></div><script src="/preview.js"></script></body>`);
   }
 });
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
@@ -95,13 +95,21 @@ try {
     await page.getByRole("heading", { name: "9-й сезон завершён" }).waitFor();
     await page.getByRole("link", { name: "Linka", exact: true }).waitFor();
     const wordmark = page.locator(".brand-linka strong");
-    await wordmark.waitFor();
     assert.equal(await wordmark.textContent(), "Linka");
-    assert.ok(await page.evaluate(async () => (await document.fonts.load('800 18px Unbounded', 'Linka')).length > 0));
-    assert.ok(await wordmark.evaluate(node => node.scrollWidth <= node.clientWidth));
+    if (width > 760) {
+      await wordmark.waitFor();
+      assert.ok(await page.evaluate(async () => (await document.fonts.load('800 18px Unbounded', 'Linka')).length > 0));
+      assert.ok(await wordmark.evaluate(node => node.scrollWidth <= node.clientWidth));
+    } else {
+      await wordmark.waitFor({ state: "hidden" });
+    }
     const logo = page.locator(".brand-linka img");
+    await logo.waitFor();
     assert.equal(await logo.getAttribute("src"), "/linka-site-logo.png");
     assert.ok(await logo.evaluate(node => node.complete && node.naturalWidth > 0));
+    const heading = page.getByRole("heading", { name: "9-й сезон завершён" });
+    assert.ok(await heading.evaluate(node => getComputedStyle(node).fontFamily.includes("5ka Sans Design")));
+    assert.ok(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes("Montserrat")));
     assert.equal(await page.getByRole("link", { name: "Открыть кубок" }).getAttribute("href"), "/tournaments/league-cup-season-9");
     assert.equal(await page.locator(".season-primary-grid .season-placement.is-winner").count(), 3);
     const leaguePlacements = page.locator(".season-league-card .season-placement");

@@ -17,3 +17,9 @@
     display: flex;
   }
 }
+
+@media (max-width: 760px) {
+  .site-header .brand > span {
+    display: none;
+  }
+}
