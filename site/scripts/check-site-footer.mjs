@@ -6,6 +6,10 @@ import { chromium } from "playwright";
 const root = new URL("../", import.meta.url);
 const css = ["01-foundation.css", "10-community-reskin.css"].map((name) =>
   readFileSync(new URL("app/styles/" + name, root), "utf8")).join("\n");
+const eventRows = ["Предновогодний шоуматч", "LS CS 2 Wingman", "LS CD Fastcup #8",
+  "Открытый турнир для участников сообщества", "Зимний турнир", "Финал лиги"]
+  .map((title, index) => `<li><a href="/calendar"><span class="community-event-date">${index + 3} января</span><span>${title}</span><span aria-hidden="true">↗</span></a></li>`)
+  .join("");
 const server = createServer((_request, response) => {
   response.setHeader("content-type", "text/html; charset=utf-8");
   response.end(`
@@ -19,7 +23,7 @@ const server = createServer((_request, response) => {
             <div><h1>Турниры <span>по Dota 2</span></h1><p class="community-hero-copy">Любительские турниры<br>для игроков от "Героя"</p></div>
             <div class="community-hero-actions"><a class="community-calendar-link" href="/calendar">Смотреть календарь</a></div>
           </section>
-          <section class="community-schedule"><h2>Ближайшие события</h2></section>
+          <section class="community-schedule"><h2>Ближайшие события</h2><ul class="community-event-list">${eventRows}</ul></section>
         </div>
         <div class="community-shortcuts"><a href="/tournaments/league-season-9">Сезонная лига</a><a href="/tournaments/league-cup-season-9">Кубок лиги</a></div>
       </div>
@@ -39,6 +43,7 @@ try {
         return {
           header: rect("header"), intro: rect(".community-intro"), schedule: rect(".community-schedule"),
           shortcuts: rect(".community-shortcuts"), shell: rect("main"),
+          events: rect(".community-event-list"),
           scroll: document.documentElement.scrollWidth,
         };
       });
@@ -46,6 +51,8 @@ try {
       assert.ok(same(box.intro.left, box.shell.left) && same(box.intro.top, box.header.bottom));
       assert.ok(same(box.shortcuts.bottom, box.shell.bottom));
       assert.ok(box.scroll <= width);
+      assert.equal(await page.locator(".community-event-list li").count(), 6);
+      assert.ok(box.events.bottom <= box.schedule.bottom);
       if (width > 760) {
         assert.ok(same(box.intro.right, box.schedule.left) && same(box.intro.bottom, box.shortcuts.top));
       } else {

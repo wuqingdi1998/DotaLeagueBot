@@ -27,7 +27,7 @@ describe("community home", () => {
     expect(home).toContain("@frokeng");
   });
 
-  it("groups current multi-day events, skips past events and limits the preview", () => {
+  it("groups current multi-day events and skips past events", () => {
     const cup = "Финал Linken's Sphere Esports League Cup Season 9";
     const league = "Финалы Linken's Sphere Esports 5x5 League Season 9";
     const events = [
@@ -42,9 +42,18 @@ describe("community home", () => {
     expect(getUpcomingHomeEvents(events, "2026-12-12")).toEqual([
       { id: 2, startDate: "2026-12-13", endDate: "2026-12-13", title: "Гранд-финал Кубка лиги", url: "/tournaments/league-cup-season-9/playoffs" },
       { id: 5, startDate: "2026-12-18", endDate: "2026-12-19", title: "Финалы лиги 5×5", url: "/tournaments/league-season-9?round=finals" },
+      { id: 7, startDate: "2026-12-21", endDate: "2026-12-21", title: "Другой турнир", url: null },
     ]);
     expect(formatHomeEventDates("2026-12-13", "2026-12-13")).toBe("13 декабря");
     expect(formatHomeEventDates("2026-12-11", "2026-12-13")).toMatch(/11\s*–\s*13\s+дек/);
+  });
+
+  it("shows at most the six earliest upcoming events", () => {
+    const events = Array.from({ length: 8 }, (_, index) =>
+      event(index + 1, `2027-01-${index + 10}`, `Турнир ${index + 1}`),
+    ).reverse();
+    expect(getUpcomingHomeEvents(events, "2027-01-11").map(item => item.id))
+      .toEqual([2, 3, 4, 5, 6, 7]);
   });
 
   it("uses the confirmed match day rather than the calendar's final weekend", () => {
