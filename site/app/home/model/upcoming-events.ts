@@ -8,6 +8,8 @@ export type UpcomingHomeEvent = Pick<SeasonCalendarEvent, "id" | "title" | "url"
   endDate: string;
 };
 
+const upcomingHomeEventLimit = 6;
+
 const dateFormat = new Intl.DateTimeFormat("ru-RU", {
   day: "numeric",
   month: "short",
@@ -55,7 +57,7 @@ export function getUpcomingHomeEvents(
   return ranges
     .filter((event) => event.endDate >= today)
     .sort((left, right) => left.startDate.localeCompare(right.startDate))
-    .slice(0, 2)
+    .slice(0, upcomingHomeEventLimit)
     .map(linkLeagueFinals);
 }
 
