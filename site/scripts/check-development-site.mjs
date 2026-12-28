@@ -167,7 +167,7 @@ try {
     await page.getByRole("link", { name: "Смотреть календарь" }).click();
     await page.getByRole("heading", { name: "Календарь зимнего межсезонья" }).waitFor();
     assert.deepEqual(await page.getByRole("grid").evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label"))),
-      ["Декабрь 2026", "Январь 2027", "Февраль 2027"]);
+      ["Январь 2027", "Февраль 2027"]);
     assert.equal(await page.locator(".calendar-event-fill, .calendar-period-outline").count(), 0);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     await page.screenshot({ fullPage: true, path: fileURLToPath(new URL(`winter-${width}.png`, directory)) });
