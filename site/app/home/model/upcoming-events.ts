@@ -8,7 +8,7 @@ export type UpcomingHomeEvent = Pick<SeasonCalendarEvent, "id" | "title" | "url"
   endDate: string;
 };
 
-const upcomingHomeEventLimit = 6;
+const upcomingHomeEventLimit = 8;
 
 const dateFormat = new Intl.DateTimeFormat("ru-RU", {
   day: "numeric",
