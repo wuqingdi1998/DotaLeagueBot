@@ -11,23 +11,28 @@ async function armPhasePause(page, wave, phase, previousCanvas) {
   // even when the runner is late reading the page.
   window.pausedAtCheckpoint=undefined;
   const observer=new MutationObserver(()=>{
-   const arena=document.querySelector('.ab-arena'),canvas=arena?.querySelector('canvas');
-   if(!canvas||canvas===previousCanvas||canvas.dataset.presentationTime===undefined) return;
-   if(Number(arena.dataset.battleWave)!==wave||arena.dataset.battlePhase!==phase) return;
-   const pauseButton=document.querySelector('.ab-battle-actions button[aria-label="Пауза"]');
-   if(!pauseButton) return;
-   observer.disconnect();
-   pauseButton.click();
-   window.pausedAtCheckpoint=`${wave}/${phase}`;
+   const canvas=Array.from(document.querySelectorAll('.ab-arena canvas'))
+    .find(candidate=>candidate!==previousCanvas&&candidate.dataset.presentationTime!==undefined);
+   const arena=canvas?.closest('.ab-arena');
+   if(!arena||Number(arena.dataset.battleWave)!==wave||arena.dataset.battlePhase!==phase) return;
+   if(canvas.dataset.paused==='true'){
+    observer.disconnect();
+    window.pausedAtCheckpoint=`${wave}/${phase}`;
+    return;
+   }
+   arena.closest('.ab-battle-player')?.querySelector('.ab-battle-actions button[aria-label="Пауза"]')?.click();
   });
-  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-battle-wave','data-battle-phase','data-presentation-time']});
+  observer.observe(document.body,{
+   subtree:true,childList:true,attributes:true,
+   attributeFilter:['data-battle-wave','data-battle-phase','data-presentation-time','data-paused'],
+  });
  },{wave,phase,previousCanvas});
 }
 
 export async function checkPhaseControls(browser,url,directory){
  // Every checkpoint starts at wave one. Software rendering caps replay progress
  // at 80 ms per frame, so the final wave can take more wall time on CI.
- const replayTimeout=150000;
+ const replayTimeout=240000;
  const results=[];
  for(const [width,height] of standardDesktopViewports){
   const page=await browser.newPage({viewport:{width,height}}),errors=[];await page.addInitScript(installResourceProbe);page.on('pageerror',error=>errors.push(error.message));
@@ -50,7 +55,15 @@ export async function checkPhaseControls(browser,url,directory){
    }
    for(const [index,[wave,phase]] of checkpoints.entries()){
     await page.waitForFunction(checkpoint=>window.pausedAtCheckpoint===checkpoint&&document.querySelector('.ab-arena canvas')?.dataset.paused==='true',`${wave}/${phase}`,{timeout:replayTimeout})
-     .catch(error=>{throw new Error(`Checkpoint ${wave}/${phase} at ${width}×${height} did not pause`,{cause:error});});
+     .catch(async error=>{
+      const state=await page.evaluate(()=>{
+       const arena=document.querySelector('.ab-arena');
+       const canvas=arena?.querySelector('canvas');
+       return {wave:arena?.dataset.battleWave,phase:arena?.dataset.battlePhase,
+        time:canvas?.dataset.replayTime,speed:canvas?.dataset.speed,paused:canvas?.dataset.paused};
+      });
+      throw new Error(`Checkpoint ${wave}/${phase} at ${width}×${height} did not pause: ${JSON.stringify({state,errors})}`,{cause:error});
+     });
     await speed(1);await page.waitForTimeout(70);const before=await snapshot(),image=await arenaFrame();await page.waitForTimeout(160);const frozen=await snapshot();
     for(const key of ['replay','entry','outro','presentation'])assert.equal(frozen[key],before[key],`${wave}/${phase}: frozen ${key}`);
     assert.equal(await arenaFrame()===image,true,`${wave}/${phase}: paused geometry and particles`);
