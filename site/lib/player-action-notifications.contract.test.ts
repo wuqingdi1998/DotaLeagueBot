@@ -27,6 +27,11 @@ describe("player action notification integration", () => {
     expect(service).toContain("member.invitation_status = 'invited'");
   });
 
+  it("excludes close tournaments from both check-in queries", () => {
+    expect(service.match(/LEFT JOIN close_events close_event ON close_event\.tournament_id = tournament\.id/g)).toHaveLength(2);
+    expect(service.match(/AND close_event\.id IS NULL/g)).toHaveLength(2);
+  });
+
   it("removes completed actions from the notification response", () => {
     expect(service.match(/NOT EXISTS/g)).toHaveLength(2);
     expect(service).toContain("tournament_team_checkins checkin");

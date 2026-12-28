@@ -103,12 +103,14 @@ export async function loadPlayerActionNotifications(
          first_match.scheduled_at AS first_match_at
        FROM tournament_team_applications application
        JOIN tournaments tournament ON tournament.id = application.tournament_id
+       LEFT JOIN close_events close_event ON close_event.tournament_id = tournament.id
        CROSS JOIN LATERAL (
          SELECT MIN(match.scheduled_at) AS scheduled_at
          FROM tournament_matches match
          WHERE match.tournament_id = tournament.id
        ) first_match
        WHERE application.status = 'approved'
+         AND close_event.id IS NULL
          AND tournament.tournament_type <> 'seasonal_cup'
          AND application.captain_discord_id = $1
          AND first_match.scheduled_at > NOW()
@@ -128,7 +130,9 @@ export async function loadPlayerActionNotifications(
        FROM season_round_registrations registration
        JOIN season_rounds round ON round.id = registration.round_id
        JOIN tournaments tournament ON tournament.id = round.tournament_id
+       LEFT JOIN close_events close_event ON close_event.tournament_id = tournament.id
        WHERE registration.player_id = $1
+         AND close_event.id IS NULL
          AND round.is_visible = TRUE
          AND round.scheduled_at > NOW()
          AND NOT EXISTS (
