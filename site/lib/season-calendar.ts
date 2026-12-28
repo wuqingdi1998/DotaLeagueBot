@@ -60,13 +60,13 @@ export const seasonCalendar: CalendarSchedule = {
 
 export const winterCalendar: CalendarSchedule = {
   seasonNumber: 10,
-  year: 2026,
-  firstMonthIndex: 11,
-  lastMonthIndex: 13,
-  firstDate: "2026-12-01",
+  year: 2027,
+  firstMonthIndex: 0,
+  lastMonthIndex: 1,
+  firstDate: "2027-01-01",
   lastDate: "2027-02-28",
   title: "Календарь зимнего межсезонья",
-  subtitle: "Декабрь – февраль 2026",
+  subtitle: "Январь – февраль 2027",
   periods: [],
 };
 
