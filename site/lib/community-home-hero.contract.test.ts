@@ -48,12 +48,12 @@ describe("community home", () => {
     expect(formatHomeEventDates("2026-12-11", "2026-12-13")).toMatch(/11\s*–\s*13\s+дек/);
   });
 
-  it("shows at most the six earliest upcoming events", () => {
-    const events = Array.from({ length: 8 }, (_, index) =>
+  it("shows at most the eight earliest upcoming events", () => {
+    const events = Array.from({ length: 10 }, (_, index) =>
       event(index + 1, `2027-01-${index + 10}`, `Турнир ${index + 1}`),
     ).reverse();
     expect(getUpcomingHomeEvents(events, "2027-01-11").map(item => item.id))
-      .toEqual([2, 3, 4, 5, 6, 7]);
+      .toEqual([2, 3, 4, 5, 6, 7, 8, 9]);
   });
 
   it("uses the confirmed match day rather than the calendar's final weekend", () => {
