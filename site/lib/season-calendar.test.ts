@@ -22,17 +22,18 @@ describe("season calendar", () => {
     );
   });
 
-  it("opens a separate winter calendar across New Year", () => {
+  it("shows only January and February in the winter calendar", () => {
     const months = buildSeasonCalendarMonths([], winterCalendar);
     expect(months.map(({ name, year }) => [name, year])).toEqual([
-      ["Декабрь", 2026],
       ["Январь", 2027],
       ["Февраль", 2027],
     ]);
-    expect(months.flatMap(({ days }) => days).filter(({ date }) => date)).toHaveLength(90);
-    expect(months.map((month) => buildCalendarPeriodSegments(month, winterCalendar.periods))).toEqual([[], [], []]);
+    expect(months.flatMap(({ days }) => days).filter(({ date }) => date)).toHaveLength(59);
+    expect(months.map((month) => buildCalendarPeriodSegments(month, winterCalendar.periods))).toEqual([[], []]);
     const event = { date: "2027-02-28", title: "Турнир", color: "#00C3FF" };
     expect(parseSeasonCalendarEventInput(event, winterCalendar).date).toBe(event.date);
+    expect(parseSeasonCalendarEventInput({ ...event, date: "2027-01-01" }, winterCalendar).date).toBe("2027-01-01");
+    expect(() => parseSeasonCalendarEventInput({ ...event, date: "2026-12-31" }, winterCalendar)).toThrow(SeasonCalendarValidationError);
     expect(() => parseSeasonCalendarEventInput({ ...event, date: "2027-03-01" }, winterCalendar)).toThrow(SeasonCalendarValidationError);
   });
 
